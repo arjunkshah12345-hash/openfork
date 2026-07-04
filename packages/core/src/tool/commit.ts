@@ -88,7 +88,7 @@ const layer = Layer.effectDiscard(
                 const addResult = yield* appProcess.run(addCmd, {
                   combineOutput: true,
                   timeout: Duration.seconds(30),
-                }).pipe(Effect.catchAll(() => Effect.succeed(undefined)))
+                }).pipe(Effect.catch(() => Effect.succeed(undefined)))
                 if (!addResult || addResult.exitCode !== 0) {
                   return yield* new ToolFailure({ message: "Failed to stage changes" })
                 }
@@ -98,7 +98,7 @@ const layer = Layer.effectDiscard(
               const diffResult = yield* appProcess.run(diffCmd, {
                 combineOutput: true,
                 timeout: Duration.seconds(15),
-              }).pipe(Effect.catchAll(() => Effect.succeed(undefined)))
+              }).pipe(Effect.catch(() => Effect.succeed(undefined)))
               const diff = diffResult?.output?.toString("utf8") ?? ""
               if (hasSecrets(diff)) {
                 return yield* new ToolFailure({
@@ -115,7 +115,7 @@ const layer = Layer.effectDiscard(
               const result = yield* appProcess.run(commitCmd, {
                 combineOutput: true,
                 timeout: Duration.seconds(15),
-              }).pipe(Effect.catchAll(() => Effect.succeed(undefined)))
+              }).pipe(Effect.catch(() => Effect.succeed(undefined)))
 
               if (!result || result.exitCode !== 0) {
                 return yield* new ToolFailure({

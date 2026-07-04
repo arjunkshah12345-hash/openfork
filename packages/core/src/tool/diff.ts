@@ -101,7 +101,7 @@ const layer = Layer.effectDiscard(
                   timeout: Duration.seconds(30),
                   maxOutputBytes: 1024 * 1024,
                 })
-                .pipe(Effect.catchAll(() => Effect.succeed(undefined)))
+                .pipe(Effect.catch(() => Effect.succeed(undefined)))
 
               if (!result)
                 return {

@@ -34,17 +34,17 @@ export const Output = Schema.Struct({
 })
 
 interface ParsedFile {
-  readonly oldFile: string
-  readonly newFile: string
-  readonly hunks: ReadonlyArray<ParsedHunk>
+  oldFile: string
+  newFile: string
+  hunks: ParsedHunk[]
 }
 
 interface ParsedHunk {
-  readonly oldStart: number
-  readonly oldLines: number
-  readonly newStart: number
-  readonly newLines: number
-  readonly lines: ReadonlyArray<string>
+  oldStart: number
+  oldLines: number
+  newStart: number
+  newLines: number
+  lines: string[]
 }
 
 function parsePatch(patch: string): ParsedFile[] {
@@ -163,8 +163,8 @@ const layer = Layer.effectDiscard(
 
               for (const pf of parsed) {
                 const target = yield* mutation.resolve({ path: pf.newFile, kind: "file" }).pipe(
-                  Effect.catchAll(() => mutation.resolve({ path: pf.oldFile, kind: "file" }).pipe(
-                    Effect.catchAll(() => Effect.fail(new Error(`Cannot resolve file: ${pf.newFile}`))),
+                  Effect.catch(() => mutation.resolve({ path: pf.oldFile, kind: "file" }).pipe(
+                    Effect.catch(() => Effect.fail(new Error(`Cannot resolve file: ${pf.newFile}`))),
                   )),
                 )
                 yield* permission.assert({

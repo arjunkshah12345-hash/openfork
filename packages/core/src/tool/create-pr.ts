@@ -87,7 +87,7 @@ const layer = Layer.effectDiscard(
                   combineOutput: true,
                   timeout: Duration.seconds(30),
                 })
-                .pipe(Effect.catchAll(() => Effect.succeed(undefined)))
+                .pipe(Effect.catch(() => Effect.succeed(undefined)))
 
               if (!result || result.exitCode !== 0) {
                 return yield* new ToolFailure({

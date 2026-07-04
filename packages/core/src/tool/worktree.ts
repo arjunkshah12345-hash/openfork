@@ -16,48 +16,35 @@ export const name = "worktree"
 const WorktreeOutput = Schema.Struct({
   success: Schema.Boolean,
   data: Schema.String,
-  error: Schema.optional(Schema.String),
+  error: Schema.String.pipe(Schema.optional),
 })
 
-const runGit = Effect.fn("Worktree.runGit")(function* (args: string[], cwd: string) {
-  const appProcess = yield* AppProcess.Service
-  const command = ChildProcess.make("git", args, { cwd, shell: false, stdin: "ignore" })
-  const result = yield* appProcess
-    .run(command, {
-      combineOutput: true,
-      timeout: Duration.seconds(30),
-      maxOutputBytes: 512 * 1024,
-    })
-    .pipe(Effect.catchAll(() => Effect.succeed(undefined)))
-  if (!result) return { stdout: "", exitCode: -1 }
-  return { stdout: result.output?.toString("utf8") ?? "", exitCode: result.exitCode }
+const createInput = Schema.Struct({
+  path: Schema.String.annotate({ description: "Directory path for the new worktree" }),
+  branch: Schema.String.annotate({ description: "Branch name for the new worktree" }),
+  repoPath: Schema.String.pipe(Schema.optional).annotate({
+    description: "Repository path. Defaults to the active Location.",
+  }),
+})
+
+const listInput = Schema.Struct({
+  repoPath: Schema.String.pipe(Schema.optional).annotate({
+    description: "Repository path. Defaults to the active Location.",
+  }),
+})
+
+const removeInput = Schema.Struct({
+  path: Schema.String.annotate({ description: "Worktree path to remove" }),
+  repoPath: Schema.String.pipe(Schema.optional).annotate({
+    description: "Repository path. Defaults to the active Location.",
+  }),
 })
 
 const layer = Layer.effectDiscard(
   Effect.gen(function* () {
     const tools = yield* Tools.Service
+    const appProcess = yield* AppProcess.Service
     const permission = yield* PermissionV2.Service
-
-    const createInput = Schema.Struct({
-      path: Schema.String.annotate({ description: "Directory path for the new worktree" }),
-      branch: Schema.String.annotate({ description: "Branch name for the new worktree" }),
-      repoPath: Schema.String.pipe(Schema.optional).annotate({
-        description: "Repository path. Defaults to the active Location.",
-      }),
-    })
-
-    const listInput = Schema.Struct({
-      repoPath: Schema.String.pipe(Schema.optional).annotate({
-        description: "Repository path. Defaults to the active Location.",
-      }),
-    })
-
-    const removeInput = Schema.Struct({
-      path: Schema.String.annotate({ description: "Worktree path to remove" }),
-      repoPath: Schema.String.pipe(Schema.optional).annotate({
-        description: "Repository path. Defaults to the active Location.",
-      }),
-    })
 
     yield* tools
       .register({
@@ -80,12 +67,21 @@ const layer = Layer.effectDiscard(
                 agent: context.agent,
                 source,
               })
-              const cwd = input.repoPath ?? process.cwd()
-              const result = yield* runGit(["worktree", "add", "-b", input.branch, input.path], cwd)
+              const command = ChildProcess.make("git", ["worktree", "add", "-b", input.branch, input.path], {
+                cwd: input.repoPath ?? process.cwd(),
+                shell: false,
+                stdin: "ignore",
+              })
+              const result = yield* appProcess.run(command, {
+                combineOutput: true,
+                timeout: Duration.seconds(30),
+                maxOutputBytes: 512 * 1024,
+              }).pipe(Effect.catch(() => Effect.succeed({ exitCode: 1, output: Buffer.from("") })))
+              const stdout = result?.output?.toString("utf8") ?? ""
               return {
-                success: result.exitCode === 0,
-                data: result.stdout,
-                error: result.exitCode !== 0 ? result.stdout : undefined,
+                success: result?.exitCode === 0,
+                data: stdout,
+                error: result && result.exitCode !== 0 ? stdout : undefined,
               }
             }).pipe(Effect.mapError(() => new ToolFailure({ message: "Unable to create worktree" }))),
         }),
@@ -108,12 +104,21 @@ const layer = Layer.effectDiscard(
                 agent: context.agent,
                 source,
               })
-              const cwd = input.repoPath ?? process.cwd()
-              const result = yield* runGit(["worktree", "list"], cwd)
+              const command = ChildProcess.make("git", ["worktree", "list"], {
+                cwd: input.repoPath ?? process.cwd(),
+                shell: false,
+                stdin: "ignore",
+              })
+              const result = yield* appProcess.run(command, {
+                combineOutput: true,
+                timeout: Duration.seconds(30),
+                maxOutputBytes: 512 * 1024,
+              }).pipe(Effect.catch(() => Effect.succeed({ exitCode: 1, output: Buffer.from("") })))
+              const stdout = result?.output?.toString("utf8") ?? ""
               return {
-                success: result.exitCode === 0,
-                data: result.stdout,
-                error: result.exitCode !== 0 ? result.stdout : undefined,
+                success: result?.exitCode === 0,
+                data: stdout,
+                error: result && result.exitCode !== 0 ? stdout : undefined,
               }
             }).pipe(Effect.mapError(() => new ToolFailure({ message: "Unable to list worktrees" }))),
         }),
@@ -136,12 +141,20 @@ const layer = Layer.effectDiscard(
                 agent: context.agent,
                 source,
               })
-              const cwd = input.repoPath ?? process.cwd()
-              const result = yield* runGit(["worktree", "remove", input.path], cwd)
+              const command = ChildProcess.make("git", ["worktree", "remove", input.path], {
+                cwd: input.repoPath ?? process.cwd(),
+                shell: false,
+                stdin: "ignore",
+              })
+              const result = yield* appProcess.run(command, {
+                combineOutput: true,
+                timeout: Duration.seconds(30),
+                maxOutputBytes: 512 * 1024,
+              }).pipe(Effect.catch(() => Effect.succeed({ exitCode: 1, output: Buffer.from("") })))
               return {
-                success: result.exitCode === 0,
-                data: result.stdout,
-                error: result.exitCode !== 0 ? result.stdout : undefined,
+                success: result?.exitCode === 0,
+                data: result?.output?.toString("utf8") ?? "",
+                error: result && result.exitCode !== 0 ? result.output?.toString("utf8") : undefined,
               }
             }).pipe(Effect.mapError(() => new ToolFailure({ message: "Unable to remove worktree" }))),
         }),

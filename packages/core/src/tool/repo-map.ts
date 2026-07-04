@@ -93,7 +93,7 @@ const layer = Layer.effectDiscard(
                 limited,
                 (filepath) =>
                   Effect.gen(function* () {
-                    const stat = yield* fs.stat(filepath).pipe(Effect.catch(() => Effect.void))
+                    const stat = yield* fs.stat(filepath).pipe(Effect.catch(() => Effect.succeed(undefined)))
                     const lines = stat?.size ? stat.size : 0
                     const ext = path.extname(filepath)
                     return {
@@ -102,7 +102,7 @@ const layer = Layer.effectDiscard(
                       type: ext ? ext.slice(1) : "unknown",
                     }
                   }).pipe(
-                    Effect.catchAll(() =>
+                    Effect.catch(() =>
                       Effect.succeed({
                         path: path.relative(target.canonical, filepath),
                         lines: 0,
@@ -112,9 +112,9 @@ const layer = Layer.effectDiscard(
                   ),
                 { concurrency: 16 },
               )
-              files.sort((a, b) => a.path.localeCompare(b.path))
+              const sorted = [...files].sort((a, b) => a.path.localeCompare(b.path))
               const totalLines = files.reduce((sum, f) => sum + f.lines, 0)
-              return { files, totalFiles: files.length, totalLines, root: target.resource }
+              return { files: sorted, totalFiles: sorted.length, totalLines, root: target.resource }
             }).pipe(
               Effect.mapError(() => new ToolFailure({ message: "Unable to build repo map" })),
             ),

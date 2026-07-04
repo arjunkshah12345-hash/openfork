@@ -2,6 +2,7 @@ export * as ImageReadTool from "./image-read"
 
 import { ToolFailure } from "@opencode-ai/llm"
 import { Effect, Layer, Schema } from "effect"
+import { AbsolutePath } from "../schema"
 import { makeLocationNode } from "../effect/app-node"
 import { FileSystem } from "../filesystem"
 import { LocationMutation } from "../location-mutation"
@@ -78,7 +79,7 @@ const layer = Layer.effectDiscard(
                   agent: context.agent,
                   source,
                 })
-              const absolute = target.canonical
+              const absolute = AbsolutePath.make(target.canonical)
               const type = yield* reader.inspect(absolute)
               if (type !== "file")
                 return yield* new ToolFailure({ message: `${input.path} is not a file` })

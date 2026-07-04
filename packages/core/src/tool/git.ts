@@ -13,7 +13,14 @@ import { Tools } from "./tools"
 
 export const name = "git"
 
-const GitSubcommand = Schema.Literal("status", "log", "diff", "branch", "show", "remote")
+const GitSubcommand = Schema.Union([
+  Schema.Literal("status"),
+  Schema.Literal("log"),
+  Schema.Literal("diff"),
+  Schema.Literal("branch"),
+  Schema.Literal("show"),
+  Schema.Literal("remote"),
+])
 
 export const Input = Schema.Struct({
   subcommand: GitSubcommand.annotate({
@@ -79,7 +86,7 @@ const layer = Layer.effectDiscard(
                   timeout: Duration.seconds(30),
                   maxOutputBytes: MAX_OUTPUT_BYTES,
                 })
-                .pipe(Effect.catchAll(() => Effect.succeed(undefined)))
+                .pipe(Effect.catch(() => Effect.succeed(undefined)))
 
               if (!result)
                 return {

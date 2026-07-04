@@ -26,7 +26,7 @@ export const Input = Schema.Struct({
 
 const DirEntry = Schema.Struct({
   name: Schema.String,
-  type: Schema.Literal("file", "directory", "symlink", "other"),
+  type: Schema.Union([Schema.Literal("file"), Schema.Literal("directory"), Schema.Literal("symlink"), Schema.Literal("other")]),
 })
 
 export const Output = Schema.Struct({
@@ -89,7 +89,7 @@ const layer = Layer.effectDiscard(
                 source,
               })
               const items = yield* fs.readDirectoryEntries(target.canonical)
-              const sorted = items.sort((a, b) => {
+              const sorted = [...items].sort((a, b) => {
                 if (a.type !== b.type) return a.type === "directory" ? -1 : 1
                 return a.name.localeCompare(b.name)
               })
