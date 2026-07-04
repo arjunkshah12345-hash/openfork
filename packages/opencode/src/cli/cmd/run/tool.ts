@@ -110,6 +110,45 @@ type ToolDefs = {
   websearch: typeof WebSearchTool
   skill: typeof SkillTool
   plan_exit: typeof PlanExitTool
+  browser_navigate: Tool.Info
+  browser_html: Tool.Info
+  browser_click: Tool.Info
+  browser_type: Tool.Info
+  browser_screenshot: Tool.Info
+  browser_evaluate: Tool.Info
+  browser_console: Tool.Info
+  browser_close: Tool.Info
+  composio_status: Tool.Info
+  composio_list_toolkits: Tool.Info
+  composio_search_tools: Tool.Info
+  composio_get_tool_schema: Tool.Info
+  composio_execute: Tool.Info
+  composio_connect: Tool.Info
+  composio_disconnect: Tool.Info
+  composio_list_connections: Tool.Info
+  gitlab_list_mrs: Tool.Info
+  gitlab_get_mr: Tool.Info
+  gitlab_create_mr: Tool.Info
+  gitlab_merge_mr: Tool.Info
+  gitlab_review_mr: Tool.Info
+  gitlab_list_pipelines: Tool.Info
+  gitlab_trigger_pipeline: Tool.Info
+  gitlab_list_issues: Tool.Info
+  gitlab_create_issue: Tool.Info
+  gitlab_get_diff: Tool.Info
+  gitlab_comment: Tool.Info
+  gitlab_get_pipeline_jobs: Tool.Info
+  memory_search: Tool.Info
+  memory_save: Tool.Info
+  memory_list: Tool.Info
+  memory_delete: Tool.Info
+  notebook: Tool.Info
+  redo: Tool.Info
+  create_task: Tool.Info
+  list_tasks: Tool.Info
+  update_task: Tool.Info
+  delete_task: Tool.Info
+  undo: Tool.Info
 }
 
 type ToolName = keyof ToolDefs
@@ -1219,6 +1258,376 @@ const TOOL_RULES = {
       start: scrollSkillStart,
     },
   },
+  browser_navigate: {
+    view: {
+      output: false,
+      final: true,
+      snap: "structured",
+    },
+    run: (p) => ({
+      icon: "↗",
+      title: title("Browser navigate", p, "url"),
+      description: toolInput(p, "url"),
+    }),
+    snap: (p) => codeOutputSnapshot(`# Browser navigate ${toolInput(p, "url") || ""}`.trim(), p, undefined),
+    scroll: {
+      start: (p) => `↗ Browser navigate ${toolInput(p, "url")}`.trim(),
+      final: (p) => {
+        const output = toolOutput(p)
+        const status = typeof output.success === "boolean" ? (output.success ? "ok" : "error") : "done"
+        const data = typeof output.data === "string" ? ` · ${output.data}` : ""
+        return `browser navigate ${status}${data}`
+      },
+    },
+  },
+  browser_html: {
+    view: {
+      output: false,
+      final: true,
+      snap: "structured",
+    },
+    run: (p) => ({
+      icon: "□",
+      title: title("Browser HTML", p, "url"),
+      description: toolInput(p, "url"),
+    }),
+    snap: (p) => codeSnapshot(`# Browser HTML ${toolInput(p, "url")}`.trim(), toolOutput(p).data ?? toolOutput(p), toolInput(p, "url")),
+    scroll: {
+      start: (p) => `□ Browser HTML ${toolInput(p, "url")}`.trim(),
+    },
+  },
+  browser_click: {
+    view: {
+      output: false,
+      final: true,
+      snap: "structured",
+    },
+    run: (p) => ({
+      icon: "•",
+      title: title("Browser click", p, "selector"),
+      description: toolInput(p, "selector"),
+    }),
+    snap: (p) => codeOutputSnapshot(`# Browser click ${toolInput(p, "selector")}`.trim(), p),
+    scroll: {
+      start: (p) => `• Browser click ${toolInput(p, "selector")}`.trim(),
+    },
+  },
+  browser_type: {
+    view: {
+      output: false,
+      final: true,
+      snap: "structured",
+    },
+    run: (p) => ({
+      icon: "•",
+      title: title("Browser type", p, "selector"),
+      description: toolInput(p, "selector"),
+    }),
+    snap: (p) => codeOutputSnapshot(`# Browser type ${toolInput(p, "selector")}`.trim(), p),
+    scroll: {
+      start: (p) => `• Browser type ${toolInput(p, "selector")}`.trim(),
+    },
+  },
+  browser_screenshot: {
+    view: {
+      output: false,
+      final: true,
+      snap: "structured",
+    },
+    run: (p) => ({
+      icon: "◫",
+      title: "Browser screenshot",
+      description: toolInput(p, "selector") || (toolInput(p, "fullPage") === "true" ? "full page" : undefined),
+    }),
+    snap: (p) => codeOutputSnapshot("# Browser screenshot", p, (output) => output.data ?? output),
+    scroll: {
+      start: () => "◫ Browser screenshot",
+    },
+  },
+  browser_evaluate: {
+    view: {
+      output: false,
+      final: true,
+      snap: "structured",
+    },
+    run: (p) => ({
+      icon: "<>",
+      title: "Browser evaluate",
+      description: toolInput(p, "script").slice(0, 80),
+    }),
+    snap: (p) => codeOutputSnapshot("# Browser evaluate", p, (output) => output.data ?? output),
+    scroll: {
+      start: () => "<> Browser evaluate",
+    },
+  },
+  browser_console: {
+    view: {
+      output: false,
+      final: true,
+      snap: "structured",
+    },
+    run: () => ({
+      icon: "~",
+      title: "Browser console",
+    }),
+    snap: (p) => codeOutputSnapshot("# Browser console", p, (output) => output.data ?? output),
+    scroll: {
+      start: () => "~ Browser console",
+    },
+  },
+  browser_close: {
+    view: {
+      output: false,
+      final: true,
+      snap: "structured",
+    },
+    run: () => ({
+      icon: "x",
+      title: "Browser close",
+    }),
+    snap: (p) => codeOutputSnapshot("# Browser close", p, (output) => output.data ?? output),
+    scroll: {
+      start: () => "x Browser close",
+    },
+  },
+  composio_status: {
+    view: {
+      output: false,
+      final: true,
+      snap: "structured",
+    },
+    run: () => ({ icon: "C", title: "Composio status" }),
+    snap: (p) => codeOutputSnapshot("# Composio status", p),
+    scroll: {
+      start: () => "C Composio status",
+    },
+  },
+  composio_list_toolkits: {
+    view: {
+      output: false,
+      final: true,
+      snap: "structured",
+    },
+    run: () => ({ icon: "C", title: "Composio toolkits" }),
+    snap: (p) => codeOutputSnapshot("# Composio toolkits", p),
+    scroll: {
+      start: () => "C Composio toolkits",
+    },
+  },
+  composio_search_tools: {
+    view: {
+      output: false,
+      final: true,
+      snap: "structured",
+    },
+    run: (p) => ({ icon: "C", title: title("Composio search", p, "toolkit") }),
+    snap: (p) => codeOutputSnapshot(`# Composio search ${toolInput(p, "toolkit")}`.trim(), p),
+    scroll: {
+      start: (p) => `C Composio search ${toolInput(p, "toolkit")}`.trim(),
+    },
+  },
+  composio_get_tool_schema: {
+    view: {
+      output: false,
+      final: true,
+      snap: "structured",
+    },
+    run: (p) => ({ icon: "C", title: title("Composio schema", p, "slug") }),
+    snap: (p) => codeOutputSnapshot(`# Composio schema ${toolInput(p, "slug")}`.trim(), p),
+    scroll: {
+      start: (p) => `C Composio schema ${toolInput(p, "slug")}`.trim(),
+    },
+  },
+  composio_execute: {
+    view: {
+      output: false,
+      final: true,
+      snap: "structured",
+    },
+    run: (p) => ({ icon: "C", title: title("Composio execute", p, "slug") }),
+    snap: (p) => codeOutputSnapshot(`# Composio execute ${toolInput(p, "slug")}`.trim(), p),
+    scroll: {
+      start: (p) => `C Composio execute ${toolInput(p, "slug")}`.trim(),
+    },
+  },
+  composio_connect: {
+    view: {
+      output: false,
+      final: true,
+      snap: "structured",
+    },
+    run: (p) => ({ icon: "C", title: title("Composio connect", p, "toolkit") }),
+    snap: (p) => codeOutputSnapshot(`# Composio connect ${toolInput(p, "toolkit")}`.trim(), p),
+    scroll: {
+      start: (p) => `C Composio connect ${toolInput(p, "toolkit")}`.trim(),
+    },
+  },
+  composio_disconnect: {
+    view: {
+      output: false,
+      final: true,
+      snap: "structured",
+    },
+    run: (p) => ({ icon: "C", title: title("Composio disconnect", p, "id") }),
+    snap: (p) => codeOutputSnapshot(`# Composio disconnect ${toolInput(p, "id")}`.trim(), p),
+    scroll: {
+      start: (p) => `C Composio disconnect ${toolInput(p, "id")}`.trim(),
+    },
+  },
+  composio_list_connections: {
+    view: {
+      output: false,
+      final: true,
+      snap: "structured",
+    },
+    run: () => ({ icon: "C", title: "Composio connections" }),
+    snap: (p) => codeOutputSnapshot("# Composio connections", p),
+    scroll: {
+      start: () => "C Composio connections",
+    },
+  },
+  gitlab_list_mrs: {
+    view: { output: false, final: true, snap: "structured" },
+    run: () => ({ icon: "G", title: "GitLab MRs" }),
+    snap: (p) => codeOutputSnapshot("# GitLab MRs", p),
+    scroll: { start: () => "G GitLab MRs" },
+  },
+  gitlab_get_mr: {
+    view: { output: false, final: true, snap: "structured" },
+    run: (p) => ({ icon: "G", title: title("GitLab MR", p, "id") }),
+    snap: (p) => codeOutputSnapshot(`# GitLab MR ${toolInput(p, "id")}`.trim(), p),
+    scroll: { start: (p) => `G GitLab MR ${toolInput(p, "id")}`.trim() },
+  },
+  gitlab_create_mr: {
+    view: { output: false, final: true, snap: "structured" },
+    run: (p) => ({ icon: "G", title: title("GitLab create MR", p, "title") }),
+    snap: (p) => codeOutputSnapshot(`# GitLab create MR ${toolInput(p, "title")}`.trim(), p),
+    scroll: { start: (p) => `G GitLab create MR ${toolInput(p, "title")}`.trim() },
+  },
+  gitlab_merge_mr: {
+    view: { output: false, final: true, snap: "structured" },
+    run: (p) => ({ icon: "G", title: title("GitLab merge MR", p, "id") }),
+    snap: (p) => codeOutputSnapshot(`# GitLab merge MR ${toolInput(p, "id")}`.trim(), p),
+    scroll: { start: (p) => `G GitLab merge MR ${toolInput(p, "id")}`.trim() },
+  },
+  gitlab_review_mr: {
+    view: { output: false, final: true, snap: "structured" },
+    run: (p) => ({ icon: "G", title: title("GitLab review MR", p, "id") }),
+    snap: (p) => codeOutputSnapshot(`# GitLab review MR ${toolInput(p, "id")}`.trim(), p),
+    scroll: { start: (p) => `G GitLab review MR ${toolInput(p, "id")}`.trim() },
+  },
+  gitlab_list_pipelines: {
+    view: { output: false, final: true, snap: "structured" },
+    run: () => ({ icon: "G", title: "GitLab pipelines" }),
+    snap: (p) => codeOutputSnapshot("# GitLab pipelines", p),
+    scroll: { start: () => "G GitLab pipelines" },
+  },
+  gitlab_trigger_pipeline: {
+    view: { output: false, final: true, snap: "structured" },
+    run: (p) => ({ icon: "G", title: title("GitLab trigger", p, "branch") }),
+    snap: (p) => codeOutputSnapshot(`# GitLab trigger ${toolInput(p, "branch")}`.trim(), p),
+    scroll: { start: (p) => `G GitLab trigger ${toolInput(p, "branch")}`.trim() },
+  },
+  gitlab_list_issues: {
+    view: { output: false, final: true, snap: "structured" },
+    run: () => ({ icon: "G", title: "GitLab issues" }),
+    snap: (p) => codeOutputSnapshot("# GitLab issues", p),
+    scroll: { start: () => "G GitLab issues" },
+  },
+  gitlab_create_issue: {
+    view: { output: false, final: true, snap: "structured" },
+    run: (p) => ({ icon: "G", title: title("GitLab create issue", p, "title") }),
+    snap: (p) => codeOutputSnapshot(`# GitLab create issue ${toolInput(p, "title")}`.trim(), p),
+    scroll: { start: (p) => `G GitLab create issue ${toolInput(p, "title")}`.trim() },
+  },
+  gitlab_get_diff: {
+    view: { output: false, final: true, snap: "structured" },
+    run: (p) => ({ icon: "G", title: title("GitLab diff", p, "id") }),
+    snap: (p) => codeOutputSnapshot(`# GitLab diff ${toolInput(p, "id")}`.trim(), p),
+    scroll: { start: (p) => `G GitLab diff ${toolInput(p, "id")}`.trim() },
+  },
+  gitlab_comment: {
+    view: { output: false, final: true, snap: "structured" },
+    run: (p) => ({ icon: "G", title: title("GitLab comment", p, "id") }),
+    snap: (p) => codeOutputSnapshot(`# GitLab comment ${toolInput(p, "id")}`.trim(), p),
+    scroll: { start: (p) => `G GitLab comment ${toolInput(p, "id")}`.trim() },
+  },
+  gitlab_get_pipeline_jobs: {
+    view: { output: false, final: true, snap: "structured" },
+    run: (p) => ({ icon: "G", title: title("GitLab jobs", p, "id") }),
+    snap: (p) => codeOutputSnapshot(`# GitLab jobs ${toolInput(p, "id")}`.trim(), p),
+    scroll: { start: (p) => `G GitLab jobs ${toolInput(p, "id")}`.trim() },
+  },
+  memory_search: {
+    view: { output: false, final: true, snap: "structured" },
+    run: (p) => ({ icon: "M", title: title("Memory search", p, "query") }),
+    snap: (p) => codeOutputSnapshot(`# Memory search ${toolInput(p, "query")}`.trim(), p),
+    scroll: { start: (p) => `M Memory search ${toolInput(p, "query")}`.trim() },
+  },
+  memory_save: {
+    view: { output: false, final: true, snap: "structured" },
+    run: (p) => ({ icon: "M", title: title("Memory save", p, "key") }),
+    snap: (p) => codeOutputSnapshot(`# Memory save ${toolInput(p, "key")}`.trim(), p),
+    scroll: { start: (p) => `M Memory save ${toolInput(p, "key")}`.trim() },
+  },
+  memory_list: {
+    view: { output: false, final: true, snap: "structured" },
+    run: () => ({ icon: "M", title: "Memory list" }),
+    snap: (p) => codeOutputSnapshot("# Memory list", p),
+    scroll: { start: () => "M Memory list" },
+  },
+  memory_delete: {
+    view: { output: false, final: true, snap: "structured" },
+    run: (p) => ({ icon: "M", title: title("Memory delete", p, "id") }),
+    snap: (p) => codeOutputSnapshot(`# Memory delete ${toolInput(p, "id")}`.trim(), p),
+    scroll: { start: (p) => `M Memory delete ${toolInput(p, "id")}`.trim() },
+  },
+  notebook: {
+    view: { output: false, final: true, snap: "structured" },
+    run: (p) => ({
+      icon: "N",
+      title: toolInput(p, "operation") ? title("Notebook", p, "operation") : "Notebook",
+      description: toolInput(p, "path"),
+    }),
+    snap: (p) => codeOutputSnapshot(`# Notebook ${toolInput(p, "path")}`.trim(), p),
+    scroll: { start: (p) => `N Notebook ${toolInput(p, "path")}`.trim() },
+  },
+  redo: {
+    view: { output: false, final: true, snap: "structured" },
+    run: (p) => ({ icon: "↻", title: title("Redo", p, "steps") }),
+    snap: (p) => codeOutputSnapshot("# Redo", p),
+    scroll: { start: () => "↻ Redo" },
+  },
+  create_task: {
+    view: { output: false, final: true, snap: "structured" },
+    run: (p) => ({ icon: "+", title: title("Task create", p, "content") }),
+    snap: taskCrudSnapshot,
+    scroll: { start: (p) => `+ Task create ${toolInput(p, "content")}`.trim() },
+  },
+  list_tasks: {
+    view: { output: false, final: true, snap: "structured" },
+    run: () => ({ icon: "#", title: "Task list" }),
+    snap: taskCrudSnapshot,
+    scroll: { start: () => "# Task list" },
+  },
+  update_task: {
+    view: { output: false, final: true, snap: "structured" },
+    run: (p) => ({ icon: "~", title: title("Task update", p, "id") }),
+    snap: taskCrudSnapshot,
+    scroll: { start: (p) => `~ Task update ${toolInput(p, "id")}`.trim() },
+  },
+  delete_task: {
+    view: { output: false, final: true, snap: "structured" },
+    run: (p) => ({ icon: "-", title: title("Task delete", p, "id") }),
+    snap: taskCrudSnapshot,
+    scroll: { start: (p) => `- Task delete ${toolInput(p, "id")}`.trim() },
+  },
+  undo: {
+    view: { output: false, final: true, snap: "structured" },
+    run: (p) => ({ icon: "↶", title: title("Undo", p, "steps") }),
+    snap: (p) => codeOutputSnapshot("# Undo", p),
+    scroll: { start: () => "↶ Undo" },
+  },
   plan_exit: {
     view: {
       output: true,
@@ -1275,6 +1684,64 @@ function runBash(p: ToolProps<typeof BashTool>): ToolInline {
     title: p.input.command || "",
     mode: "block",
     body: p.frame.status === "completed" ? text(p.frame.state.output).trim() : undefined,
+  }
+}
+
+function toolInput(p: ToolProps, key: string): string {
+  const input = dict(p.frame.input)
+  return text(input[key])
+}
+
+function toolOutput(p: ToolProps): ToolDict {
+  return dict(p.frame.state.output)
+}
+
+function title(prefix: string, p: ToolProps, key?: string): string {
+  const value = key ? toolInput(p, key) : ""
+  return value ? `${prefix} ${value}` : prefix
+}
+
+function codeSnapshot(titleText: string, value: unknown, file?: string): ToolSnapshot {
+  return {
+    kind: "code",
+    title: titleText,
+    content: typeof value === "string" ? value : JSON.stringify(value, null, 2),
+    ...(file ? { file } : {}),
+  }
+}
+
+function codeOutputSnapshot(titleText: string, p: ToolProps, pick?: (output: ToolDict) => unknown, file?: string): ToolSnapshot {
+  const output = toolOutput(p)
+  return codeSnapshot(titleText, pick ? pick(output) : output, file)
+}
+
+function taskCrudSnapshot(p: ToolProps): ToolSnapshot {
+  const output = toolOutput(p)
+  const tasks = Array.isArray(output.tasks)
+    ? output.tasks
+    : output.id && output.content
+      ? [output]
+      : []
+  const rows = tasks
+    .map((task) => {
+      const status = typeof task.status === "string" ? task.status : "pending"
+      const content = typeof task.content === "string" ? task.content : typeof task.id === "string" ? task.id : ""
+      if (!content) return ""
+      return `[${status}] ${content}`
+    })
+    .filter(Boolean)
+  return {
+    kind: "task",
+    title: "# Tasks",
+    rows: rows.length > 0 ? rows : [JSON.stringify(output, null, 2)],
+    tail:
+      typeof output.deleted === "boolean"
+        ? output.deleted
+          ? "deleted"
+          : "not deleted"
+        : typeof output.id === "string"
+          ? `id=${output.id}${typeof output.priority === "string" ? ` priority=${output.priority}` : ""}`
+          : "",
   }
 }
 
