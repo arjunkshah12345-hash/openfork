@@ -1,11 +1,9 @@
 import { define } from "@openfork-ai/plugin/v2/effect/plugin"
-import { ProviderV2 } from "../../provider"
-import { ModelV2 } from "../../model"
-import { Integration } from "../../integration"
+import { Effect } from "effect"
 
 export const CodingAgentsPlugin = define({
   id: "coding-agents",
-  effect: function* (ctx) {
+  effect: Effect.fn(function* (ctx) {
     yield* ctx.catalog.transform((catalog) => {
       // Codex CLI — free coding agent using OpenAI models via ChatGPT OAuth
       catalog.provider.update("codex", (provider) => {
