@@ -182,7 +182,7 @@ function UiI18nBridge(props: ParentProps) {
 
 declare global {
   interface Window {
-    __OPENCODE__?: {
+    __OPENFORK__?: {
       deepLinks?: string[]
     }
     api?: {

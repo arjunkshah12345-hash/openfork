@@ -3,7 +3,7 @@ import { Spec } from "../framework/spec"
 
 declare const OPENFORK_CLI_NAME: string | undefined
 
-export const Commands = Spec.make(typeof OPENFORK_CLI_NAME === "string" ? OPENCODE_CLI_NAME : "openfork", {
+export const Commands = Spec.make(typeof OPENFORK_CLI_NAME === "string" ? OPENFORK_CLI_NAME : "openfork", {
   description: "OpenCode 2.0 preview command line interface",
   commands: [
     Spec.make("api", {

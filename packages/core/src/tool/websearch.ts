@@ -76,7 +76,7 @@ export const defaultConfigLayer = Layer.sync(ConfigService, () =>
       process.env.OPENFORK_WEBSEARCH_PROVIDER === "exa" || process.env.OPENFORK_WEBSEARCH_PROVIDER === "parallel"
         ? process.env.OPENFORK_WEBSEARCH_PROVIDER
         : undefined,
-    enableExa: truthy("OPENCODE_EXPERIMENTAL") || truthy("OPENFORK_ENABLE_EXA") || truthy("OPENFORK_EXPERIMENTAL_EXA"),
+    enableExa: truthy("OPENFORK_EXPERIMENTAL") || truthy("OPENFORK_ENABLE_EXA") || truthy("OPENFORK_EXPERIMENTAL_EXA"),
     enableParallel: truthy("OPENFORK_ENABLE_PARALLEL") || truthy("OPENFORK_EXPERIMENTAL_PARALLEL"),
     exaApiKey: process.env.EXA_API_KEY,
     parallelApiKey: process.env.PARALLEL_API_KEY,

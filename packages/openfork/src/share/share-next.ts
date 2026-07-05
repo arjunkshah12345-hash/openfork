@@ -20,7 +20,7 @@ import { ProviderV2 } from "@openfork-ai/core/provider"
 import { ModelV2 } from "@openfork-ai/core/model"
 import { EventV2 } from "@openfork-ai/core/event"
 
-const disabled = process.env["OPENCODE_DISABLE_SHARE"] === "true" || process.env["OPENCODE_DISABLE_SHARE"] === "1"
+const disabled = process.env["OPENFORK_DISABLE_SHARE"] === "true" || process.env["OPENFORK_DISABLE_SHARE"] === "1"
 
 export type Api = {
   create: string

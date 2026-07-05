@@ -25,7 +25,7 @@ export const Event = FileSystemWatcher.Event
 
 const watcher = lazy((): typeof import("@parcel/watcher") | undefined => {
   try {
-    const libc = typeof OPENFORK_LIBC === "undefined" ? undefined : OPENCODE_LIBC
+    const libc = typeof OPENFORK_LIBC === "undefined" ? undefined : OPENFORK_LIBC
     const binding = require(
       `@parcel/watcher-${process.platform}-${process.arch}${process.platform === "linux" ? `-${libc || "glibc"}` : ""}`,
     )
