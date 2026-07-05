@@ -1,9 +1,9 @@
 import { EOL } from "os"
 import { Effect } from "effect"
-import { Catalog } from "@opencode-ai/core/catalog"
-import { LocationServiceMap, locationServiceMapLayer } from "@opencode-ai/core/location-services"
-import { Location } from "@opencode-ai/core/location"
-import { AbsolutePath } from "@opencode-ai/core/schema"
+import { Catalog } from "@openfork-ai/core/catalog"
+import { LocationServiceMap, locationServiceMapLayer } from "@openfork-ai/core/location-services"
+import { Location } from "@openfork-ai/core/location"
+import { AbsolutePath } from "@openfork-ai/core/schema"
 import { effectCmd } from "../../effect-cmd"
 
 export const V2Command = effectCmd({

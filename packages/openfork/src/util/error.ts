@@ -1,1 +1,1 @@
-export * from "@opencode-ai/tui/util/error"
+export * from "@openfork-ai/tui/util/error"

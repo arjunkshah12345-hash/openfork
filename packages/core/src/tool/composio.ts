@@ -1,6 +1,6 @@
 export * as ComposioTool from "./composio"
 
-import { ToolFailure } from "@opencode-ai/llm"
+import { ToolFailure } from "@openfork-ai/llm"
 import { Effect, Layer, Schema } from "effect"
 import { spawnSync } from "child_process"
 import { makeLocationNode } from "../effect/app-node"

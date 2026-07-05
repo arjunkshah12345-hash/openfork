@@ -1,1 +1,1 @@
-export * from "@opencode-ai/tui/util/record"
+export * from "@openfork-ai/tui/util/record"

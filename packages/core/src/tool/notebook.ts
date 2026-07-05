@@ -1,6 +1,6 @@
 export * as NotebookTool from "./notebook"
 
-import { ToolFailure } from "@opencode-ai/llm"
+import { ToolFailure } from "@openfork-ai/llm"
 import { Effect, Layer, Schema } from "effect"
 import { makeLocationNode } from "../effect/app-node"
 import { FileMutation } from "../file-mutation"

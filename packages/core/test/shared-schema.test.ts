@@ -1,35 +1,35 @@
 import { expect, test } from "bun:test"
 import { Schema } from "effect"
-import { AgentV2 } from "@opencode-ai/core/agent"
-import { ModelV2 } from "@opencode-ai/core/model"
-import { SessionV2 } from "@opencode-ai/core/session"
-import { Agent } from "@opencode-ai/schema/agent"
-import { Location } from "@opencode-ai/schema/location"
-import { Model } from "@opencode-ai/schema/model"
-import { AgentAttachment, FileAttachment, Prompt, Source } from "@opencode-ai/schema/prompt"
-import { Provider } from "@opencode-ai/schema/provider"
-import { Project } from "@opencode-ai/schema/project"
-import { ProjectDirectories } from "@opencode-ai/schema/project-directories"
-import { PermissionV1 } from "@opencode-ai/schema/permission-v1"
-import { Session } from "@opencode-ai/schema/session"
-import { SessionInput } from "@opencode-ai/schema/session-input"
-import { SessionMessage } from "@opencode-ai/schema/session-message"
-import { Workspace } from "@opencode-ai/schema/workspace"
-import { Command } from "@opencode-ai/schema/command"
-import { Connection } from "@opencode-ai/schema/connection"
-import { Credential } from "@opencode-ai/schema/credential"
-import { FileSystem } from "@opencode-ai/schema/filesystem"
-import { Integration } from "@opencode-ai/schema/integration"
-import { LLM } from "@opencode-ai/schema/llm"
-import { Permission } from "@opencode-ai/schema/permission"
-import { Plugin } from "@opencode-ai/schema/plugin"
-import { Pty } from "@opencode-ai/schema/pty"
-import { Reference } from "@opencode-ai/schema/reference"
-import { SessionTodo } from "@opencode-ai/schema/session-todo"
-import { Skill } from "@opencode-ai/schema/skill"
-import { AbsolutePath, DateTimeUtcFromMillis, optional, statics } from "@opencode-ai/schema/schema"
-import { ProviderV2 } from "@opencode-ai/core/provider"
-import { PluginV2 } from "@opencode-ai/core/plugin"
+import { AgentV2 } from "@openfork-ai/core/agent"
+import { ModelV2 } from "@openfork-ai/core/model"
+import { SessionV2 } from "@openfork-ai/core/session"
+import { Agent } from "@openfork-ai/schema/agent"
+import { Location } from "@openfork-ai/schema/location"
+import { Model } from "@openfork-ai/schema/model"
+import { AgentAttachment, FileAttachment, Prompt, Source } from "@openfork-ai/schema/prompt"
+import { Provider } from "@openfork-ai/schema/provider"
+import { Project } from "@openfork-ai/schema/project"
+import { ProjectDirectories } from "@openfork-ai/schema/project-directories"
+import { PermissionV1 } from "@openfork-ai/schema/permission-v1"
+import { Session } from "@openfork-ai/schema/session"
+import { SessionInput } from "@openfork-ai/schema/session-input"
+import { SessionMessage } from "@openfork-ai/schema/session-message"
+import { Workspace } from "@openfork-ai/schema/workspace"
+import { Command } from "@openfork-ai/schema/command"
+import { Connection } from "@openfork-ai/schema/connection"
+import { Credential } from "@openfork-ai/schema/credential"
+import { FileSystem } from "@openfork-ai/schema/filesystem"
+import { Integration } from "@openfork-ai/schema/integration"
+import { LLM } from "@openfork-ai/schema/llm"
+import { Permission } from "@openfork-ai/schema/permission"
+import { Plugin } from "@openfork-ai/schema/plugin"
+import { Pty } from "@openfork-ai/schema/pty"
+import { Reference } from "@openfork-ai/schema/reference"
+import { SessionTodo } from "@openfork-ai/schema/session-todo"
+import { Skill } from "@openfork-ai/schema/skill"
+import { AbsolutePath, DateTimeUtcFromMillis, optional, statics } from "@openfork-ai/schema/schema"
+import { ProviderV2 } from "@openfork-ai/core/provider"
+import { PluginV2 } from "@openfork-ai/core/plugin"
 
 test("Core reuses the canonical shared schemas", async () => {
   const [
@@ -55,27 +55,27 @@ test("Core reuses the canonical shared schemas", async () => {
     coreSchema,
     coreWorkspace,
   ] = await Promise.all([
-    import("@opencode-ai/core/command"),
-    import("@opencode-ai/core/integration/connection"),
-    import("@opencode-ai/core/credential"),
-    import("@opencode-ai/core/filesystem"),
-    import("@opencode-ai/core/integration"),
-    import("@opencode-ai/core/location"),
-    import("@opencode-ai/llm"),
-    import("@opencode-ai/core/permission"),
-    import("@opencode-ai/core/v1/permission"),
-    import("@opencode-ai/core/project/copy"),
-    import("@opencode-ai/core/pty"),
-    import("@opencode-ai/core/project/schema"),
-    import("@opencode-ai/core/reference"),
-    import("@opencode-ai/core/session/input"),
-    import("@opencode-ai/core/session/message"),
-    import("@opencode-ai/core/session/todo"),
-    import("@opencode-ai/core/session/prompt"),
-    import("@opencode-ai/core/skill"),
-    import("@opencode-ai/core/v2-schema"),
-    import("@opencode-ai/core/schema"),
-    import("@opencode-ai/core/workspace"),
+    import("@openfork-ai/core/command"),
+    import("@openfork-ai/core/integration/connection"),
+    import("@openfork-ai/core/credential"),
+    import("@openfork-ai/core/filesystem"),
+    import("@openfork-ai/core/integration"),
+    import("@openfork-ai/core/location"),
+    import("@openfork-ai/llm"),
+    import("@openfork-ai/core/permission"),
+    import("@openfork-ai/core/v1/permission"),
+    import("@openfork-ai/core/project/copy"),
+    import("@openfork-ai/core/pty"),
+    import("@openfork-ai/core/project/schema"),
+    import("@openfork-ai/core/reference"),
+    import("@openfork-ai/core/session/input"),
+    import("@openfork-ai/core/session/message"),
+    import("@openfork-ai/core/session/todo"),
+    import("@openfork-ai/core/session/prompt"),
+    import("@openfork-ai/core/skill"),
+    import("@openfork-ai/core/v2-schema"),
+    import("@openfork-ai/core/schema"),
+    import("@openfork-ai/core/workspace"),
   ])
 
   const schemas = [

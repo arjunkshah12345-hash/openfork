@@ -1,6 +1,6 @@
 export * as CommitTool from "./commit"
 
-import { ToolFailure } from "@opencode-ai/llm"
+import { ToolFailure } from "@openfork-ai/llm"
 import { Effect, Layer, Schema } from "effect"
 import { ChildProcess } from "effect/unstable/process"
 import { Duration } from "effect"
