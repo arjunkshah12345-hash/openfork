@@ -159,3 +159,65 @@ const table = sqliteTable("session", {
 - Keep delivery vocabulary explicit. Prompts steer by default and promote at the next safe provider-turn boundary while the current drain requires continuation. An explicit `queue` input remains pending until the Session would otherwise become idle; promote one queued input at that boundary, then reevaluate continuation before promoting another. Promoting any new user input resets the selected agent's provider-turn allowance; a batch of steers resets it once.
 - Keep EventV2 replay owner claims separate from clustered Session execution ownership.
 - Keep the System Context algebra, registry, and built-ins in `src/system-context`; keep Context Source producers with their observed domains, and keep Session History selection plus Context Epoch persistence Session-owned.
+
+## 🎯 Development Guide
+
+### System Prompts
+
+OpenFork uses specialized system prompts for different AI providers and tools:
+
+- **Providers**: Check `packages/openfork/src/session/system.ts` and `packages/openfork/src/session/prompt/` for provider-specific prompts
+- **Composio**: Unified tool integration and coordination
+- **Supermemory**: Persistent memory context management
+- **Mem0**: Cross-session memory sharing
+- **OpenSearch**: Search and indexing capabilities
+- **Remote Tools**: Shell, Git, and deployment operations
+
+### CLI Commands
+
+Core commands for managing OpenFork:
+
+- `openfork`: Launch interactive terminal UI
+- `openfork serve`: Start headless API server
+- `openfork agent`: Manage AI agents
+- `openfork integrations`: Manage tool integrations
+- `openfork config`: Configure settings
+
+### Model Providers
+
+Supported providers with valid OpenFork model IDs:
+
+- **Anthropic** (claude)
+- **OpenAI** (gpt, o1, o3)
+- **Google** (gemini)
+- **xAI** (grok)
+- **Groq** (llama, mixtral)
+- **Together AI** (open-source models)
+- **AWS Bedrock**, **Azure**, **Google Vertex AI**
+- **OpenRouter**, **Cerebras**, **DeepInfra**
+- **Custom** OpenAI-compatible endpoints
+
+### CLI Integration Commands
+
+OpenFork provides these CLI commands for managing integrations:
+
+- `openfork integrations`: Manage tool integrations (Composio, Supermemory, Mem0, OpenSearch, Remote Tools)
+- `openfork integrations composio`: Connect to Composio platform
+- `openfork integrations supermemory`: Connect to Supermemory memory system  
+- `openfork integrations mem0`: Connect to Mem0 memory manager
+- `openfork integrations opensearch`: Connect to OpenSearch
+- `openfork integrations remote`: Configure remote tool access
+
+### Development Workflows
+
+1. **Running OpenFork**: Use `bun run --cwd packages/openfork --conditions=browser src/index.ts` or `bun dev`
+2. **Testing**: Run tests from package directories (e.g., `cd packages/openfork && bun test`)
+3. **Type Checking**: Use `bun turbo typecheck` from package directories
+4. **Configuration**: Edit `~/.config/openfork/openfork.jsonc`
+
+### System Prompt Guidelines
+
+- Provider-specific prompts are determined automatically in `SessionPrompt.environment()`
+- Advanced tools (Composio, Supermemory, Mem0, OpenSearch) have dedicated prompts based on provider detection
+- Remote tools are enabled for providers that include "remote" or "tool" in their ID
+- Each prompt guides the agent on how to interact with its respective system

@@ -29,6 +29,7 @@ import { DbCommand } from "./cli/cmd/db"
 import { errorMessage } from "./util/error"
 import { PluginCommand } from "./cli/cmd/plug"
 import { Heap } from "./cli/heap"
+import { IntegrationsCommand } from "./cli/cmd/integrations"
 
 const args = hideBin(process.argv)
 
@@ -81,6 +82,7 @@ const cli = yargs(args)
   .command(AcpCommand)
   .command(McpCommand)
   .command(TuiThreadCommand)
+  .command(IntegrationsCommand)
   .command(AttachCommand)
   .command(RunCommand)
   .command(GenerateCommand)

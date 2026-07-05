@@ -54,6 +54,10 @@ import { DialogAgent } from "./component/dialog-agent"
 import { DialogSessionList } from "./component/dialog-session-list"
 import { DialogWorkspaceList } from "./component/dialog-workspace-list"
 import { DialogConsoleOrg } from "./component/dialog-console-org"
+import { DialogService } from "./component/dialog-service"
+import { DialogGithub } from "./component/dialog-github"
+import { DialogSessionManage } from "./component/dialog-session-manage"
+import { DialogDb } from "./component/dialog-db"
 import { ThemeProvider, useTheme } from "./context/theme"
 import { Home } from "./routes/home"
 import { Session } from "./routes/session"
@@ -135,6 +139,10 @@ const appBindingCommands = [
   "app.console",
   "composio.dialog",
   "acp.dialog",
+  "service.dialog",
+  "github.dialog",
+  "session.manage",
+  "db.dialog",
   "tailscale.dialog",
   "supermemory.dialog",
   "app.heap_snapshot",
@@ -738,6 +746,232 @@ function App(props: { onSnapshot?: () => Promise<string[]>; pluginHost: TuiPlugi
         slashAliases: ["memory", "sm"],
         run: () => {
           dialog.replace(() => <DialogSuperMemory />)
+        },
+      },
+      {
+        name: "service.dialog",
+        title: "Service — background server",
+        category: "System",
+        slashName: "service",
+        slashAliases: ["server", "daemon"],
+        run: () => {
+          dialog.replace(() => <DialogService />)
+        },
+      },
+      {
+        name: "session.manage",
+        title: "Session management",
+        category: "Session",
+        slashName: "session",
+        slashAliases: ["export", "import"],
+        run: () => {
+          dialog.replace(() => <DialogSessionManage />)
+        },
+      },
+      {
+        name: "github.dialog",
+        title: "GitHub integration",
+        category: "System",
+        slashName: "github",
+        slashAliases: ["actions", "gh"],
+        run: () => {
+          dialog.replace(() => <DialogGithub />)
+        },
+      },
+      {
+        name: "db.dialog",
+        title: "Database utilities",
+        category: "System",
+        slashName: "db",
+        slashAliases: ["database", "sql"],
+        run: () => {
+          dialog.replace(() => <DialogDb />)
+        },
+      },
+      {
+        name: "plugin.manage",
+        title: "Manage plugins",
+        category: "System",
+        slashName: "plugins",
+        slashAliases: ["plug", "extensions"],
+        run: () => {
+          dialog.replace(() => <DialogStatus />)
+        },
+      },
+      {
+        name: "web.ui",
+        title: "Web UI",
+        category: "System",
+        slashName: "web",
+        slashAliases: ["ui", "dashboard"],
+        run: () => {
+          toast.show({
+            variant: "info",
+            title: "Web UI",
+            message: "Run: openfork web\n\nStarts the web dashboard in your browser.",
+            duration: 6000,
+          })
+          dialog.clear()
+        },
+      },
+      {
+        name: "serve.api",
+        title: "API server",
+        category: "System",
+        slashName: "serve",
+        slashAliases: ["api", "server"],
+        run: () => {
+          toast.show({
+            variant: "info",
+            title: "API Server",
+            message: "Run: openfork serve\n\nStarts the headless API server on localhost.",
+            duration: 6000,
+          })
+          dialog.clear()
+        },
+      },
+      {
+        name: "attach.remote",
+        title: "Attach to remote",
+        category: "System",
+        slashName: "attach",
+        slashAliases: ["remote-connect", "connect-remote"],
+        run: () => {
+          toast.show({
+            variant: "info",
+            title: "Attach Remote",
+            message: "Run: openfork attach <url>\n\nConnect to a remote OpenFork server.",
+            duration: 6000,
+          })
+          dialog.clear()
+        },
+      },
+      {
+        name: "stats.view",
+        title: "View statistics",
+        category: "System",
+        slashName: "stats",
+        slashAliases: ["statistics", "usage"],
+        run: () => {
+          toast.show({
+            variant: "info",
+            title: "Statistics",
+            message: "Run: openfork stats\n\nShows usage statistics and model costs.",
+            duration: 6000,
+          })
+          dialog.clear()
+        },
+      },
+      {
+        name: "run.prompt",
+        title: "Run headless prompt",
+        category: "System",
+        slashName: "run",
+        slashAliases: ["exec", "headless"],
+        run: () => {
+          toast.show({
+            variant: "info",
+            title: "Headless Run",
+            message: "Run: openfork run <message>\n\nSend a prompt without starting the TUI.",
+            duration: 6000,
+          })
+          dialog.clear()
+        },
+      },
+      {
+        name: "generate.code",
+        title: "Generate",
+        category: "System",
+        slashName: "generate",
+        slashAliases: ["gen"],
+        run: () => {
+          toast.show({
+            variant: "info",
+            title: "Generate",
+            message: "Run: openfork generate",
+            duration: 5000,
+          })
+          dialog.clear()
+        },
+      },
+      {
+        name: "pr.manage",
+        title: "PR review",
+        category: "System",
+        slashName: "pr",
+        slashAliases: ["pull-request", "review"],
+        run: () => {
+          toast.show({
+            variant: "info",
+            title: "PR Review",
+            message: "Run: openfork pr <number>\n\nReview a pull request with context from the repo.",
+            duration: 6000,
+          })
+          dialog.clear()
+        },
+      },
+      {
+        name: "api.request",
+        title: "API request",
+        category: "System",
+        slashName: "api",
+        slashAliases: ["rest", "http"],
+        run: () => {
+          toast.show({
+            variant: "info",
+            title: "API Request",
+            message: "Run: openfork api <method> <path>\n\nMake a request to the running server.",
+            duration: 6000,
+          })
+          dialog.clear()
+        },
+      },
+      {
+        name: "migrate.v2",
+        title: "Migrate v1 data",
+        category: "System",
+        slashName: "migrate",
+        slashAliases: ["migration"],
+        run: () => {
+          toast.show({
+            variant: "info",
+            title: "Migrate v1 to v2",
+            message: "Run: openfork migrate\n\nMigrate v1 session data to the v2 format.",
+            duration: 6000,
+          })
+          dialog.clear()
+        },
+      },
+      {
+        name: "uninstall.app",
+        title: "Uninstall OpenFork",
+        category: "System",
+        slashName: "uninstall",
+        slashAliases: ["remove", "delete"],
+        run: () => {
+          toast.show({
+            variant: "warning",
+            title: "Uninstall",
+            message: "Run: openfork uninstall\n\nThis will remove OpenFork from your system.",
+            duration: 6000,
+          })
+          dialog.clear()
+        },
+      },
+      {
+        name: "console.account",
+        title: "Console account",
+        category: "Provider",
+        slashName: "console",
+        slashAliases: ["account", "login", "logout"],
+        run: () => {
+          toast.show({
+            variant: "info",
+            title: "Console Account",
+            message: "Run: openfork console login | logout | switch | orgs | open\nManage your OpenFork console account.",
+            duration: 6000,
+          })
+          dialog.clear()
         },
       },
       {
