@@ -556,7 +556,7 @@
     },
     "packages/openfork": {
       "name": "openfork",
-      "version": "1.17.13",
+      "version": "1.17.20",
       "bin": {
         "openfork": "./bin/openfork",
       },

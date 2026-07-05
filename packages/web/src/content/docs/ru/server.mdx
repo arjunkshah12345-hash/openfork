@@ -1,19 +1,19 @@
 ---
 title: Сервер
-description: Взаимодействуйте с сервером opencode через HTTP.
+description: Взаимодействуйте с сервером openfork через HTTP.
 ---
 
 import config from "../../../../config.mjs"
 export const typesUrl = `${config.github}/blob/dev/packages/sdk/js/src/gen/types.gen.ts`
 
-Команда `opencode serve` запускает автономный HTTP-сервер, который предоставляет конечную точку OpenAPI, которую может использовать клиент с открытым кодом.
+Команда `openfork serve` запускает автономный HTTP-сервер, который предоставляет конечную точку OpenAPI, которую может использовать клиент с открытым кодом.
 
 ---
 
 ### Использование
 
 ```bash
-opencode serve [--port <number>] [--hostname <string>] [--cors <origin>]
+openfork serve [--port <number>] [--hostname <string>] [--cors <origin>]
 ```
 
 #### Параметры
@@ -23,41 +23,41 @@ opencode serve [--port <number>] [--hostname <string>] [--cors <origin>]
 | `--port`        | Порт для прослушивания                      | `4096`           |
 | `--hostname`    | Имя хоста для прослушивания                 | `127.0.0.1`      |
 | `--mdns`        | Включить обнаружение mDNS                   | `false`          |
-| `--mdns-domain` | Пользовательское доменное имя для mDNS      | `opencode.local` |
+| `--mdns-domain` | Пользовательское доменное имя для mDNS      | `openfork.local` |
 | `--cors`        | Разрешенные дополнительные источники (CORS) | `[]`             |
 
 `--cors` можно передать несколько раз:
 
 ```bash
-opencode serve --cors http://localhost:5173 --cors https://app.example.com
+openfork serve --cors http://localhost:5173 --cors https://app.example.com
 ```
 
 ---
 
 ### Аутентификация
 
-Установите `OPENCODE_SERVER_PASSWORD`, чтобы защитить сервер с помощью базовой аутентификации HTTP. Имя пользователя по умолчанию — `opencode` или установите `OPENCODE_SERVER_USERNAME`, чтобы переопределить его. Это относится как к `opencode serve`, так и к `opencode web`.
+Установите `OPENFORK_SERVER_PASSWORD`, чтобы защитить сервер с помощью базовой аутентификации HTTP. Имя пользователя по умолчанию — `openfork` или установите `OPENFORK_SERVER_USERNAME`, чтобы переопределить его. Это относится как к `openfork serve`, так и к `openfork web`.
 
 ```bash
-OPENCODE_SERVER_PASSWORD=your-password opencode serve
+OPENFORK_SERVER_PASSWORD=your-password openfork serve
 ```
 
 ---
 
 ### Как это работает
 
-Когда вы запускаете `opencode`, он запускает TUI и сервер. Где находится TUI
+Когда вы запускаете `openfork`, он запускает TUI и сервер. Где находится TUI
 клиент, который общается с сервером. Сервер предоставляет спецификацию OpenAPI 3.1.
 конечная точка. Эта конечная точка также используется для создания файла [SDK](/docs/sdk).
 
 :::tip
-Используйте сервер opencode для программного взаимодействия с открытым кодом.
+Используйте сервер openfork для программного взаимодействия с открытым кодом.
 :::
 
 Эта архитектура позволяет открытому коду поддерживать несколько клиентов и позволяет программно взаимодействовать с открытым кодом.
 
-Вы можете запустить `opencode serve`, чтобы запустить автономный сервер. Если у вас есть
-TUI с открытым кодом запущен, `opencode serve` запустит новый сервер.
+Вы можете запустить `openfork serve`, чтобы запустить автономный сервер. Если у вас есть
+TUI с открытым кодом запущен, `openfork serve` запустит новый сервер.
 
 ---
 
@@ -65,7 +65,7 @@ TUI с открытым кодом запущен, `opencode serve` запуст
 
 Когда вы запускаете TUI, он случайным образом назначает порт и имя хоста. Вместо этого вы можете передать `--hostname` и `--port` [flags](/docs/cli). Затем используйте это для подключения к его серверу.
 
-Конечную точку [`/tui`](#tui) можно использовать для управления TUI через сервер. Например, вы можете предварительно заполнить или запустить подсказку. Эта настройка используется плагинами opencode [IDE](/docs/ide).
+Конечную точку [`/tui`](#tui) можно использовать для управления TUI через сервер. Например, вы можете предварительно заполнить или запустить подсказку. Эта настройка используется плагинами openfork [IDE](/docs/ide).
 
 ---
 
@@ -83,7 +83,7 @@ For example, `http://localhost:4096/doc`. Use the spec to generate clients or in
 
 ## API
 
-Сервер opencode предоставляет следующие API.
+Сервер openfork предоставляет следующие API.
 
 ---
 
