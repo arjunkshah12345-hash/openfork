@@ -17,13 +17,25 @@ async function publish(dir: string, name: string, version: string) {
     console.log(`already published ${name}@${version}`)
     return
   }
+  await $`find . -maxdepth 1 -name '*.tgz' -delete`.cwd(dir)
   await $`bun pm pack`.cwd(dir)
-  await $`npm publish *.tgz --access public --tag ${Script.channel}`.cwd(dir)
+  for (let attempt = 1; attempt <= 5; attempt++) {
+    try {
+      await $`npm publish *.tgz --access public --tag ${Script.channel}`.cwd(dir)
+      return
+    } catch (error) {
+      if (attempt === 5) throw error
+      const delayMs = 1500 * attempt
+      console.warn(`publish failed for ${name}@${version} (attempt ${attempt}); retrying in ${delayMs}ms`)
+      await new Promise((resolve) => setTimeout(resolve, delayMs))
+    }
+  }
 }
 
 const binaries: Record<string, string> = {}
-for (const filepath of new Bun.Glob("*/package.json").scanSync({ cwd: "./dist" })) {
-  const pkg = await Bun.file(`./dist/${filepath}`).json()
+for (const filepath of new Bun.Glob("dist/*/package.json").scanSync()) {
+  const pkg = await Bun.file(filepath).json()
+  if (pkg.name === "openfork") continue
   binaries[pkg.name] = pkg.version
 }
 console.log("binaries", binaries)
@@ -72,11 +84,10 @@ await Bun.file(`./dist/${pkg.name}/package.json`).write(
   ),
 )
 
-// Publish all platform-specific packages in parallel, then the wrapper
-const tasks = Object.entries(binaries).map(async ([name]) => {
-  await publish(`./dist/${name}`, name, binaries[name])
-})
-await Promise.all(tasks)
+// Publish platform-specific packages serially to avoid registry flakiness, then the wrapper
+for (const [name, version] of Object.entries(binaries)) {
+  await publish(`./dist/${name}`, name, version)
+}
 await publish(`./dist/${pkg.name}`, pkg.name, version)
 
 console.log(`Published ${pkg.name}@${version}`)

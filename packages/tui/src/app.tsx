@@ -64,6 +64,7 @@ import { Session } from "./routes/session"
 import { PromptHistoryProvider } from "./component/prompt/history"
 import { FrecencyProvider } from "./component/prompt/frecency"
 import { PromptStashProvider } from "./component/prompt/stash"
+import { PromptQueueProvider } from "./context/prompt-queue"
 import { DialogAlert } from "./ui/dialog-alert"
 import { DialogConfirm } from "./ui/dialog-confirm"
 import { ToastProvider, useToast } from "./ui/toast"
@@ -324,10 +325,11 @@ export const run = Effect.fn("Tui.run")(function* (input: TuiInput) {
                                                 <DataProvider>
                                                   <ThemeProvider mode={mode}>
                                                     <LocalProvider>
-                                                      <PromptStashProvider>
-                                                        <DialogProvider>
-                                                          <FrecencyProvider>
-                                                            <PromptHistoryProvider>
+                                                       <PromptStashProvider>
+                                                         <PromptQueueProvider>
+                                                           <DialogProvider>
+                                                             <FrecencyProvider>
+                                                               <PromptHistoryProvider>
                                                               <PromptRefProvider>
                                                                 <EditorContextProvider>
                                                                   <LocationProvider>
@@ -338,10 +340,11 @@ export const run = Effect.fn("Tui.run")(function* (input: TuiInput) {
                                                                   </LocationProvider>
                                                                 </EditorContextProvider>
                                                               </PromptRefProvider>
-                                                            </PromptHistoryProvider>
-                                                          </FrecencyProvider>
-                                                        </DialogProvider>
-                                                      </PromptStashProvider>
+                                                             </PromptHistoryProvider>
+                                                           </FrecencyProvider>
+                                                         </DialogProvider>
+                                                       </PromptQueueProvider>
+                                                     </PromptStashProvider>
                                                     </LocalProvider>
                                                   </ThemeProvider>
                                                 </DataProvider>
@@ -1112,6 +1115,70 @@ function App(props: { onSnapshot?: () => Promise<string[]>; pluginHost: TuiPlugi
         slashName: "exit",
         slashAliases: ["quit", "q"],
         run: () => exit(),
+        category: "System",
+      },
+      {
+        name: "providers.list",
+        title: "List providers",
+        slashName: "providers",
+        slashAliases: ["models"],
+        run: () => {
+          toast.show({
+            variant: "info",
+            title: "Providers",
+            message: "Run: openfork providers list\n\nOr use /connect to add a new provider.",
+            duration: 5000,
+          })
+          dialog.clear()
+        },
+        category: "Provider",
+      },
+      {
+        name: "session.export",
+        title: "Export session",
+        slashName: "export",
+        slashAliases: ["save-session"],
+        run: () => {
+          toast.show({
+            variant: "info",
+            title: "Export Session",
+            message: "Run: openfork export <sessionID>\n\nExports session data to a JSON file.",
+            duration: 5000,
+          })
+          dialog.clear()
+        },
+        category: "System",
+      },
+      {
+        name: "session.import",
+        title: "Import sessions",
+        slashName: "import",
+        slashAliases: ["load-session"],
+        run: () => {
+          toast.show({
+            variant: "info",
+            title: "Import Sessions",
+            message: "Run: openfork import <file>\n\nImports session data from a JSON file.",
+            duration: 5000,
+          })
+          dialog.clear()
+        },
+        category: "System",
+      },
+      {
+        name: "integrations.manage",
+        title: "Manage integrations",
+        slashName: "integrations",
+        slashAliases: ["integration", "tools"],
+        run: () => {
+          toast.show({
+            variant: "info",
+            title: "Integrations",
+            message: "Run: openfork integrations\n\nManages Composio, Supermemory, Mem0, OpenSearch, and remote tools.",
+            duration: 6000,
+          })
+          dialog.clear()
+        },
         category: "System",
       },
       {

@@ -56,6 +56,8 @@ import { useTuiConfig } from "../../config"
 import { usePromptWorkspace } from "./workspace"
 import { usePromptMove } from "./move"
 import { readLocalAttachment } from "./local-attachment"
+import { usePromptQueue } from "../../context/prompt-queue"
+import { DialogPromptQueue } from "../dialog-prompt-queue"
 
 registerOpencodeSpinner()
 
@@ -159,6 +161,8 @@ export function Prompt(props: PromptProps) {
   const dialog = useDialog()
   const toast = useToast()
   const status = createMemo(() => sync.data.session_status?.[props.sessionID ?? ""] ?? { type: "idle" })
+  const isBusy = createMemo(() => status().type === "busy" || status().type === "retry")
+  const queue = usePromptQueue()
   const history = usePromptHistory()
   const stash = usePromptStash()
   const keymap = useOpencodeKeymap()
@@ -550,6 +554,39 @@ export function Prompt(props: PromptProps) {
           move.open()
         },
       },
+      {
+        title: "Prompt queue",
+        desc: "View and manage queued prompts",
+        name: "prompt.queue",
+        category: "Prompt",
+        slashName: "queue",
+        run: () => {
+          dialog.replace(() => (
+            <DialogPromptQueue
+              onEdit={(id) => {
+                const item = queue.items.find((x) => x.id === id)
+                if (item) {
+                  input.setText(item.input)
+                  setStore("prompt", {
+                    input: item.input,
+                    parts: item.parts,
+                  })
+                  restoreExtmarksFromParts(item.parts)
+                  input.gotoBufferEnd()
+                  queue.remove(id)
+                }
+              }}
+              onSendNow={(id) => {
+                const item = queue.items.find((x) => x.id === id)
+                if (item) {
+                  queue.remove(id)
+                  runQueuedPrompt(item)
+                }
+              }}
+            />
+          ))
+        },
+      },
     ].map((entry) => ({
       namespace: "palette",
       ...entry,
@@ -926,20 +963,57 @@ export function Prompt(props: PromptProps) {
 
   let submitting = false
   async function submit() {
-    // Prevent overlapping invocations (e.g. a double-pressed Enter, or the
-    // input's native onSubmit racing another dispatch). Without this guard,
-    // a second call slips past the empty-input check before the first call
-    // clears `store.prompt.input`, then awaits its own `session.create` and
-    // ultimately reads the now-empty store — sending a phantom empty prompt
-    // to a freshly created session.
     if (submitting) return false
     submitting = true
     try {
+      if (props.sessionID && isBusy() && !store.prompt.input.startsWith("/")) {
+        queue.enqueue({
+          input: store.prompt.input,
+          parts: store.prompt.parts,
+          mode: store.mode,
+          agent: local.agent.current()?.name ?? "default",
+          model: `${local.model.current()?.providerID ?? "unknown"}/${local.model.current()?.modelID ?? "unknown"}`,
+          variant: local.model.variant.current(),
+        })
+        history.append({ ...store.prompt, mode: store.mode })
+        input.clear()
+        input.extmarks.clear()
+        setStore("prompt", { input: "", parts: [] })
+        setStore("extmarkToPartIndex", new Map())
+        props.onSubmit?.()
+        toast.show({ variant: "info", title: "Queued", message: `Prompt queued (#${queue.length}). ${queue.length > 0 ? "Will send when current turn completes." : ""}`, duration: 3000 })
+        return true
+      }
       return await submitInner()
     } finally {
       submitting = false
     }
   }
+
+  async function runQueuedPrompt(item: Parameters<typeof queue.enqueue>[0] & { id?: string }) {
+    const oldInput = store.prompt.input
+    const oldParts = store.prompt.parts
+    input.setText(item.input)
+    setStore("prompt", {
+      input: item.input,
+      parts: item.parts,
+    })
+    restoreExtmarksFromParts(item.parts)
+    await submitInner()
+    input.setText(oldInput)
+    setStore("prompt", { input: oldInput, parts: oldParts })
+    restoreExtmarksFromParts(oldParts)
+  }
+
+  createEffect(() => {
+    const s = status()
+    if (s.type === "idle" && queue.length > 0) {
+      const next = queue.dequeue()
+      if (next) {
+        void runQueuedPrompt(next)
+      }
+    }
+  })
 
   async function submitInner() {
     workspace.clearNotice()
@@ -1065,6 +1139,28 @@ export function Prompt(props: PromptProps) {
         command: inputText,
       })
       setStore("mode", "normal")
+    } else if (inputText.trim().toLowerCase().startsWith("/queue")) {
+      dialog.replace(() => (
+        <DialogPromptQueue
+          onEdit={(id) => {
+            const item = queue.items.find((x) => x.id === id)
+            if (item) {
+              input.setText(item.input)
+              setStore("prompt", { input: item.input, parts: item.parts })
+              restoreExtmarksFromParts(item.parts)
+              input.gotoBufferEnd()
+              queue.remove(id)
+            }
+          }}
+          onSendNow={(id) => {
+            const item = queue.items.find((x) => x.id === id)
+            if (item) {
+              queue.remove(id)
+              void runQueuedPrompt(item)
+            }
+          }}
+        />
+      ))
     } else if (
       inputText.startsWith("/") &&
       sync.data.command.some((x) => x.name === inputText.split("\n")[0].split(" ")[0].slice(1))
@@ -1363,6 +1459,50 @@ export function Prompt(props: PromptProps) {
             flexGrow={1}
             width="100%"
           >
+            <Show when={queue.length > 0}>
+                <box width="100%" paddingBottom={1}>
+                <box
+                  width="100%"
+                  backgroundColor={theme.warning ? RGBA.fromValues(theme.warning.r, theme.warning.g, theme.warning.b, 0.15) : RGBA.fromValues(80, 60, 0, 40)}
+                  paddingX={1}
+                  paddingY={0}
+                >
+                  <span style={{ fg: theme.text }}>
+                    {" \u23ce "}{queue.length} queued prompt{queue.length > 1 ? "s" : ""}
+                    {" \u2014 "}
+                    <box
+                      onMouseUp={() => {
+                        dialog.replace(() => (
+                          <DialogPromptQueue
+                            onEdit={(id) => {
+                              const item = queue.items.find((x) => x.id === id)
+                              if (item) {
+                                input.setText(item.input)
+                                setStore("prompt", { input: item.input, parts: item.parts })
+                                restoreExtmarksFromParts(item.parts)
+                                input.gotoBufferEnd()
+                                queue.remove(id)
+                              }
+                            }}
+                            onSendNow={(id) => {
+                              const item = queue.items.find((x) => x.id === id)
+                              if (item) {
+                                queue.remove(id)
+                                void runQueuedPrompt(item)
+                              }
+                            }}
+                          />
+                        ))
+                      }}
+                    >
+                      <span style={{ fg: theme.textMuted, underline: true }}>
+                        {"View (/queue)"}
+                      </span>
+                    </box>
+                  </span>
+                </box>
+              </box>
+            </Show>
             <textarea
               width="100%"
               placeholder={placeholderText()}
