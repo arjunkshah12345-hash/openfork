@@ -46,6 +46,7 @@ import { DialogStatus } from "./component/dialog-status"
 import { DialogDebug } from "./component/dialog-debug"
 import { DialogComposio } from "./component/dialog-composio"
 import { DialogTailscale } from "./component/dialog-tailscale"
+import { DialogSuperMemory } from "./component/dialog-supermemory"
 import { DialogThemeList } from "./component/dialog-theme-list"
 import { DialogHelp } from "./ui/dialog-help"
 import { DialogAgent } from "./component/dialog-agent"
@@ -133,6 +134,7 @@ const appBindingCommands = [
   "app.console",
   "composio.dialog",
   "tailscale.dialog",
+  "supermemory.dialog",
   "app.heap_snapshot",
   "terminal.suspend",
   "terminal.title.toggle",
@@ -714,6 +716,16 @@ function App(props: { onSnapshot?: () => Promise<string[]>; pluginHost: TuiPlugi
         slashAliases: ["remote", "ts"],
         run: () => {
           dialog.replace(() => <DialogTailscale />)
+        },
+      },
+      {
+        name: "supermemory.dialog",
+        title: "SuperMemory memory layer",
+        category: "Agent",
+        slashName: "supermemory",
+        slashAliases: ["memory", "sm"],
+        run: () => {
+          dialog.replace(() => <DialogSuperMemory />)
         },
       },
       {
