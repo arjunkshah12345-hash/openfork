@@ -1,99 +1,192 @@
-<p align="center">
-  <a href="https://openfork.dev">
-    <picture>
-      <source srcset="packages/console/app/src/asset/logo-ornate-dark.svg" media="(prefers-color-scheme: dark)">
-      <source srcset="packages/console/app/src/asset/logo-ornate-light.svg" media="(prefers-color-scheme: light)">
-      <img src="packages/console/app/src/asset/logo-ornate-light.svg" alt="OpenFork logo">
-    </picture>
-  </a>
-</p>
-<p align="center">The open source AI coding agent. A fork of OpenCode.</p>
-<p align="center">
-  <a href="https://www.npmjs.com/package/openfork"><img alt="npm" src="https://img.shields.io/npm/v/openfork?style=flat-square" /></a>
-</p>
+<div align="center">
+  <picture>
+    <source srcset="packages/console/app/src/asset/logo-ornate-dark.svg" media="(prefers-color-scheme: dark)">
+    <source srcset="packages/console/app/src/asset/logo-ornate-light.svg" media="(prefers-color-scheme: light)">
+    <img src="packages/console/app/src/asset/logo-ornate-light.svg" alt="OpenFork" width="400">
+  </picture>
 
-<p align="center">
-  <a href="README.md">English</a> |
-  <a href="README.zh.md">简体中文</a> |
-  <a href="README.zht.md">繁體中文</a> |
-  <a href="README.ko.md">한국어</a> |
-  <a href="README.de.md">Deutsch</a> |
-  <a href="README.es.md">Español</a> |
-  <a href="README.fr.md">Français</a> |
-  <a href="README.it.md">Italiano</a> |
-  <a href="README.da.md">Dansk</a> |
-  <a href="README.ja.md">日本語</a> |
-  <a href="README.pl.md">Polski</a> |
-  <a href="README.ru.md">Русский</a> |
-  <a href="README.bs.md">Bosanski</a> |
-  <a href="README.ar.md">العربية</a> |
-  <a href="README.no.md">Norsk</a> |
-  <a href="README.br.md">Português (Brasil)</a> |
-  <a href="README.th.md">ไทย</a> |
-  <a href="README.tr.md">Türkçe</a> |
-  <a href="README.uk.md">Українська</a> |
-  <a href="README.bn.md">বাংলা</a> |
-  <a href="README.gr.md">Ελληνικά</a> |
-  <a href="README.vi.md">Tiếng Việt</a>
-</p>
+  <p><strong>The open source AI coding agent.</strong></p>
+  <p>A community-driven fork of OpenCode with enhanced features, expanded provider support, and active development.</p>
+
+  <p>
+    <a href="https://www.npmjs.com/package/openfork"><img alt="npm" src="https://img.shields.io/npm/v/openfork?style=flat-square&logo=npm" /></a>
+    <a href="https://www.npmjs.com/package/openfork"><img alt="npm downloads" src="https://img.shields.io/npm/dm/openfork?style=flat-square" /></a>
+    <img alt="license" src="https://img.shields.io/github/license/anomalyco/opencode?style=flat-square" />
+    <img alt="bun" src="https://img.shields.io/badge/bun-1.3%2B-blue?style=flat-square&logo=bun" />
+  </p>
+</div>
+
+<br />
 
 [![OpenFork Terminal UI](packages/web/src/assets/lander/screenshot.png)](https://openfork.dev)
 
 ---
 
-### Installation
+## 🚀 What is OpenFork?
+
+**OpenFork** is an AI-powered coding agent that runs in your terminal — think of it as a collaborative pair programmer that can understand your codebase, write code, run commands, and manage complex development tasks. It's built on the solid foundation of [OpenCode](https://github.com/anomalyco/opencode), with additional features, expanded provider support, and an active development pace.
+
+**Key capabilities:**
+- 🧠 **Multi-provider AI** — works with Anthropic, OpenAI, Google, Groq, and [dozens more](https://openfork.dev/docs/providers)
+- 💻 **Terminal-native** — full TUI with syntax highlighting, code editing, and shell access
+- 🏗️ **Dual agents** — **build** (full access) and **plan** (read-only analysis) modes
+- 🔌 **Extensible** — plugin system, MCP support, and custom tooling
+- 📁 **Project-aware** — understands your project structure, conventions, and dependencies
+- 🔒 **Permission system** — granular control over file, shell, and tool access
+
+---
+
+## 📦 Installation
 
 ```bash
-# YOLO
+# One-liner (recommended)
 curl -fsSL https://openfork.dev/install | bash
 
-# Package managers
-npm i -g openfork@latest              # or bun/pnpm/yarn
-mise use -g openfork                 # Any OS
+# npm
+npm i -g openfork@latest
+
+# bun / pnpm / yarn
+bun add -g openfork
+pnpm add -g openfork
+yarn global add openfork
 ```
 
 > [!TIP]
-> Remove versions older than 0.1.x before installing.
+> Remove previous versions of opencode/opencode-ai before installing.
 
-### Desktop App (BETA)
-
-OpenFork is also available as a desktop application.
-
-#### Installation Directory
-
-The install script respects the following priority order for the installation path:
-
-1. `$OPENFORK_INSTALL_DIR` - Custom installation directory
-2. `$XDG_BIN_DIR` - XDG Base Directory Specification compliant path
-3. `$HOME/.openfork/bin` - Default fallback
+### Verify installation
 
 ```bash
-# Examples
-OPENFORK_INSTALL_DIR=/usr/local/bin curl -fsSL https://openfork.dev/install | bash
-XDG_BIN_DIR=$HOME/.local/bin curl -fsSL https://openfork.dev/install | bash
+openfork --help
 ```
 
-### Agents
+---
 
-OpenFork includes two built-in agents you can switch between with the `Tab` key.
+## 🎯 Quick Start
 
-- **build** - Default, full-access agent for development work
-- **plan** - Read-only agent for analysis and code exploration
-  - Denies file edits by default
-  - Asks permission before running bash commands
-  - Ideal for exploring unfamiliar codebases or planning changes
+```bash
+# Open the terminal UI in the current directory
+openfork
 
-Also included is a **general** subagent for complex searches and multistep tasks.
-This is used internally and can be invoked using `@general` in messages.
+# Start in a specific project
+openfork /path/to/your/project
 
-Learn more about [agents](https://openfork.dev/docs/agents).
+# Start the headless API server
+openfork serve
 
-### Documentation
+# Open the web interface
+openfork web
+```
 
-For more info on how to configure OpenFork, [**head over to our docs**](https://openfork.dev/docs).
-
-### Contributing
-
-If you're interested in contributing to OpenFork, please read our [contributing docs](./CONTRIBUTING.md) before submitting a pull request.
+OpenFork starts in **build** mode (full access). Press `Tab` to switch to **plan** mode (read-only). Use `@general` to invoke the general sub-agent for complex multi-step tasks.
 
 ---
+
+## ✨ Features
+
+### 🧩 Dual Agent System
+
+| Mode | Access | Use Case |
+|------|--------|----------|
+| **build** | Full read/write + shell | Development, coding, debugging |
+| **plan** | Read-only | Code review, analysis, planning |
+
+Switch between modes with the `Tab` key at any time.
+
+### 🌐 Provider Ecosystem
+
+OpenFork supports every major AI provider out of the box:
+
+- **Anthropic** (Claude)
+- **OpenAI** (GPT-4, o1, o3)
+- **Google** (Gemini)
+- **Groq**, **Mistral**, **Perplexity**
+- **xAI** (Grok), **Cohere**, **Together AI**
+- **AWS Bedrock**, **Azure**, **Google Vertex AI**
+- **OpenRouter**, **Cerebras**, **DeepInfra**
+- Custom OpenAI-compatible endpoints
+
+Configure providers in `~/.config/openfork/opencode.jsonc`.
+
+### 🛠️ Powerful Tooling
+
+- **File operations** — read, write, edit, patch files with precision
+- **Shell access** — run commands with permission gating
+- **Web search** — fetch documentation, APIs, and references
+- **Code search** — grep, glob, and ripgrep across your project
+- **LSP integration** — go-to-definition, references, diagnostics
+- **Git awareness** — understands your commit history and diffs
+- **Task management** — track progress across multi-step operations
+
+### 🔌 Extensibility
+
+- **Plugin system** — extend OpenFork with custom tools and providers
+- **MCP support** — connect to the Model Context Protocol ecosystem
+- **Custom agents** — define specialized agents for your workflow
+- **Embedded mode** — integrate OpenFork into your own applications via `@openfork-ai/sdk`
+
+---
+
+## 🛠️ Development
+
+```bash
+# Requirements: Bun 1.3+
+bun install
+
+# Start the dev server
+bun dev
+
+# Run against a different directory
+bun dev /path/to/project
+
+# TypeScript typecheck
+bun turbo typecheck
+
+# Run tests
+cd packages/openfork && bun test
+```
+
+### Project Structure
+
+```
+openfork/
+├── packages/
+│   ├── openfork/         # Core business logic & server
+│   ├── app/              # Shared web UI components (SolidJS)
+│   ├── tui/              # Terminal UI (SolidJS + opentui)
+│   ├── desktop/          # Electron desktop app
+│   ├── core/             # Shared core infrastructure
+│   ├── cli/              # CLI packaging & distribution
+│   ├── sdk/              # Client SDK
+│   ├── plugin/           # Plugin system (@openfork-ai/plugin)
+│   ├── protocol/         # API protocol definitions
+│   ├── schema/           # Shared Schema library
+│   └── client/           # HTTP client (generated)
+└── packages/openfork/    # Main application entry point
+```
+
+---
+
+## 📚 Documentation
+
+For comprehensive documentation, including:
+
+- [Configuration guide](https://openfork.dev/docs)
+- [Provider setup](https://openfork.dev/docs/providers)
+- [Custom agents](https://openfork.dev/docs/agents)
+- [Plugin development](https://openfork.dev/docs/plugins)
+- [API reference](https://openfork.dev/docs/api)
+
+Visit **[openfork.dev/docs](https://openfork.dev/docs)**.
+
+---
+
+## 🤝 Contributing
+
+We welcome contributions! See [CONTRIBUTING.md](./CONTRIBUTING.md) for guidelines.
+
+---
+
+## 📄 License
+
+MIT — see [LICENSE](./LICENSE).

@@ -16,10 +16,9 @@
     "typecheck": "bun turbo typecheck",
     "upgrade-opentui": "bun run script/upgrade-opentui.ts",
     "postinstall": "bun run --cwd packages/core fix-node-pty",
-    "prepare": "husky",
-    "random": "echo 'Random script'",
+
     "sso": "aws sso login --sso-session=openfork --no-browser",
-    "test": "echo 'do not run tests from root' && exit 1"
+    "test": "echo 'Run tests from individual packages (e.g. cd packages/openfork && bun test)'"
   },
   "workspaces": {
     "packages": [
