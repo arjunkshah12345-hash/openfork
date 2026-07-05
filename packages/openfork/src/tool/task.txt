@@ -1,13 +1,31 @@
 Launch a new agent to handle complex, multistep tasks autonomously.
 
-When using the Task tool, you must specify a subagent_type parameter to select which agent type to use.
+## WHEN TO SPAWN A SUBAGENT (use this tool):
+- The task requires deep exploration across multiple files or directories
+- You need to research a complex question about the codebase architecture
+- The task involves multiple sequential steps (read → plan → edit → verify)
+- You want to parallelize work by launching independent agents concurrently
+- The task requires a specialized agent type (explore, general, etc.)
+- You need to investigate something while continuing other work (use background=true)
 
-When NOT to use the Task tool:
-- If you want to read a specific file path, use the Read or Glob tool instead of the Task tool, to find the match more quickly
-- If you are searching for a specific class definition like "class Foo", use the Grep tool instead, to find the match more quickly
-- If you are searching for code within a specific file or set of 2-3 files, use the Read tool instead of the Task tool, to find the match more quickly
-- If no available agent is a good fit for the task, use other tools directly
+## WHEN NOT TO SPAWN (handle directly):
+- Simple file reads or searches — use Read, Grep, or Glob directly
+- Single-file edits — use Write or Edit directly
+- Running a quick shell command — use Bash directly
+- Tasks you can complete in 1-2 tool calls yourself
+- When no available agent is a good fit for the task
 
+## USAGE GUIDELINES:
+1. Launch multiple agents concurrently whenever possible to maximize performance; use a single message with multiple tool calls
+2. Once you delegate work to an agent, do NOT duplicate that work yourself. Continue with non-overlapping tasks, or wait for the result
+3. For background tasks, you will be notified automatically when finished
+4. Each agent starts with fresh context unless you provide task_id to resume a prior session
+5. Your prompt should contain a highly detailed task description specifying exactly what the agent should return
+6. Clearly tell the agent whether you expect it to write code or just do research
+7. If an agent type description mentions proactive use, try to use it without the user asking first
+
+## AVAILABLE AGENT TYPES:
+When using the Task tool, you must specify a subagent_type to select which agent type to use.
 
 Usage notes:
 1. Launch multiple agents concurrently whenever possible, to maximize performance; to do that, use a single message with multiple tool uses

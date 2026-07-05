@@ -44,7 +44,7 @@ export class Service extends ConfigService.Service<Service>()("@openfork/Runtime
   experimentalLspTy: bool("OPENFORK_EXPERIMENTAL_LSP_TY"),
   experimentalLspTool: enabledByExperimental("OPENFORK_EXPERIMENTAL_LSP_TOOL"),
   experimentalOxfmt: enabledByExperimental("OPENFORK_EXPERIMENTAL_OXFMT"),
-  experimentalPlanMode: enabledByExperimental("OPENFORK_EXPERIMENTAL_PLAN_MODE"),
+  experimentalPlanMode: Config.boolean("OPENFORK_EXPERIMENTAL_PLAN_MODE").pipe(Config.withDefault(true)),
   experimentalCodeMode: enabledByExperimental("OPENFORK_EXPERIMENTAL_CODE_MODE"),
   experimentalEventSystem: enabledByExperimental("OPENFORK_EXPERIMENTAL_EVENT_SYSTEM"),
   experimentalWorkspaces: enabledByExperimental("OPENFORK_EXPERIMENTAL_WORKSPACES"),
