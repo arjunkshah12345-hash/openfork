@@ -1,0 +1,170 @@
+{
+  "typography": [
+    {
+      "role": "display",
+      "fontFamily": "Berkeley Mono",
+      "fontSize": "38px",
+      "fontWeight": "700",
+      "lineHeight": "57px",
+      "letterSpacing": "normal",
+      "color": "#201D1D",
+      "sampleText": "The open source AI coding agent"
+    },
+    {
+      "role": "heading",
+      "fontFamily": "Berkeley Mono",
+      "fontSize": "16px",
+      "fontWeight": "700",
+      "lineHeight": "24px",
+      "letterSpacing": "normal",
+      "color": "#201D1D",
+      "sampleText": "What is OpenFork?"
+    },
+    {
+      "role": "body",
+      "fontFamily": "Berkeley Mono",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "lineHeight": "32px",
+      "letterSpacing": "normal",
+      "color": "#646262",
+      "sampleText": "Free models included or connect any model from any provider,"
+    }
+  ],
+  "spacing": {
+    "observed": [
+      8,
+      10,
+      12,
+      16,
+      20,
+      24,
+      32,
+      40,
+      64,
+      80
+    ],
+    "baseUnit": 8
+  },
+  "radius": [
+    "4px"
+  ],
+  "shadows": [],
+  "buttons": [
+    {
+      "label": "curl",
+      "background": "transparent",
+      "backgroundImage": "",
+      "backdropFilter": "",
+      "color": "#201D1D",
+      "padding": "16px 0px",
+      "borderRadius": "0px",
+      "border": "",
+      "boxShadow": "none",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "height": "50px"
+    },
+    {
+      "label": "curl -fsSL https://openfork.ai/install |",
+      "background": "transparent",
+      "backgroundImage": "",
+      "backdropFilter": "",
+      "color": "#646262",
+      "padding": "8px 16px 8px 8px",
+      "borderRadius": "4px",
+      "border": "0px none rgb(100, 98, 98)",
+      "boxShadow": "none",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "height": "24px"
+    },
+    {
+      "label": "What is OpenFork?",
+      "background": "transparent",
+      "backgroundImage": "",
+      "backdropFilter": "",
+      "color": "#201D1D",
+      "padding": "0px",
+      "borderRadius": "0px",
+      "border": "0px none rgb(32, 29, 29)",
+      "boxShadow": "none",
+      "fontSize": "16px",
+      "fontWeight": "500",
+      "height": "32px"
+    },
+    {
+      "label": "Subscribe",
+      "background": "#201D1D",
+      "backgroundImage": "",
+      "backdropFilter": "",
+      "color": "#FDFCFC",
+      "padding": "4px 20px",
+      "borderRadius": "4px",
+      "border": "0px none rgb(253, 252, 252)",
+      "boxShadow": "none",
+      "fontSize": "16px",
+      "fontWeight": "500",
+      "height": "40px"
+    },
+    {
+      "label": "English",
+      "background": "transparent",
+      "backgroundImage": "",
+      "backdropFilter": "",
+      "color": "#9A9898",
+      "padding": "0px",
+      "borderRadius": "0px",
+      "border": "0px none rgb(154, 152, 152)",
+      "boxShadow": "none",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "height": "24px"
+    }
+  ],
+  "cards": [],
+  "nav": {
+    "label": "navigation",
+    "background": "transparent",
+    "backgroundImage": "",
+    "backdropFilter": "",
+    "color": "#646262",
+    "padding": "0px",
+    "borderRadius": "0px",
+    "border": "0px none rgb(100, 98, 98)",
+    "boxShadow": "none",
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "height": "40px"
+  },
+  "chips": [],
+  "statCells": [],
+  "tabs": [
+    {
+      "label": "curl",
+      "background": "transparent",
+      "color": "#201D1D",
+      "padding": "16px 0px",
+      "borderRadius": "0px",
+      "border": "",
+      "boxShadow": "none",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "height": "50px"
+    },
+    {
+      "label": "npm",
+      "background": "transparent",
+      "color": "#9A9898",
+      "padding": "16px 0px",
+      "borderRadius": "0px",
+      "border": "",
+      "boxShadow": "none",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "height": "50px"
+    }
+  ],
+  "backgrounds": [],
+  "glass": []
+}

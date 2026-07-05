@@ -1,0 +1,473 @@
+{
+  "files": [
+    {
+      "file": "IBMPlexMono-Bold-BV9METIw.woff",
+      "family": "IBM Plex Mono",
+      "rawFamily": "IBM Plex Mono",
+      "subfamily": "Bold",
+      "postscript": "IBMPlexMono-Bold",
+      "weight": 700,
+      "style": "normal",
+      "variationAxes": [],
+      "identified": true,
+      "isIcon": false
+    },
+    {
+      "file": "IBMPlexMono-Bold-Cyrillic-nvZLiZK6.woff2",
+      "family": "IBM Plex Mono",
+      "rawFamily": "IBM Plex Mono",
+      "subfamily": "Bold",
+      "postscript": "IBMPlexMono-Bold",
+      "weight": 700,
+      "style": "normal",
+      "variationAxes": [],
+      "identified": true,
+      "isIcon": false
+    },
+    {
+      "file": "IBMPlexMono-Bold-DXjtWYQI.woff2",
+      "family": "IBM Plex Mono",
+      "rawFamily": "IBM Plex Mono",
+      "subfamily": "Bold",
+      "postscript": "IBMPlexMono-Bold",
+      "weight": 700,
+      "style": "normal",
+      "variationAxes": [],
+      "identified": true,
+      "isIcon": false
+    },
+    {
+      "file": "IBMPlexMono-Bold-Latin2-DAZxErNs.woff2",
+      "family": "IBM Plex Mono",
+      "rawFamily": "IBM Plex Mono",
+      "subfamily": "Bold",
+      "postscript": "IBMPlexMono-Bold",
+      "weight": 700,
+      "style": "normal",
+      "variationAxes": [],
+      "identified": true,
+      "isIcon": false
+    },
+    {
+      "file": "IBMPlexMono-Bold-Latin3-D_utWMu8.woff2",
+      "family": "IBM Plex Mono",
+      "rawFamily": "IBM Plex Mono",
+      "subfamily": "Bold",
+      "postscript": "IBMPlexMono-Bold",
+      "weight": 700,
+      "style": "normal",
+      "variationAxes": [],
+      "identified": true,
+      "isIcon": false
+    },
+    {
+      "file": "IBMPlexMono-Bold-Pi-DnmNI11F.woff2",
+      "family": "IBM Plex Mono",
+      "rawFamily": "IBM Plex Mono",
+      "subfamily": "Bold",
+      "postscript": "IBMPlexMono-Bold",
+      "weight": 700,
+      "style": "normal",
+      "variationAxes": [],
+      "identified": true,
+      "isIcon": false
+    },
+    {
+      "file": "IBMPlexSans-Bold-BcmtwC_I.woff",
+      "family": "IBM Plex Sans",
+      "rawFamily": "IBM Plex Sans",
+      "subfamily": "Bold",
+      "postscript": "IBMPlexSans-Bold",
+      "weight": 700,
+      "style": "normal",
+      "variationAxes": [],
+      "identified": true,
+      "isIcon": false
+    },
+    {
+      "file": "IBMPlexSans-Bold-CDYgCOW4.woff2",
+      "family": "IBM Plex Sans",
+      "rawFamily": "IBM Plex Sans",
+      "subfamily": "Bold",
+      "postscript": "IBMPlexSans-Bold",
+      "weight": 700,
+      "style": "normal",
+      "variationAxes": [],
+      "identified": true,
+      "isIcon": false
+    },
+    {
+      "file": "IBMPlexSans-Bold-Cyrillic-nddwtMws.woff2",
+      "family": "IBM Plex Sans",
+      "rawFamily": "IBM Plex Sans",
+      "subfamily": "Bold",
+      "postscript": "IBMPlexSans-Bold",
+      "weight": 700,
+      "style": "normal",
+      "variationAxes": [],
+      "identified": true,
+      "isIcon": false
+    },
+    {
+      "file": "IBMPlexSans-Bold-Latin2-DOLj-U8V.woff2",
+      "family": "IBM Plex Sans",
+      "rawFamily": "IBM Plex Sans",
+      "subfamily": "Bold",
+      "postscript": "IBMPlexSans-Bold",
+      "weight": 700,
+      "style": "normal",
+      "variationAxes": [],
+      "identified": true,
+      "isIcon": false
+    },
+    {
+      "file": "IBMPlexSans-Bold-Latin3-CJiHVIxP.woff2",
+      "family": "IBM Plex Sans",
+      "rawFamily": "IBM Plex Sans",
+      "subfamily": "Bold",
+      "postscript": "IBMPlexSans-Bold",
+      "weight": 700,
+      "style": "normal",
+      "variationAxes": [],
+      "identified": true,
+      "isIcon": false
+    },
+    {
+      "file": "IBMPlexSans-Bold-Pi-3sWwl5vp.woff2",
+      "family": "IBM Plex Sans",
+      "rawFamily": "IBM Plex Sans",
+      "subfamily": "Bold",
+      "postscript": "IBMPlexSans-Bold",
+      "weight": 700,
+      "style": "normal",
+      "variationAxes": [],
+      "identified": true,
+      "isIcon": false
+    },
+    {
+      "file": "IBMPlexSansCondensed-Bold-BTKwCA0-.woff",
+      "family": "IBM Plex Sans Cond",
+      "rawFamily": "IBM Plex Sans Cond",
+      "subfamily": "Bold",
+      "postscript": "IBMPlexSansCond-Bold",
+      "weight": 700,
+      "style": "normal",
+      "variationAxes": [],
+      "identified": true,
+      "isIcon": false
+    },
+    {
+      "file": "IBMPlexSansCondensed-Bold-CbJiWeiF.woff2",
+      "family": "IBM Plex Sans Cond",
+      "rawFamily": "IBM Plex Sans Cond",
+      "subfamily": "Bold",
+      "postscript": "IBMPlexSansCond-Bold",
+      "weight": 700,
+      "style": "normal",
+      "variationAxes": [],
+      "identified": true,
+      "isIcon": false
+    },
+    {
+      "file": "IBMPlexSansCondensed-Bold-Latin1--Xqv4fQO.woff2",
+      "family": "IBM Plex Sans Cond",
+      "rawFamily": "IBM Plex Sans Cond",
+      "subfamily": "Bold",
+      "postscript": "IBMPlexSansCond-Bold",
+      "weight": 700,
+      "style": "normal",
+      "variationAxes": [],
+      "identified": true,
+      "isIcon": false
+    },
+    {
+      "file": "IBMPlexSansCondensed-Bold-Latin2-BEx3UvVU.woff2",
+      "family": "IBM Plex Sans Cond",
+      "rawFamily": "IBM Plex Sans Cond",
+      "subfamily": "Bold",
+      "postscript": "IBMPlexSansCond-Bold",
+      "weight": 700,
+      "style": "normal",
+      "variationAxes": [],
+      "identified": true,
+      "isIcon": false
+    },
+    {
+      "file": "IBMPlexSansCondensed-Bold-Latin3-BHV_YNUL.woff2",
+      "family": "IBM Plex Sans Cond",
+      "rawFamily": "IBM Plex Sans Cond",
+      "subfamily": "Bold",
+      "postscript": "IBMPlexSansCond-Bold",
+      "weight": 700,
+      "style": "normal",
+      "variationAxes": [],
+      "identified": true,
+      "isIcon": false
+    },
+    {
+      "file": "IBMPlexSansCondensed-Bold-Pi-Bc9xpNqG.woff2",
+      "family": "IBM Plex Sans Cond",
+      "rawFamily": "IBM Plex Sans Cond",
+      "subfamily": "Bold",
+      "postscript": "IBMPlexSansCond-Bold",
+      "weight": 700,
+      "style": "normal",
+      "variationAxes": [],
+      "identified": true,
+      "isIcon": false
+    },
+    {
+      "file": "IBMPlexSansDevanagari-Bold-B8bIma_g.woff2",
+      "family": "IBM Plex Sans Devanagari",
+      "rawFamily": "IBM Plex Sans Devanagari",
+      "subfamily": "Bold",
+      "postscript": "IBMPlexSansDevanagari-Bold",
+      "weight": 700,
+      "style": "normal",
+      "variationAxes": [],
+      "identified": true,
+      "isIcon": false
+    },
+    {
+      "file": "IBMPlexSansDevanagari-Bold-G0fX6kfn.woff",
+      "family": "IBM Plex Sans Devanagari",
+      "rawFamily": "IBM Plex Sans Devanagari",
+      "subfamily": "Bold",
+      "postscript": "IBMPlexSansDevanagari-Bold",
+      "weight": 700,
+      "style": "normal",
+      "variationAxes": [],
+      "identified": true,
+      "isIcon": false
+    },
+    {
+      "file": "IBMPlexSansDevanagari-ExtraLight-CEyKCy5C.woff",
+      "family": "IBM Plex Sans Devanagari ExtLt",
+      "rawFamily": "IBM Plex Sans Devanagari ExtLt",
+      "subfamily": "Regular",
+      "postscript": "IBMPlexSansDevanagari-ExtLt",
+      "weight": 200,
+      "style": "normal",
+      "variationAxes": [],
+      "identified": true,
+      "isIcon": false
+    },
+    {
+      "file": "IBMPlexSansDevanagari-ExtraLight-CPw5BrYo.woff2",
+      "family": "IBM Plex Sans Devanagari ExtLt",
+      "rawFamily": "IBM Plex Sans Devanagari ExtLt",
+      "subfamily": "Regular",
+      "postscript": "IBMPlexSansDevanagari-ExtLt",
+      "weight": 200,
+      "style": "normal",
+      "variationAxes": [],
+      "identified": true,
+      "isIcon": false
+    },
+    {
+      "file": "IBMPlexSansDevanagari-Light-BmOKO4HG.woff2",
+      "family": "IBM Plex Sans Devanagari",
+      "rawFamily": "IBM Plex Sans Devanagari Light",
+      "subfamily": "Regular",
+      "postscript": "IBMPlexSansDevanagari-Light",
+      "weight": 300,
+      "style": "normal",
+      "variationAxes": [],
+      "identified": true,
+      "isIcon": false
+    },
+    {
+      "file": "IBMPlexSansDevanagari-Light-qgo63jTN.woff",
+      "family": "IBM Plex Sans Devanagari",
+      "rawFamily": "IBM Plex Sans Devanagari Light",
+      "subfamily": "Regular",
+      "postscript": "IBMPlexSansDevanagari-Light",
+      "weight": 300,
+      "style": "normal",
+      "variationAxes": [],
+      "identified": true,
+      "isIcon": false
+    },
+    {
+      "file": "IBMPlexSansHebrew-Bold-BsFGii-3.woff",
+      "family": "IBM Plex Sans Hebrew",
+      "rawFamily": "IBM Plex Sans Hebrew",
+      "subfamily": "Bold",
+      "postscript": "IBMPlexSansHebrew-Bold",
+      "weight": 700,
+      "style": "normal",
+      "variationAxes": [],
+      "identified": true,
+      "isIcon": false
+    },
+    {
+      "file": "IBMPlexSansHebrew-Bold-CzXqq3Wx.woff2",
+      "family": "IBM Plex Sans Hebrew",
+      "rawFamily": "IBM Plex Sans Hebrew",
+      "subfamily": "Bold",
+      "postscript": "IBMPlexSansHebrew-Bold",
+      "weight": 700,
+      "style": "normal",
+      "variationAxes": [],
+      "identified": true,
+      "isIcon": false
+    },
+    {
+      "file": "IBMPlexSansHebrew-ExtraLight-BIjZl6nM.woff",
+      "family": "IBM Plex Sans Hebrew ExtLt",
+      "rawFamily": "IBM Plex Sans Hebrew ExtLt",
+      "subfamily": "Regular",
+      "postscript": "IBMPlexSansHebrew-ExtLt",
+      "weight": 200,
+      "style": "normal",
+      "variationAxes": [],
+      "identified": true,
+      "isIcon": false
+    },
+    {
+      "file": "IBMPlexSansHebrew-ExtraLight-NZmBYzg2.woff2",
+      "family": "IBM Plex Sans Hebrew ExtLt",
+      "rawFamily": "IBM Plex Sans Hebrew ExtLt",
+      "subfamily": "Regular",
+      "postscript": "IBMPlexSansHebrew-ExtLt",
+      "weight": 200,
+      "style": "normal",
+      "variationAxes": [],
+      "identified": true,
+      "isIcon": false
+    },
+    {
+      "file": "IBMPlexSansHebrew-Light-BK_qQrR4.woff",
+      "family": "IBM Plex Sans Hebrew",
+      "rawFamily": "IBM Plex Sans Hebrew Light",
+      "subfamily": "Regular",
+      "postscript": "IBMPlexSansHebrew-Light",
+      "weight": 300,
+      "style": "normal",
+      "variationAxes": [],
+      "identified": true,
+      "isIcon": false
+    },
+    {
+      "file": "IBMPlexSansHebrew-Light-Xhy12JAS.woff2",
+      "family": "IBM Plex Sans Hebrew",
+      "rawFamily": "IBM Plex Sans Hebrew Light",
+      "subfamily": "Regular",
+      "postscript": "IBMPlexSansHebrew-Light",
+      "weight": 300,
+      "style": "normal",
+      "variationAxes": [],
+      "identified": true,
+      "isIcon": false
+    }
+  ],
+  "families": [
+    {
+      "family": "IBM Plex Mono",
+      "weights": [
+        700
+      ],
+      "variable": false,
+      "fileCount": 6,
+      "files": [
+        "IBMPlexMono-Bold-BV9METIw.woff",
+        "IBMPlexMono-Bold-Cyrillic-nvZLiZK6.woff2",
+        "IBMPlexMono-Bold-DXjtWYQI.woff2",
+        "IBMPlexMono-Bold-Latin2-DAZxErNs.woff2",
+        "IBMPlexMono-Bold-Latin3-D_utWMu8.woff2",
+        "IBMPlexMono-Bold-Pi-DnmNI11F.woff2"
+      ]
+    },
+    {
+      "family": "IBM Plex Sans",
+      "weights": [
+        700
+      ],
+      "variable": false,
+      "fileCount": 6,
+      "files": [
+        "IBMPlexSans-Bold-BcmtwC_I.woff",
+        "IBMPlexSans-Bold-CDYgCOW4.woff2",
+        "IBMPlexSans-Bold-Cyrillic-nddwtMws.woff2",
+        "IBMPlexSans-Bold-Latin2-DOLj-U8V.woff2",
+        "IBMPlexSans-Bold-Latin3-CJiHVIxP.woff2",
+        "IBMPlexSans-Bold-Pi-3sWwl5vp.woff2"
+      ]
+    },
+    {
+      "family": "IBM Plex Sans Cond",
+      "weights": [
+        700
+      ],
+      "variable": false,
+      "fileCount": 6,
+      "files": [
+        "IBMPlexSansCondensed-Bold-BTKwCA0-.woff",
+        "IBMPlexSansCondensed-Bold-CbJiWeiF.woff2",
+        "IBMPlexSansCondensed-Bold-Latin1--Xqv4fQO.woff2",
+        "IBMPlexSansCondensed-Bold-Latin2-BEx3UvVU.woff2",
+        "IBMPlexSansCondensed-Bold-Latin3-BHV_YNUL.woff2",
+        "IBMPlexSansCondensed-Bold-Pi-Bc9xpNqG.woff2"
+      ]
+    },
+    {
+      "family": "IBM Plex Sans Devanagari",
+      "weights": [
+        300,
+        700
+      ],
+      "variable": false,
+      "fileCount": 4,
+      "files": [
+        "IBMPlexSansDevanagari-Bold-B8bIma_g.woff2",
+        "IBMPlexSansDevanagari-Bold-G0fX6kfn.woff",
+        "IBMPlexSansDevanagari-Light-BmOKO4HG.woff2",
+        "IBMPlexSansDevanagari-Light-qgo63jTN.woff"
+      ]
+    },
+    {
+      "family": "IBM Plex Sans Devanagari ExtLt",
+      "weights": [
+        200
+      ],
+      "variable": false,
+      "fileCount": 2,
+      "files": [
+        "IBMPlexSansDevanagari-ExtraLight-CEyKCy5C.woff",
+        "IBMPlexSansDevanagari-ExtraLight-CPw5BrYo.woff2"
+      ]
+    },
+    {
+      "family": "IBM Plex Sans Hebrew",
+      "weights": [
+        300,
+        700
+      ],
+      "variable": false,
+      "fileCount": 4,
+      "files": [
+        "IBMPlexSansHebrew-Bold-BsFGii-3.woff",
+        "IBMPlexSansHebrew-Bold-CzXqq3Wx.woff2",
+        "IBMPlexSansHebrew-Light-BK_qQrR4.woff",
+        "IBMPlexSansHebrew-Light-Xhy12JAS.woff2"
+      ]
+    },
+    {
+      "family": "IBM Plex Sans Hebrew ExtLt",
+      "weights": [
+        200
+      ],
+      "variable": false,
+      "fileCount": 2,
+      "files": [
+        "IBMPlexSansHebrew-ExtraLight-BIjZl6nM.woff",
+        "IBMPlexSansHebrew-ExtraLight-NZmBYzg2.woff2"
+      ]
+    }
+  ],
+  "unidentified": [],
+  "meta": {
+    "generatedAt": "2026-07-05T07:10:15.027Z",
+    "tool": "fontkit"
+  }
+}

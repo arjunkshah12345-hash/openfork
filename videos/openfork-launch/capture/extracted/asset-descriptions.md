@@ -1,0 +1,68 @@
+# Asset Descriptions
+
+⚠️  GEMINI_API_KEY not set — descriptions below are catalog-derived (alt text, headings, section context, filename) instead of Vision-generated. To get richer Vision descriptions on the next capture, set GEMINI_API_KEY (or GOOGLE_API_KEY) and re-run.
+
+The `logo-<hash>.svg` filename prefix is a structural hint (DOM said this SVG was inside a `<header>`, home-link `<a>`, or had an aria-label matching the page brand). To pick the actual brand logo without Vision, open the `logo-*` candidates in a previewer or rasterize them with `sharp` before referencing — composing a fake logo ships off-brand in the final video.
+
+- favicon.png — 1KB, favicon
+- logo-50e0ccbb.svg — 3KB, logo 50e0ccbb
+- svgs/logo-07ac2551.svg — logo 07ac2551
+- svgs/logo-8ea1d18e.svg — logo 8ea1d18e
+- svgs/svg-085b3a02.svg — svg 085b3a02
+- svgs/svg-09b5a0d2.svg — svg 09b5a0d2
+- svgs/svg-0f8c21a3.svg — svg 0f8c21a3
+- svgs/svg-1a4d2923.svg — svg 1a4d2923
+- svgs/svg-1fe55fef.svg — svg 1fe55fef
+- svgs/svg-244f1cf5.svg — svg 244f1cf5
+- svgs/svg-2cce1024.svg — svg 2cce1024
+- svgs/svg-2d274715.svg — svg 2d274715
+- svgs/svg-2ee059df.svg — svg 2ee059df
+- svgs/svg-48198421.svg — svg 48198421
+- svgs/svg-4969eae1.svg — svg 4969eae1
+- svgs/svg-4d8f031a.svg — svg 4d8f031a
+- svgs/svg-500481db.svg — svg 500481db
+- svgs/svg-5bb09a7e.svg — svg 5bb09a7e
+- svgs/svg-5c1141a1.svg — svg 5c1141a1
+- svgs/svg-5e549a16.svg — svg 5e549a16
+- svgs/svg-65a16b39.svg — svg 65a16b39
+- svgs/svg-71470125.svg — svg 71470125
+- svgs/svg-8e794fc4.svg — svg 8e794fc4
+- svgs/svg-92e7cabf.svg — svg 92e7cabf
+- svgs/svg-94deef55.svg — svg 94deef55
+- svgs/svg-9587e457.svg — svg 9587e457
+- svgs/svg-b17a2794.svg — svg b17a2794
+- svgs/svg-c2b3979e.svg — svg c2b3979e
+- svgs/svg-c2d45d4d.svg — svg c2d45d4d
+- svgs/svg-ca65d866.svg — svg ca65d866
+- svgs/svg-df6d70ce.svg — svg df6d70ce
+- svgs/svg-e7bb4bc6.svg — svg e7bb4bc6
+- fonts/IBMPlexMono-Bold-BV9METIw.woff — font file
+- fonts/IBMPlexMono-Bold-Cyrillic-nvZLiZK6.woff2 — font file
+- fonts/IBMPlexMono-Bold-DXjtWYQI.woff2 — font file
+- fonts/IBMPlexMono-Bold-Latin2-DAZxErNs.woff2 — font file
+- fonts/IBMPlexMono-Bold-Latin3-D_utWMu8.woff2 — font file
+- fonts/IBMPlexMono-Bold-Pi-DnmNI11F.woff2 — font file
+- fonts/IBMPlexSans-Bold-BcmtwC_I.woff — font file
+- fonts/IBMPlexSans-Bold-CDYgCOW4.woff2 — font file
+- fonts/IBMPlexSans-Bold-Cyrillic-nddwtMws.woff2 — font file
+- fonts/IBMPlexSans-Bold-Latin2-DOLj-U8V.woff2 — font file
+- fonts/IBMPlexSans-Bold-Latin3-CJiHVIxP.woff2 — font file
+- fonts/IBMPlexSans-Bold-Pi-3sWwl5vp.woff2 — font file
+- fonts/IBMPlexSansCondensed-Bold-BTKwCA0-.woff — font file
+- fonts/IBMPlexSansCondensed-Bold-CbJiWeiF.woff2 — font file
+- fonts/IBMPlexSansCondensed-Bold-Latin1--Xqv4fQO.woff2 — font file
+- fonts/IBMPlexSansCondensed-Bold-Latin2-BEx3UvVU.woff2 — font file
+- fonts/IBMPlexSansCondensed-Bold-Latin3-BHV_YNUL.woff2 — font file
+- fonts/IBMPlexSansCondensed-Bold-Pi-Bc9xpNqG.woff2 — font file
+- fonts/IBMPlexSansDevanagari-Bold-B8bIma_g.woff2 — font file
+- fonts/IBMPlexSansDevanagari-Bold-G0fX6kfn.woff — font file
+- fonts/IBMPlexSansDevanagari-ExtraLight-CEyKCy5C.woff — font file
+- fonts/IBMPlexSansDevanagari-ExtraLight-CPw5BrYo.woff2 — font file
+- fonts/IBMPlexSansDevanagari-Light-BmOKO4HG.woff2 — font file
+- fonts/IBMPlexSansDevanagari-Light-qgo63jTN.woff — font file
+- fonts/IBMPlexSansHebrew-Bold-BsFGii-3.woff — font file
+- fonts/IBMPlexSansHebrew-Bold-CzXqq3Wx.woff2 — font file
+- fonts/IBMPlexSansHebrew-ExtraLight-BIjZl6nM.woff — font file
+- fonts/IBMPlexSansHebrew-ExtraLight-NZmBYzg2.woff2 — font file
+- fonts/IBMPlexSansHebrew-Light-BK_qQrR4.woff — font file
+- fonts/IBMPlexSansHebrew-Light-Xhy12JAS.woff2 — font file

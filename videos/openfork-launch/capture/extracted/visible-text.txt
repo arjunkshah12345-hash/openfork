@@ -1,0 +1,88 @@
+[a] Enterprise
+[a] Download
+[span] Open menu
+[span] New
+[span] Desktop app available in beta
+[span] on macOS, Windows, and Linux
+[a] Download now
+[h1] The open source AI coding agent
+[p] Free models included or connect any model from any provider,
+[p] including Claude, GPT, Gemini and more.
+[button] curl
+[button] npm
+[button] bun
+[button] brew
+[button] paru
+[span] curl -fsSL
+[span] https://
+[span] openfork.ai/install
+[span] | bash
+[h3] What is OpenFork?
+[p] OpenFork is an open source agent that helps you write code in your terminal, IDE, or desktop.
+[span] [*]
+[strong] LSP enabled
+[div] Automatically loads the right LSPs for the LLM
+[span] [*]
+[strong] Multi-session
+[div] Start multiple agents in parallel on the same project
+[span] [*]
+[strong] Share links
+[div] Share a link to any session for reference or to debug
+[span] [*]
+[strong] GitHub Copilot
+[div] Log in with GitHub to use your Copilot account
+[span] [*]
+[strong] ChatGPT Plus/Pro
+[div] Log in with OpenAI to use your ChatGPT Plus or Pro account
+[span] [*]
+[strong] Any model
+[div] 75+ LLM providers through Models.dev, including local models
+[span] [*]
+[strong] Any editor
+[div] Available as a terminal interface, desktop app, and IDE extension
+[span] Read docs
+[h3] The open source AI coding agent
+[span] [*]
+[p] With over
+[strong] 160,000
+[p] GitHub stars,
+[strong] 900
+[p] contributors, and over
+[strong] 13,000
+[p] commits, OpenFork is used and trusted by over
+[strong] 7.5M
+[p] developers every month.
+[figure] Fig 1.
+[strong] 160K
+[span] GitHub Stars
+[figure] Fig 2.
+[strong] 900
+[span] Contributors
+[figure] Fig 3.
+[strong] 7.5M
+[span] Monthly Devs
+[h3] Built for privacy first
+[span] [*]
+[p] OpenFork does not store any of your code or context data, so that it can operate in privacy sensitive environments.
+[p] Learn more about
+[h3] FAQ
+[div] What is OpenFork?
+[div] How do I use OpenFork?
+[div] Do I need extra AI subscriptions to use OpenFork?
+[div] Can I use my existing AI subscriptions with OpenFork?
+[div] Can I only use OpenFork in the terminal?
+[div] How much does OpenFork cost?
+[div] What about data and privacy?
+[div] Is OpenFork open source?
+[strong] Access reliable optimized models for coding agents
+[p] Zen gives you access to a handpicked set of AI models that OpenFork has tested and benchmarked specifically for coding agents. No need to worry about inconsistent performance and quality across providers, use validated models that work.
+[span] Learn about Zen
+[h3] Be the first to know when we release new products
+[p] Join the waitlist for early access.
+[button] Subscribe
+[a] Changelog
+[span] 2026
+[a] Anomaly
+[a] Brand
+[a] Terms
+[span] English
