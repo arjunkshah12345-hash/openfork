@@ -16,7 +16,7 @@ export const name = "skill_search"
 const SKILL_DIRS = [
   path.join(process.env.HOME || "~", ".agents", "skills"),
   path.join(process.env.HOME || "~", ".claude", "skills"),
-  path.join(process.env.HOME || "~", ".config", "opencode", "skills"),
+  path.join(process.env.HOME || "~", ".config", "openfork", "skills"),
 ]
 
 export const SearchInput = Schema.Struct({

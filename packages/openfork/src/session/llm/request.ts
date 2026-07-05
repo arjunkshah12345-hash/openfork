@@ -15,7 +15,7 @@ import { jsonSchema, tool as aiTool, type ModelMessage, type Tool } from "ai"
 import type { Plugin } from "@/plugin"
 import { mergeDeep } from "remeda"
 
-const USER_AGENT = `opencode/${InstallationVersion}`
+const USER_AGENT = `openfork/${InstallationVersion}`
 
 type PrepareInput = {
   readonly user: SessionV1.User
@@ -174,7 +174,7 @@ export const prepare = Effect.fn("LLMRequestPrep.prepare")(function* (input: Pre
     })
   }
 
-  const opencodeProjectID = input.model.providerID.startsWith("opencode")
+  const opencodeProjectID = input.model.providerID.startsWith("openfork")
     ? (yield* InstanceState.context).project.id
     : undefined
 
@@ -185,12 +185,12 @@ export const prepare = Effect.fn("LLMRequestPrep.prepare")(function* (input: Pre
     params,
     messageTransformOptions: options,
     headers: {
-      ...(input.model.providerID.startsWith("opencode")
+      ...(input.model.providerID.startsWith("openfork")
         ? {
-            ...(opencodeProjectID ? { "x-opencode-project": opencodeProjectID } : {}),
-            "x-opencode-session": input.sessionID,
-            "x-opencode-request": input.user.id,
-            "x-opencode-client": input.flags.client,
+            ...(opencodeProjectID ? { "x-openfork-project": opencodeProjectID } : {}),
+            "x-openfork-session": input.sessionID,
+            "x-openfork-request": input.user.id,
+            "x-openfork-client": input.flags.client,
             "User-Agent": USER_AGENT,
           }
         : {

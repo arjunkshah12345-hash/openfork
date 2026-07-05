@@ -13,7 +13,7 @@ const enabledByExperimental = (name: string) =>
     Config.map((flags) => Option.getOrElse(flags.enabled, () => flags.experimental)),
   )
 
-export class Service extends ConfigService.Service<Service>()("@opencode/RuntimeFlags", {
+export class Service extends ConfigService.Service<Service>()("@openfork/RuntimeFlags", {
   autoShare: bool("OPENFORK_AUTO_SHARE"),
   pure: bool("OPENFORK_PURE"),
   disableDefaultPlugins: bool("OPENFORK_DISABLE_DEFAULT_PLUGINS"),

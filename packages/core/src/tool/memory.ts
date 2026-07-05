@@ -28,7 +28,7 @@ export interface Interface {
   readonly remove: (id: string) => Effect.Effect<boolean>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/Memory") {}
+export class Service extends Context.Service<Service, Interface>()("@openfork/Memory") {}
 
 const MAX_ENTRIES = 200
 let idCounter = 0

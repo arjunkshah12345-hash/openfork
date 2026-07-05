@@ -53,7 +53,7 @@ describe("Session.Info", () => {
       projectID,
       workspaceID,
       directory: "/tmp/proj",
-      path: "packages/opencode",
+      path: "packages/openfork",
       parentID: sessionIDChild,
       summary: {
         additions: 10,
@@ -236,7 +236,7 @@ describe("SessionStatus.Info", () => {
       message: "transient",
       action: {
         reason: "free_tier_limit",
-        provider: "opencode",
+        provider: "openfork",
         title: "Free limit reached",
         message: "Subscribe to OpenCode Go.",
         label: "subscribe",

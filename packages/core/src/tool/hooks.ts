@@ -27,7 +27,7 @@ export interface Interface {
   readonly list: () => Effect.Effect<ReadonlyArray<HookRegistration>>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/Hooks") {}
+export class Service extends Context.Service<Service, Interface>()("@openfork/Hooks") {}
 
 const make = Effect.fn("Hooks.make")(function* () {
   const registry = yield* Ref.make<Map<string, HookRegistration[]>>(new Map())

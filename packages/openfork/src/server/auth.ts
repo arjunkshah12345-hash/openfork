@@ -14,9 +14,9 @@ export type DecodedCredentials = {
   readonly password: Redacted.Redacted
 }
 
-export class Config extends ConfigService.Service<Config>()("@opencode/ServerAuthConfig", {
+export class Config extends ConfigService.Service<Config>()("@openfork/ServerAuthConfig", {
   password: EffectConfig.string("OPENFORK_SERVER_PASSWORD").pipe(EffectConfig.option),
-  username: EffectConfig.string("OPENFORK_SERVER_USERNAME").pipe(EffectConfig.withDefault("opencode")),
+  username: EffectConfig.string("OPENFORK_SERVER_USERNAME").pipe(EffectConfig.withDefault("openfork")),
 }) {}
 
 export type Info = Context.Service.Shape<typeof Config>
@@ -37,7 +37,7 @@ export function header(credentials?: Credentials) {
   const password = credentials?.password ?? Flag.OPENFORK_SERVER_PASSWORD
   if (!password) return undefined
 
-  const username = credentials?.username ?? Flag.OPENFORK_SERVER_USERNAME ?? "opencode"
+  const username = credentials?.username ?? Flag.OPENFORK_SERVER_USERNAME ?? "openfork"
   return `Basic ${Buffer.from(`${username}:${password}`).toString("base64")}`
 }
 

@@ -339,7 +339,7 @@ function useWslAddServerController(props: DialogWslServerProps) {
     const action = button.action
     if (!distro || !action) return
     if (action === "install-openfork") {
-      await run(() => api.installOpencode(distro))
+      await run(() => api.installOpenfork(distro))
       return
     }
     setStore("adding", true)

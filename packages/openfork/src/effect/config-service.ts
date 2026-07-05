@@ -28,10 +28,10 @@ export type ServiceClass<Self, Id extends string, Service> = Context.ServiceClas
  *
  * ```ts
  * class ServerAuthConfig extends ConfigService.Service<ServerAuthConfig>()(
- *   "@opencode/ServerAuthConfig",
+ *   "@openfork/ServerAuthConfig",
  *   {
  *     password: Config.string("OPENFORK_SERVER_PASSWORD").pipe(Config.option),
- *     username: Config.string("OPENFORK_SERVER_USERNAME").pipe(Config.withDefault("opencode")),
+ *     username: Config.string("OPENFORK_SERVER_USERNAME").pipe(Config.withDefault("openfork")),
  *   },
  * ) {}
  *

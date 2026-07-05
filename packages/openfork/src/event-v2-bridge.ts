@@ -9,7 +9,7 @@ import { Project } from "@openfork-ai/core/project"
 import { AbsolutePath } from "@openfork-ai/core/schema"
 import { Context, Effect, Layer } from "effect"
 
-export class Service extends Context.Service<Service, EventV2.Interface>()("@opencode/EventV2Bridge") {}
+export class Service extends Context.Service<Service, EventV2.Interface>()("@openfork/EventV2Bridge") {}
 
 const layer = Layer.effect(
   Service,

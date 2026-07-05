@@ -17,7 +17,7 @@ export interface Interface {
   db: DatabaseShape
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/v2/storage/Database") {}
+export class Service extends Context.Service<Service, Interface>()("@openfork/v2/storage/Database") {}
 
 const layer = Layer.effect(
   Service,
@@ -51,7 +51,7 @@ export function path() {
     process.env.OPENFORK_DISABLE_CHANNEL_DB === "true"
   )
     return join(Global.Path.data, "openfork.db")
-  return join(Global.Path.data, `opencode-${InstallationChannel.replace(/[^a-zA-Z0-9._-]/g, "-")}.db`)
+  return join(Global.Path.data, `openfork-${InstallationChannel.replace(/[^a-zA-Z0-9._-]/g, "-")}.db`)
 }
 
 export const node = makeGlobalNode({ service: Service, layer: layerFromPath(path()), deps: [] })

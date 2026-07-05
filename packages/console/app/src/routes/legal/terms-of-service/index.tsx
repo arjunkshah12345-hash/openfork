@@ -71,7 +71,7 @@ export default function TermsOfService() {
                 RIGHT TO PARTICIPATE IN A CLASS ACTION LAWSUIT OR CLASS-WIDE ARBITRATION.
               </p>
 
-              <h2 id="what-is-opencode">What is OpenCode?</h2>
+              <h2 id="what-is-openfork">What is OpenCode?</h2>
               <p>
                 OpenCode is an AI-powered coding agent that helps you write, understand, and modify code using large
                 language models. Certain of these large language models are provided by third parties ("Third Party
@@ -84,7 +84,7 @@ export default function TermsOfService() {
               <p>
                 We are constantly trying to improve our Services, so these Terms may need to change along with our
                 Services. We reserve the right to change the Terms at any time, but if we do, we will place a notice on
-                our site located at opencode.ai, send you an email, and/or notify you by some other means.
+                our site located at openfork.ai, send you an email, and/or notify you by some other means.
               </p>
 
               <p>
@@ -246,7 +246,7 @@ export default function TermsOfService() {
                 any Third Party Model.
               </p>
 
-              <h2 id="will-opencode-ever-change-the-services">Will OpenCode ever change the Services?</h2>
+              <h2 id="will-openfork-ever-change-the-services">Will OpenCode ever change the Services?</h2>
               <p>
                 We're always trying to improve our Services, so they may change over time. We may suspend or discontinue
                 any part of the Services, or we may introduce new features or impose limits on certain features or

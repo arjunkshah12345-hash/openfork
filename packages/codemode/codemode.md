@@ -1,6 +1,6 @@
 # CodeMode - Status, Decisions, and Remaining Work
 
-This document is the working plan for `@opencode-ai/codemode` and its OpenCode integration.
+This document is the working plan for `@openfork-ai/codemode` and its OpenCode integration.
 It captures every locked decision, everything already implemented, and a detailed TODO of what
 remains - enough context that someone (human or agent) can pick up any item cold.
 
@@ -19,17 +19,17 @@ the context window when users connect many MCP servers.
 
 Architecture split (locked):
 
-- **`packages/codemode` (`@opencode-ai/codemode`)** - the generic, host-agnostic runtime:
+- **`packages/codemode` (`@openfork-ai/codemode`)** - the generic, host-agnostic runtime:
   a hand-rolled, Effect-native, tree-walking interpreter over acorn ASTs (TypeScript stripped
   via `typescript`'s `transpileModule`), the tool runtime/data boundary, discovery/search, and
   `Tool.make`. It knows nothing about OpenCode, MCP, permissions, or rendering.
-- **`packages/opencode`** - the OpenCode integration: an MCP adapter that converts MCP tool
+- **`packages/openfork`** - the OpenCode integration: an MCP adapter that converts MCP tool
   definitions into `Tool.make(...)` definitions, permission gating, host-side attachment
   collection, the agent-facing `execute` tool, and TUI progress rendering.
 
 This package was seeded from the experiments workspace implementation
 (`experiments/agents/packages/codemode`, package `@agents/codemode`) and then modified here.
-The older vendored interpreter in `packages/opencode/src/session/rune/` was superseded by this
+The older vendored interpreter in `packages/openfork/src/session/rune/` was superseded by this
 package and was **deleted** in Wave 3 (done, see below).
 
 ---
@@ -40,8 +40,8 @@ From issue #34787 and design discussion. Do not relitigate these casually.
 
 ### Core direction
 
-- Generic CodeMode lives in its own package: `@opencode-ai/codemode` (repo scope convention;
-  the issue's `@opencode/codemode` name was normalized to the `@opencode-ai/*` convention).
+- Generic CodeMode lives in its own package: `@openfork-ai/codemode` (repo scope convention;
+  the issue's `@openfork/codemode` name was normalized to the `@openfork-ai/*` convention).
 - **Keep the hand-rolled interpreter.** No QuickJS/V8/sandbox-engine dependency. We own and
   test the whole surface; the model only needs orchestration syntax, not a full runtime.
 - Naming: `CodeMode`, `Tool`, `ToolError`, `UnknownTool` (diagnostic kind), `$codemode`
@@ -147,7 +147,7 @@ Everything below is committed and pushed on `codemode-v2` (six commits, in pairs
 generic-package + OpenCode-integration: waves 0-5, Fixes 4-9, then the DSL-expansion pass /
 real-JS error names / truncation layering). Verification: from `packages/codemode`,
 `bun test` (211 pass / 0 fail across `codemode/parity/stdlib/promise/enumeration/signature`)
-and `bun run typecheck`; from `packages/opencode`, `bun run typecheck` and
+and `bun run typecheck`; from `packages/openfork`, `bun run typecheck` and
 `bun test test/tool/` (all green - the adapter suites are `test/tool/code-mode.test.ts`,
 43 tests, and `test/tool/code-mode-integration.test.ts`, 16 tests, moved from
 `test/session/` by the registry promotion; registry coverage in
@@ -157,15 +157,15 @@ and `bun run typecheck`; from `packages/opencode`, `bun run typecheck` and
 
 - `packages/codemode` created from the experiments implementation: `src/{index,codemode,tool,
 tool-error,tool-runtime}.ts`, README, AGENTS.md, tests.
-- `package.json`: name `@opencode-ai/codemode`, deps `acorn@8.15.0`, `typescript: catalog:`,
-  `effect: catalog:` (both repos pin effect `4.0.0-beta.83`; opencode's effect patch only
+- `package.json`: name `@openfork-ai/codemode`, deps `acorn@8.15.0`, `typescript: catalog:`,
+  `effect: catalog:` (both repos pin effect `4.0.0-beta.83`; openfork's effect patch only
   touches `unstable/httpapi`, which this package doesn't use).
 - Tests converted vitest -> `bun:test`. Only src change from verbatim: the `CurrentToolCall`
-  Context.Service key string renamed to `@opencode-ai/codemode/CurrentToolCall`.
+  Context.Service key string renamed to `@openfork-ai/codemode/CurrentToolCall`.
 
 ### Wave 1a - forgiving JS semantics (done)
 
-Ported from the old opencode rune work; `test/parity.test.ts` (24 tests) is the acceptance
+Ported from the old openfork rune work; `test/parity.test.ts` (24 tests) is the acceptance
 spec. The seeded interpreter was deliberately strict; these behaviors replaced that:
 
 - **H1**: NaN/Infinity flow as in-sandbox values (`copyIn` admits them; `NaN`/`Infinity` are
@@ -255,7 +255,7 @@ output limit; return a smaller value]`; logs keep leading lines within the remai
 
 ### Wave 3 - OpenCode MCP adapter (done)
 
-`packages/opencode/src/session/code-mode.ts` rewritten as a thin adapter over this package;
+`packages/openfork/src/session/code-mode.ts` rewritten as a thin adapter over this package;
 the vendored rune interpreter is gone. Same `define(mcpTools, mcpDefs, servers)` signature, so
 `tools.ts` gating (flag on + MCP tools exist -> single `execute` tool, early-return suppresses
 per-MCP registration; MCP resource tools unaffected) is unchanged.
@@ -295,9 +295,9 @@ error - logs are plain pre-formatted lines now), attachments: accumulated }` thr
   `$codemode.search` calls stream through the same channel.
 - **Deletions/deps**: `src/session/rune/` (all five files) and
   `test/session/rune-parity.test.ts` (superseded by this package's `test/parity.test.ts`)
-  deleted; `acorn` removed from opencode deps, `typescript` moved back to devDependencies,
-  `"@opencode-ai/codemode": "workspace:*"` added; `bun install` run (lockfile updated).
-- **Tests**: both opencode suites rewritten against the adapter design -
+  deleted; `acorn` removed from openfork deps, `typescript` moved back to devDependencies,
+  `"@openfork-ai/codemode": "workspace:*"` added; `bun install` run (lockfile updated).
+- **Tests**: both openfork suites rewritten against the adapter design -
   `code-mode.test.ts` (34: grouping, description/signature rendering incl. the large-catalog
   search fallback, execution, permission flow + denial, metadata streaming, attachment
   accumulation + media-only marker, logs on success/error, truncation marker,
@@ -309,14 +309,14 @@ error - logs are plain pre-formatted lines now), attachments: accumulated }` thr
 ### Wave 4 - instructions/prompting + polish (done)
 
 Instructions are now the budgeted-catalog + prompting-guidance form; verified e2e against a
-real MCP config. Package still 101 tests / 0 fail; opencode adapter suites still 34 + 16; both
+real MCP config. Package still 101 tests / 0 fail; openfork adapter suites still 34 + 16; both
 packages typecheck clean.
 
 - **Budgeted catalog** (`discoveryPlan` in `tool-runtime.ts`): the all-or-nothing
   inline/search modes are gone - `DiscoveryMode` deleted, `DiscoveryOptions` is just
   `{ maxInlineCatalogBytes? }` (default 16,000 UTF-8 bytes; later converted to
   `maxInlineCatalogTokens`, default 4,000 estimated tokens - see Post-wave fixes). Port of
-  the old opencode
+  the old openfork
   `describe()` `PREVIEW_BUDGET` algorithm, adapted to `ToolDescription`: every namespace is
   ALWAYS listed with its tool count; full signature lines
   (`  - <signature> // <first line of description, capped at 120 chars>`) are inlined
@@ -347,12 +347,12 @@ packages typecheck clean.
 - **Tests**: 4 package discovery tests rewritten for the budgeted behavior (COMPLETE small
   catalog + search-still-registered; PARTIAL at budget 0; cheapest-first selection +
   per-namespace labels + budget-exhaustion stopping later namespaces; mode-validation
-  assertion dropped); 3 opencode description assertions updated (COMPLETE/PARTIAL headers,
+  assertion dropped); 3 openfork description assertions updated (COMPLETE/PARTIAL headers,
   namespace labels, `(input: {})` rendering, cheapest-first op_0 shown / op_149 not).
 - **E2E (verified, headless)**: from the repo root with `OPENCODE_EXPERIMENTAL_CODE_MODE=1`,
-  the scratch `.opencode/opencode.jsonc` (context7, github, playwright, sentry, memory,
-  sequential-thinking; left uncommitted/as-is), and `bun packages/opencode/src/index.ts run
---dangerously-skip-permissions -m opencode/claude-sonnet-4-5 "..."`. Confirmed: a single
+  the scratch `.opencode/openfork.jsonc` (context7, github, playwright, sentry, memory,
+  sequential-thinking; left uncommitted/as-is), and `bun packages/openfork/src/index.ts run
+--dangerously-skip-permissions -m openfork/claude-sonnet-4-5 "..."`. Confirmed: a single
   `execute` tool registered alongside core tools (per-MCP registration suppressed; MCP
   resource tools unaffected); the live description read back as "Available tools (PARTIAL -
   56 of 88 shown; find the rest with tools.$codemode.search):" with correct per-namespace
@@ -367,7 +367,7 @@ packages typecheck clean.
 
 First-class promise values in the interpreter; the direct-tool-call-only `Promise.all`
 restriction (and its bespoke AST checks) is gone. Package suite is 136 tests / 0 fail (35 new
-in `test/promise.test.ts`); adapter suites and both typechecks unchanged/green; the opencode
+in `test/promise.test.ts`); adapter suites and both typechecks unchanged/green; the openfork
 adapter needed **no changes**.
 
 - **Decision: eager fork** (`const p = tools.a.b(x)` starts the call immediately on a
@@ -466,7 +466,7 @@ adapter needed **no changes**.
   lacked the `tools.` prefix (a Backlog item), and the word-set ranker missed
   parameter-name and partial-word queries. Fixes:
   - **Ranking ported from the pre-rebuild implementation** (the `searchTextFor`/`tokenize`/
-    `rankTools` algorithm in `packages/opencode/src/session/code-mode.ts` at git HEAD),
+    `rankTools` algorithm in `packages/openfork/src/session/code-mode.ts` at git HEAD),
     replacing the word-set ranker in `tool-runtime.ts`. Searchable text per tool = path +
     description + input-schema property names + their `description` strings - extracted by
     the new `inputProperties` helper in `tool.ts` (Effect Schemas via
@@ -540,7 +540,7 @@ adapter needed **no changes**.
 **Fix 4 - token-budgeted catalog (was bytes)** (user direction: signatures need a token
 budget; namespaces must always be present):
 
-- `src/token.ts` added: copy of `@opencode-ai/core/util/token` (`round(chars / 4)`), so
+- `src/token.ts` added: copy of `@openfork-ai/core/util/token` (`round(chars / 4)`), so
   the package stays dependency-free; keep in sync if the core heuristic changes.
 - `DiscoveryOptions.maxInlineCatalogBytes` -> `maxInlineCatalogTokens` (default 4,000
   estimated tokens ~ the old 16,000 bytes at 4 chars/token - behavior parity, not a size
@@ -907,7 +907,7 @@ registry.test.ts` gained four registry-level tests: registered with flag+MCP too
 **Shared MCP invocation middle (`McpInvoke.invoke`)** (closes the section 4 "plugin hooks skip
 child calls" gap):
 
-- `packages/opencode/src/mcp/invoke.ts` extracts the duplicated "invoke an MCP tool"
+- `packages/openfork/src/mcp/invoke.ts` extracts the duplicated "invoke an MCP tool"
   middle into one shared `McpInvoke.invoke(input)`: plugin `tool.execute.before` hook ->
   permission ask (`{ permission: key, patterns: ["*"], always: ["*"] }` via the caller's
   `ctx.ask`) -> dispatch through the ai-sdk tool's execute inside the `Tool.execute`
@@ -1160,7 +1160,7 @@ Post-MVP (logged, not blocking an experimental flag):
 - [x] Commit hygiene: all work committed and pushed on `codemode-v2` as six commits, in
       generic-package + OpenCode-integration pairs (waves 0-5; Fixes 4-9; DSL pass +
       error names + truncation layering). Future work: commit only when explicitly asked;
-      push with `--no-verify` per repo convention. The scratch `.opencode/opencode.jsonc`
+      push with `--no-verify` per repo convention. The scratch `.opencode/openfork.jsonc`
       stays uncommitted.
 - [ ] MVP scope decided (user direction): the interactive e2e eyeball is NOT required -
       remaining pre-PR work is essentially just opening the PR. Attachment-propagation

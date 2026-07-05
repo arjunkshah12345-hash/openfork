@@ -14,7 +14,7 @@ import { ConfigProviderOptionsV1 } from "../../v1/config/provider-options"
 import { ConfigV1 } from "../../v1/config/config"
 
 const defaultServer = "https://console.opencode.ai"
-const clientID = "opencode-cli"
+const clientID = "openfork-cli"
 const methodID = Integration.MethodID.make("device")
 const RemoteResponse = Schema.Struct({ config: ConfigV1.Info })
 const Device = Schema.Struct({
@@ -75,7 +75,7 @@ function oauth(http: HttpClient.HttpClient) {
 }
 
 export const OpenforkPlugin = define<HttpClient.HttpClient | EventV2.Service | Scope.Scope>({
-  id: "opencode",
+  id: "openfork",
   effect: Effect.fn(function* (ctx) {
     const events = yield* EventV2.Service
     const http = yield* HttpClient.HttpClient
@@ -84,7 +84,7 @@ export const OpenforkPlugin = define<HttpClient.HttpClient | EventV2.Service | S
     let providers: typeof ConfigV1.Info.Type.provider | undefined
 
     const load = Effect.fn("OpenforkPlugin.load")(function* () {
-      const connection = yield* ctx.integration.connection.active("opencode")
+      const connection = yield* ctx.integration.connection.active("openfork")
       const credential = connection
         ? yield* ctx.integration.connection.resolve(connection).pipe(Effect.catch(() => Effect.succeed(undefined)))
         : undefined
@@ -99,18 +99,18 @@ export const OpenforkPlugin = define<HttpClient.HttpClient | EventV2.Service | S
     })
 
     yield* ctx.integration.transform((draft) => {
-      draft.update("opencode", (integration) => {
+      draft.update("openfork", (integration) => {
         integration.name = "OpenFork"
       })
       draft.method.update(oauth(http))
-      draft.method.update({ integrationID: "opencode", method: { type: "key", label: "API key (service account)" } })
+      draft.method.update({ integrationID: "openfork", method: { type: "key", label: "API key (service account)" } })
     })
 
-    connected = (yield* ctx.integration.connection.active("opencode")) !== undefined
+    connected = (yield* ctx.integration.connection.active("openfork")) !== undefined
     yield* ctx.catalog.transform((catalog) => {
       for (const [providerID, item] of Object.entries(providers ?? {})) {
         catalog.provider.update(providerID, (provider) => {
-          provider.integrationID = Integration.ID.make("opencode")
+          provider.integrationID = Integration.ID.make("openfork")
           if (item.name !== undefined) provider.name = item.name
           provider.api = item.npm
             ? { type: "aisdk", package: item.npm, url: item.api }
@@ -162,7 +162,7 @@ export const OpenforkPlugin = define<HttpClient.HttpClient | EventV2.Service | S
         }
       }
 
-      const item = catalog.provider.get(ProviderV2.ID.opencode)
+      const item = catalog.provider.get(ProviderV2.ID.openfork)
       if (!item) return
       const hasKey = Boolean(process.env.OPENFORK_API_KEY || connected || item.provider.request.body.apiKey)
       catalog.provider.update(item.provider.id, (provider) => {
@@ -179,7 +179,7 @@ export const OpenforkPlugin = define<HttpClient.HttpClient | EventV2.Service | S
 
     const refresh = () => loading.withPermit(load().pipe(Effect.andThen(ctx.catalog.reload())))
     yield* events.subscribe(Integration.Event.ConnectionUpdated).pipe(
-      Stream.filter((event) => event.data.integrationID === Integration.ID.make("opencode")),
+      Stream.filter((event) => event.data.integrationID === Integration.ID.make("openfork")),
       Stream.runForEach(refresh),
       Effect.forkScoped({ startImmediately: true }),
     )

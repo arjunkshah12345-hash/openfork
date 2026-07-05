@@ -6,7 +6,7 @@ export type {
   WslInstalledDistro,
   WslJob,
   WslOnlineDistro,
-  WslOpencodeCheck,
+  WslOpenforkCheck,
   WslRuntimeCheck,
   WslServerConfig,
   WslServerItem,

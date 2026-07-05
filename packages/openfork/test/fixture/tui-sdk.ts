@@ -1,8 +1,8 @@
 import type { GlobalEvent } from "@openfork-ai/sdk/v2"
 import type { EventSource } from "@openfork-ai/tui/context/sdk"
 
-export const worktree = "/tmp/opencode"
-export const directory = `${worktree}/packages/opencode`
+export const worktree = "/tmp/openfork"
+export const directory = `${worktree}/packages/openfork`
 
 export function json(data: unknown, init?: ResponseInit) {
   return new Response(JSON.stringify(data), {

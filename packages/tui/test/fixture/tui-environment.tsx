@@ -20,7 +20,7 @@ export function TestTuiContexts(
         cwd: props.cwd ?? props.directory ?? "/tmp/openfork/packages/tui",
         home: "/tmp/openfork/home",
         state: "/tmp/openfork/state",
-        worktree: "/tmp/opencode",
+        worktree: "/tmp/openfork",
         ...props.paths,
       }}
     >

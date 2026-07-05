@@ -12,7 +12,7 @@ const session = {
   title: "race",
   time: { created: 0, updated: 0 },
   version: "1.15.13",
-  directory: "/tmp/openfork/packages/opencode",
+  directory: "/tmp/openfork/packages/openfork",
 }
 const assistant = {
   id: messageID,

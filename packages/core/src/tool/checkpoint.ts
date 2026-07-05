@@ -29,7 +29,7 @@ export interface Interface {
   readonly clear: () => Effect.Effect<void>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/Checkpoint") {}
+export class Service extends Context.Service<Service, Interface>()("@openfork/Checkpoint") {}
 
 export const MAX_STACK_DEPTH = 20
 let idCounter = 0

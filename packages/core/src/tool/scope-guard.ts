@@ -28,7 +28,7 @@ export interface Interface {
   readonly clear: () => Effect.Effect<void>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/ScopeGuard") {}
+export class Service extends Context.Service<Service, Interface>()("@openfork/ScopeGuard") {}
 
 const make = Effect.fn("ScopeGuard.make")(function* () {
   const touched = yield* Ref.make<TouchEntry[]>([])

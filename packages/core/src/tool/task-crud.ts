@@ -27,7 +27,7 @@ export interface Interface {
   readonly get: (id: string) => Effect.Effect<TaskEntry | undefined>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/TaskCrud") {}
+export class Service extends Context.Service<Service, Interface>()("@openfork/TaskCrud") {}
 
 let taskIdCounter = 0
 const makeId = () => `task_${Date.now()}_${++taskIdCounter}`
