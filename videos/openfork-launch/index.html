@@ -1,244 +1,530 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=1920, height=1080" />
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-      * { margin: 0; padding: 0; box-sizing: border-box; }
-      html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #0d1117; }
-      body { font-family: "Inter", sans-serif; }
-      code, pre, .monospace { font-family: "JetBrains Mono", monospace; }
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920, height=1080" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #0d1117; }
+    body { font-family: "Inter", sans-serif; }
+    .clip { position: absolute; }
+    .full { width: 1920px; height: 1080px; }
+    .abs-full { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+    .center { display: flex; align-items: center; justify-content: center; flex-direction: column; }
+    .bold { font-weight: 700; }
 
-      .clip { position: absolute; }
-      .full { width: 1920px; height: 1080px; }
-      .center { display: flex; align-items: center; justify-content: center; flex-direction: column; }
+    .gradient-bg { background: linear-gradient(135deg, #0d1117 0%, #161b22 30%, #1a1a2e 60%, #0f3460 100%); }
+    .accent-line {
+      height: 4px; width: 80px;
+      background: linear-gradient(90deg, #4a9eff, #6c63ff);
+      border-radius: 2px;
+    }
+    .glow-accent {
+      position: absolute; border-radius: 50%; pointer-events: none;
+    }
 
-      .gradient-bg {
-        background: linear-gradient(135deg, #0d1117 0%, #161b22 30%, #1a1a2e 60%, #0f3460 100%);
-      }
+    /* Terminal frame */
+    .terminal {
+      background: #0d1117;
+      border: 1px solid #30363d;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 40px rgba(74,158,255,0.05);
+    }
+    .terminal-titlebar {
+      background: #161b22;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid #21262d;
+    }
+    .terminal-dot { width: 14px; height: 14px; border-radius: 50%; }
+    .terminal-dot.red { background: #ff5f56; }
+    .terminal-dot.yellow { background: #ffbd2e; }
+    .terminal-dot.green { background: #27c93f; }
+    .terminal-title-text { color: #8b949e; font-size: 15px; font-family: 'JetBrains Mono', monospace; margin-left: 12px; }
 
-      .accent-line {
-        height: 4px;
-        width: 80px;
-        background: linear-gradient(90deg, #4a9eff, #6c63ff);
-        border-radius: 2px;
-      }
+    .terminal-body { padding: 22px 28px; font-family: 'JetBrains Mono', monospace; font-size: 20px; line-height: 1.9; color: #e6edf3; }
+    .terminal-body.small { font-size: 17px; line-height: 1.7; }
 
-      .feature-card {
-        background: rgba(255,255,255,0.04);
-        border: 1px solid rgba(255,255,255,0.08);
-        border-radius: 16px;
-        padding: 24px 28px;
-        width: 380px;
-        backdrop-filter: blur(8px);
-      }
+    .prompt { color: #7ee787; }
+    .cmd { color: #79c0ff; }
+    .output { color: #8b949e; }
+    .success { color: #3fb950; }
+    .highlight { color: #ffa657; }
+    .dim { color: #484f58; }
+    .key { color: #d2a8ff; }
+    .white { color: #e6edf3; }
 
-      .stat-number {
-        font-size: 72px;
-        font-weight: 800;
-        background: linear-gradient(135deg, #4a9eff, #6c63ff);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-      }
+    /* Cursor blink */
+    .cursor-blink {
+      display: inline-block;
+      width: 12px;
+      height: 24px;
+      background: #4a9eff;
+      animation: blink 1s step-end infinite;
+      vertical-align: text-bottom;
+      margin-left: 2px;
+    }
+    @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0; } }
 
-      .terminal-window {
-        background: #0d1117;
-        border: 1px solid #30363d;
-        border-radius: 12px;
-        overflow: hidden;
-        width: 900px;
-      }
-      .terminal-header {
-        background: #161b22;
-        padding: 12px 16px;
-        display: flex;
-        align-items: center;
-        gap: 8px;
-      }
-      .terminal-dot { width: 12px; height: 12px; border-radius: 50%; }
-      .terminal-dot.red { background: #ff5f56; }
-      .terminal-dot.yellow { background: #ffbd2e; }
-      .terminal-dot.green { background: #27c93f; }
-      .terminal-content { padding: 20px 24px; font-family: "JetBrains Mono", monospace; font-size: 18px; line-height: 1.8; }
+    /* Scan lines */
+    .scanlines {
+      position: absolute; inset: 0;
+      background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px);
+      pointer-events: none; mix-blend-mode: overlay; opacity: 0.12;
+    }
 
-      .fade-clip { opacity: 0; }
-    </style>
-  </head>
-  <body>
-    <div
-      id="root"
-      data-composition-id="main"
-      data-start="0"
-      data-duration="30"
-      data-width="1920"
-      data-height="1080"
-    >
-      <!-- Frame 1: OpenFork Logo Reveal (0-5s) -->
-      <div id="frame-1" class="clip full gradient-bg center fade-clip"
-           data-start="0" data-duration="5" data-track-index="1">
-        <div style="position:relative; text-align:center;">
-          <div style="display:flex; gap:8px; align-items:center; margin-bottom:16px; justify-content:center;">
-            <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect x="8" y="20" width="16" height="24" rx="2" fill="#4a9eff" opacity="0.6"/>
-              <rect x="28" y="12" width="16" height="40" rx="2" fill="#6c63ff" opacity="0.8"/>
-              <rect x="48" y="20" width="16" height="24" rx="2" fill="#4a9eff" opacity="0.6"/>
-            </svg>
+    /* Grid BG */
+    .grid-bg {
+      background-image: linear-gradient(rgba(74,158,255,0.03) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(74,158,255,0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    .fade-clip { opacity: 0; }
+    .hidden { opacity: 0; }
+
+    /* Callout overlays */
+    .callout {
+      position: absolute;
+      background: rgba(13,17,23,0.92);
+      border: 1px solid rgba(74,158,255,0.3);
+      border-radius: 14px;
+      padding: 22px 30px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+    }
+    .callout .tag {
+      font-size: 13px; color: #4a9eff; text-transform: uppercase;
+      letter-spacing: 2px; font-weight: 600; margin-bottom: 4px;
+    }
+    .callout .title { font-size: 26px; font-weight: 700; color: #fff; margin-bottom: 6px; }
+    .callout .desc { font-size: 17px; color: #8b949e; line-height: 1.5; }
+
+    /* Zoom ring */
+    .zoom-ring {
+      position: absolute; border-radius: 50%;
+      border: 2px solid rgba(74,158,255,0.4);
+      pointer-events: none;
+    }
+
+    /* Overlay label */
+    .label-overlay {
+      position: absolute; padding: 6px 14px;
+      background: rgba(13,17,23,0.85);
+      border: 1px solid rgba(74,158,255,0.25);
+      border-radius: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px; color: #e6edf3;
+      backdrop-filter: blur(8px);
+    }
+
+    /* Section label */
+    .section-tag {
+      position: absolute; top: 40px; left: 80px;
+      font-size: 14px; color: #484f58;
+      text-transform: uppercase; letter-spacing: 3px; font-weight: 600;
+    }
+
+    /* ASCII art */
+    .ascii-art { font-family: 'JetBrains Mono', monospace; line-height: 1.3; white-space: pre; }
+    .ascii-art .c1 { color: #4a9eff; }
+    .ascii-art .c2 { color: #6c63ff; }
+    .ascii-art .c3 { color: #58a6ff; }
+
+    /* Camera viewport - clips content for zoom effect */
+    .camera-viewport {
+      position: absolute;
+      overflow: hidden;
+      width: 1920px; height: 1080px;
+    }
+    .camera-inner {
+      position: absolute;
+      width: 1920px; height: 1080px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Feature pill */
+    .feature-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 18px;
+      background: rgba(74,158,255,0.1);
+      border: 1px solid rgba(74,158,255,0.2);
+      border-radius: 100px;
+      font-size: 16px; color: #e6edf3; font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <div id="root"
+       data-composition-id="main"
+       data-start="0"
+       data-duration="32"
+       data-width="1920"
+       data-height="1080">
+
+    <!-- ============================================ -->
+    <!-- SCENE 1: Terminal Boot + Zoom to Prompt (0-6s) -->
+    <!-- ============================================ -->
+    <div id="s1" class="clip full gradient-bg grid-bg center"
+         data-start="0" data-duration="6" data-track-index="1">
+      <div class="glow-accent" style="top:200px;left:100px;width:500px;height:500px;background:radial-gradient(circle,rgba(74,158,255,0.12),transparent 70%);"></div>
+
+      <!-- Camera layer for zoom -->
+      <div id="s1-camera" class="camera-viewport">
+        <div id="s1-camera-inner" class="camera-inner" style="transform-origin: center center;">
+          <div id="s1-terminal" class="terminal" style="width:900px;">
+            <div class="terminal-titlebar">
+              <div class="terminal-dot red"></div><div class="terminal-dot yellow"></div><div class="terminal-dot green"></div>
+              <span class="terminal-title-text">openfork — bash — 80×24</span>
+            </div>
+            <div class="terminal-body" style="padding:18px 24px; font-size:18px; line-height:2.0;">
+              <div id="s1-l1" class="hidden"><span class="prompt">~ $</span> <span class="cmd">openfork</span> serve <span class="highlight">--port</span> 4096</div>
+              <div id="s1-l2" class="hidden" style="margin-top:4px;"><span class="output">▸ Initializing OpenFork server...</span></div>
+              <div id="s1-l3" class="hidden"><span class="output">▸ Loading providers (15 configured)</span></div>
+              <div id="s1-l4" class="hidden"><span class="output">▸ Web interface at</span> <span class="highlight">http://localhost:4096</span></div>
+              <div id="s1-l5" class="hidden" style="margin-top:6px;"><span class="success">✓</span> <span class="white">OpenFork ready</span> <span class="dim">— 75+ models available</span></div>
+              <div id="s1-l6" class="hidden" style="margin-top:6px;"><span class="prompt">~ $</span> <span id="cursor1" class="cursor-blink"></span></div>
+            </div>
           </div>
-          <h1 style="font-size:96px; font-weight:800; color:#fff; letter-spacing:-3px;">OpenFork</h1>
-          <div class="accent-line" style="margin:16px auto 0;"></div>
         </div>
       </div>
 
-      <!-- Frame 2: Tagline + Terminal UI (5-10s) -->
-      <div id="frame-2" class="clip full gradient-bg center fade-clip"
-           data-start="5" data-duration="5" data-track-index="1">
-        <div style="text-align:center; margin-bottom:48px;">
-          <p style="font-size:32px; color:#8b949e; font-weight:300; letter-spacing:2px; text-transform:uppercase; margin-bottom:8px;">Meet</p>
-          <h2 style="font-size:64px; font-weight:700; color:#fff; letter-spacing:-1px;">The Open Source AI Coding Agent</h2>
-          <div class="accent-line" style="margin:20px auto 0;"></div>
-        </div>
+      <!-- Zoom ring that pulses during typing -->
+      <div id="s1-zoom-ring" class="zoom-ring hidden"
+           style="top:535px; left:370px; width:100px; height:40px; border-radius:4px; border:2px solid rgba(74,158,255,0.5);"></div>
+    </div>
 
-        <div class="terminal-window">
-          <div class="terminal-header">
-            <div class="terminal-dot red"></div>
-            <div class="terminal-dot yellow"></div>
-            <div class="terminal-dot green"></div>
-            <span style="color:#8b949e; font-size:14px; margin-left:16px;">openfork — bash</span>
-          </div>
-          <div class="terminal-content" style="color:#e6edf3;">
-            <span style="color:#7ee787;">$</span> <span style="color:#79c0ff;">openfork</span> serve --port 4096<br>
-            <span style="color:#58a6ff;">▸</span> Analyzing your codebase...<br>
-            <span style="color:#58a6ff;">▸</span> Generating implementation plan<br>
-            <span style="color:#58a6ff;">▸</span> Applying changes to <span style="color:#ffa657;">src/main.ts</span><br>
-            <span style="color:#3fb950;">✓</span> <span style="color:#e6edf3;">12 changes made, 0 errors</span>
-          </div>
-        </div>
-      </div>
+    <!-- ============================================ -->
+    <!-- SCENE 2: Camera Zoom to ASCII Logo (6-11s) -->
+    <!-- ============================================ -->
+    <div id="s2" class="clip full gradient-bg grid-bg center fade-clip"
+         data-start="6" data-duration="5" data-track-index="1">
 
-      <!-- Frame 3: Key Features (10-17s) -->
-      <div id="frame-3" class="clip full gradient-bg center fade-clip"
-           data-start="10" data-duration="7" data-track-index="1">
-        <h2 style="font-size:48px; font-weight:700; color:#fff; margin-bottom:48px;">Built for Developers</h2>
-        <div style="display:flex; gap:24px; flex-wrap:wrap; justify-content:center; max-width:1400px;">
-          <div class="feature-card" style="text-align:center;">
-            <div style="font-size:40px; margin-bottom:12px;">🧠</div>
-            <h3 style="font-size:22px; font-weight:600; color:#fff; margin-bottom:8px;">Any Model</h3>
-            <p style="font-size:16px; color:#8b949e;">75+ LLM providers including Claude, GPT, Gemini & local models</p>
-          </div>
-          <div class="feature-card" style="text-align:center;">
-            <div style="font-size:40px; margin-bottom:12px;">💻</div>
-            <h3 style="font-size:22px; font-weight:600; color:#fff; margin-bottom:8px;">Any Editor</h3>
-            <p style="font-size:16px; color:#8b949e;">Terminal UI, Desktop app, and IDE extension</p>
-          </div>
-          <div class="feature-card" style="text-align:center;">
-            <div style="font-size:40px; margin-bottom:12px;">🔌</div>
-            <h3 style="font-size:22px; font-weight:600; color:#fff; margin-bottom:8px;">Multi-Session</h3>
-            <p style="font-size:16px; color:#8b949e;">Run multiple agents in parallel on the same project</p>
-          </div>
-          <div class="feature-card" style="text-align:center;">
-            <div style="font-size:40px; margin-bottom:12px;">🔒</div>
-            <h3 style="font-size:22px; font-weight:600; color:#fff; margin-bottom:8px;">Privacy First</h3>
-            <p style="font-size:16px; color:#8b949e;">No code or context data stored — works in sensitive environments</p>
-          </div>
-          <div class="feature-card" style="text-align:center;">
-            <div style="font-size:40px; margin-bottom:12px;">🛠️</div>
-            <h3 style="font-size:22px; font-weight:600; color:#fff; margin-bottom:8px;">LSP Enabled</h3>
-            <p style="font-size:16px; color:#8b949e;">Automatically loads the right LSPs for the LLM</p>
-          </div>
-          <div class="feature-card" style="text-align:center;">
-            <div style="font-size:40px; margin-bottom:12px;">🔗</div>
-            <h3 style="font-size:22px; font-weight:600; color:#fff; margin-bottom:8px;">Share Links</h3>
-            <p style="font-size:16px; color:#8b949e;">Share any session for reference or debugging</p>
-          </div>
-        </div>
-      </div>
+      <div class="glow-accent" style="top:50%;left:50%;width:700px;height:700px;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(108,99,255,0.15),transparent 70%);"></div>
 
-      <!-- Frame 4: Stats + GitHub (17-23s) -->
-      <div id="frame-4" class="clip full gradient-bg center fade-clip"
-           data-start="17" data-duration="6" data-track-index="1">
-        <h2 style="font-size:48px; font-weight:700; color:#fff; margin-bottom:48px;">Trusted by Developers Worldwide</h2>
-        <div style="display:flex; gap:60px; align-items:center;">
-          <div style="text-align:center;">
-            <div class="stat-number">160K</div>
-            <p style="font-size:20px; color:#8b949e; margin-top:8px;">GitHub Stars</p>
-          </div>
-          <div style="width:1px; height:80px; background:rgba(255,255,255,0.1);"></div>
-          <div style="text-align:center;">
-            <div class="stat-number">7.5M</div>
-            <p style="font-size:20px; color:#8b949e; margin-top:8px;">Monthly Developers</p>
-          </div>
-          <div style="width:1px; height:80px; background:rgba(255,255,255,0.1);"></div>
-          <div style="text-align:center;">
-            <div class="stat-number">900</div>
-            <p style="font-size:20px; color:#8b949e; margin-top:8px;">Contributors</p>
-          </div>
-        </div>
-        <div style="margin-top:48px; display:flex; gap:12px; align-items:center; padding:16px 32px; background:rgba(255,255,255,0.05); border-radius:12px; border:1px solid rgba(255,255,255,0.08);">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="#e6edf3" xmlns="http://www.w3.org/2000/svg"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-          <span style="font-size:20px; color:#e6edf3;">github.com/anomalyco/openfork</span>
-        </div>
-      </div>
+      <!-- Camera zoom layer - zooms in tight -->
+      <div id="s2-camera" class="camera-viewport">
+        <div id="s2-camera-inner" class="camera-inner" style="transform-origin:center 40%;">
 
-      <!-- Frame 5: Install + CTA (23-30s) -->
-      <div id="frame-5" class="clip full gradient-bg center fade-clip"
-           data-start="23" data-duration="7" data-track-index="1">
-        <h2 style="font-size:48px; font-weight:700; color:#fff; margin-bottom:48px;">Get Started in One Command</h2>
-        <div class="terminal-window">
-          <div class="terminal-header">
-            <div class="terminal-dot red"></div>
-            <div class="terminal-dot yellow"></div>
-            <div class="terminal-dot green"></div>
-            <span style="color:#8b949e; font-size:14px; margin-left:16px;">terminal</span>
+          <div id="s2-content" style="text-align:center;">
+            <!-- ASCII art terminal -->
+            <div id="s2-terminal" class="terminal" style="width:700px; display:inline-block;">
+              <div class="terminal-titlebar">
+                <div class="terminal-dot red"></div><div class="terminal-dot yellow"></div><div class="terminal-dot green"></div>
+                <span class="terminal-title-text">openfork — about</span>
+              </div>
+              <div class="terminal-body" style="padding:14px 20px;">
+                <pre class="ascii-art" style="font-size:13px;">
+<span class="c2">⠀                                ▄</span>
+<span class="c1">█▀▀█ █▀▀█ █▀▀█ █▀▀▄ █▀▀▀ █▀▀█ █▀▀█ █▀▀█</span>
+<span class="c2">█  █ █  █ █▀▀▀ █  █ █    █  █ █  █ █▀▀▀</span>
+<span class="c3">▀▀▀▀ █▀▀▀ ▀▀▀▀ ▀  ▀ ▀▀▀▀ ▀▀▀▀ ▀▀▀▀ ▀▀▀▀</span>
+                </pre>
+              </div>
+            </div>
+
+            <div id="s2-tagline" style="margin-top:28px;">
+              <h1 style="font-size:50px; font-weight:800; color:#fff; letter-spacing:-1.5px;">
+                The Open Source <span style="background:linear-gradient(135deg,#4a9eff,#6c63ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">AI Coding Agent</span>
+              </h1>
+              <div class="accent-line" style="margin:16px auto 0;"></div>
+              <p style="margin-top:14px; font-size:20px; color:#8b949e; font-weight:300;">
+                Build · Debug · Refactor — all from your terminal
+              </p>
+            </div>
           </div>
-          <div class="terminal-content" style="color:#e6edf3; font-size:24px; padding:28px 32px;">
-            <span style="color:#7ee787;">$</span> curl -fsSL https://<span style="color:#79c0ff;">openfork.ai/install</span> | bash<br>
-            <span style="color:#3fb950; font-size:18px;">✓ OpenFork installed successfully</span><br><br>
-            <span style="color:#7ee787;">$</span> <span style="color:#79c0ff;">openfork</span>
-          </div>
-        </div>
-        <p style="margin-top:32px; font-size:20px; color:#8b949e;">
-          Or install via npm: <span style="color:#e6edf3; font-family:'JetBrains Mono',monospace;">npm i -g openfork@latest</span>
-        </p>
-        <div style="margin-top:40px; display:flex; gap:16px; align-items:center;">
-          <div class="accent-line" style="width:60px;"></div>
-          <span style="font-size:18px; color:#8b949e; letter-spacing:2px; text-transform:uppercase;">OpenFork — MIT Licensed</span>
-          <div class="accent-line" style="width:60px;"></div>
+
         </div>
       </div>
     </div>
 
-    <script>
-      window.__timelines = window.__timelines || {};
-      const tl = gsap.timeline({ paused: true });
+    <!-- ============================================ -->
+    <!-- SCENE 3: Zoom to Commands + Overlays (11-18s) -->
+    <!-- ============================================ -->
+    <div id="s3" class="clip full gradient-bg grid-bg center fade-clip"
+         data-start="11" data-duration="7" data-track-index="1">
+      <div class="glow-accent" style="top:80px;right:-80px;width:400px;height:400px;background:radial-gradient(circle,rgba(74,158,255,0.1),transparent 70%);"></div>
 
-      // Frame 1: Logo reveal
-      tl.fromTo("#frame-1", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 1.2, ease: "power3.out" }, 0);
-      tl.to("#frame-1 h1", { y: -10, duration: 2, ease: "sine.inOut" }, 0.5);
+      <!-- Camera zoom layer -->
+      <div id="s3-camera" class="camera-viewport">
+        <div id="s3-camera-inner" class="camera-inner" style="transform-origin:30% 45%;">
 
-      // Frame 2: Tagline + Terminal
-      tl.fromTo("#frame-2", { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power2.out" }, 5);
-      tl.fromTo("#frame-2 h2", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 5.3);
-      tl.fromTo(".terminal-window", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 5.8);
+          <div id="s3-terminal" class="terminal" style="width:1050px;">
+            <div class="terminal-titlebar">
+              <div class="terminal-dot red"></div><div class="terminal-dot yellow"></div><div class="terminal-dot green"></div>
+              <span class="terminal-title-text">openfork — commands</span>
+            </div>
+            <div class="terminal-body small" style="padding:14px 22px;">
+              <div id="s3-help" style="color:#8b949e; font-size:15px; margin-bottom:8px;">Usage: openfork &lt;command&gt; [options]</div>
+              <div><span class="cmd">openfork</span> <span class="highlight">[project]</span>          <span class="dim">start terminal UI</span></div>
+              <div><span class="cmd">openfork</span> <span class="highlight">serve</span>                <span class="dim">headless API server</span></div>
+              <div><span class="cmd">openfork</span> <span class="highlight">run</span> [message..]      <span class="dim">run with a message</span></div>
+              <div><span class="cmd">openfork</span> <span class="highlight">attach</span> &lt;url&gt;        <span class="dim">attach to running server</span></div>
+              <div><span class="cmd">openfork</span> <span class="highlight">models</span>               <span class="dim">list all models</span></div>
+              <div><span class="cmd">openfork</span> <span class="highlight">providers</span>            <span class="dim">manage providers</span></div>
+              <div><span class="cmd">openfork</span> <span class="highlight">plugin</span>               <span class="dim">install plugins</span></div>
+              <div><span class="cmd">openfork</span> <span class="highlight">session</span>              <span class="dim">manage sessions</span></div>
+              <div><span class="cmd">openfork</span> <span class="highlight">agent</span>                <span class="dim">manage agents</span></div>
+              <div style="margin-top:6px; color:#8b949e; font-size:15px;"><span class="dim">+8 more commands</span></div>
+            </div>
+          </div>
 
-      // Frame 3: Features staggered
-      tl.fromTo("#frame-3", { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power2.out" }, 10);
-      tl.fromTo("#frame-3 h2", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 10.3);
-      tl.fromTo(".feature-card", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.08, ease: "power2.out" }, 10.8);
+        </div>
+      </div>
 
-      // Frame 4: Stats
-      tl.fromTo("#frame-4", { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power2.out" }, 17);
-      tl.fromTo("#frame-4 h2", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 17.3);
-      tl.fromTo(".stat-number", { opacity: 0, scale: 0.5, y: 40 }, { opacity: 1, scale: 1, y: 0, duration: 0.6, stagger: 0.15, ease: "back.out(1.7)" }, 17.8);
+      <!-- Zoom ring highlights specific commands -->
+      <div id="s3-ring1" class="zoom-ring hidden" style="top:377px; left:310px; width:210px; height:34px; border-radius:4px;"></div>
+      <div id="s3-ring2" class="zoom-ring hidden" style="top:417px; left:310px; width:180px; height:34px; border-radius:4px;"></div>
 
-      // Frame 5: Install CTA
-      tl.fromTo("#frame-5", { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power2.out" }, 23);
-      tl.fromTo("#frame-5 h2", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 23.3);
-      tl.fromTo("#frame-5 .terminal-window", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 23.8);
+      <!-- Callout: Dual mode -->
+      <div id="s3-c1" class="callout hidden" style="top:180px; right:70px; width:320px;">
+        <div class="tag">⚡ DUAL MODE</div>
+        <div class="title">Build + Plan</div>
+        <div class="desc">Switch between full-access coding and read-only analysis modes with Tab.</div>
+      </div>
 
-      window.__timelines["main"] = tl;
-    </script>
-  </body>
+      <!-- Callout: Multi-session -->
+      <div id="s3-c2" class="callout hidden" style="top:420px; right:70px; width:320px;">
+        <div class="tag">🔌 PLUGIN SYSTEM</div>
+        <div class="title">Extend Any Way</div>
+        <div class="desc">Custom plugins, MCP tools, and SDK integration.</div>
+      </div>
+
+      <!-- Feature badges -->
+      <div id="s3-badges" style="position:absolute; bottom:60px; left:50%; transform:translateX(-50%); display:flex; gap:14px; opacity:0;">
+        <div class="feature-pill">🧠 75+ Providers</div>
+        <div class="feature-pill">💻 TUI + Desktop</div>
+        <div class="feature-pill">🔒 Privacy First</div>
+        <div class="feature-pill">🛠️ LSP Support</div>
+      </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- SCENE 4: Zoom to Providers + Stats (18-25s) -->
+    <!-- ============================================ -->
+    <div id="s4" class="clip full gradient-bg grid-bg center fade-clip"
+         data-start="18" data-duration="7" data-track-index="1">
+
+      <div class="glow-accent" style="top:50%;left:50%;width:600px;height:600px;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(74,158,255,0.08),transparent 70%);"></div>
+
+      <!-- Camera zoom layer -->
+      <div id="s4-camera" class="camera-viewport">
+        <div id="s4-camera-inner" class="camera-inner" style="transform-origin:50% 45%;">
+
+          <div id="s4-terminal" class="terminal" style="width:920px;">
+            <div class="terminal-titlebar">
+              <div class="terminal-dot red"></div><div class="terminal-dot yellow"></div><div class="terminal-dot green"></div>
+              <span class="terminal-title-text">openfork — providers</span>
+            </div>
+            <div class="terminal-body small" style="padding:14px 22px;">
+              <div id="s4-p1" class="hidden"><span class="success">●</span> Anthropic          <span class="dim">Claude 3.5 Sonnet · Claude 3 Opus</span></div>
+              <div id="s4-p2" class="hidden"><span class="success">●</span> OpenAI             <span class="dim">GPT-4o · GPT-4 · o1 · o3</span></div>
+              <div id="s4-p3" class="hidden"><span class="success">●</span> Google             <span class="dim">Gemini 1.5 Pro · Gemini 2.0 Flash</span></div>
+              <div id="s4-p4" class="hidden"><span class="success">●</span> xAI                <span class="dim">Grok-2 · Grok-3</span></div>
+              <div id="s4-p5" class="hidden"><span class="success">●</span> Groq               <span class="dim">Llama 3 · Mixtral · Gemma</span></div>
+              <div id="s4-p6" class="hidden"><span class="success">●</span> Mistral            <span class="dim">Mistral Large · Mistral Small</span></div>
+              <div id="s4-p7" class="hidden"><span class="success">●</span> AWS Bedrock        <span class="dim">Claude · Llama · Mistral via AWS</span></div>
+              <div id="s4-p8" class="hidden"><span class="dim" style="margin-left:24px;">+ 8 more providers</span></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Stats callout zooms in from bottom -->
+      <div id="s4-stats" style="position:absolute; bottom:65px; left:50%; transform:translateX(-50%); display:flex; gap:50px; align-items:center; opacity:0;">
+        <div style="text-align:center;">
+          <div style="font-size:54px; font-weight:800; background:linear-gradient(135deg,#4a9eff,#6c63ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">160K</div>
+          <p style="font-size:16px; color:#8b949e; margin-top:2px;">GitHub Stars</p>
+        </div>
+        <div style="width:1px; height:44px; background:rgba(255,255,255,0.08);"></div>
+        <div style="text-align:center;">
+          <div style="font-size:54px; font-weight:800; background:linear-gradient(135deg,#4a9eff,#6c63ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">7.5M</div>
+          <p style="font-size:16px; color:#8b949e; margin-top:2px;">Monthly Devs</p>
+        </div>
+        <div style="width:1px; height:44px; background:rgba(255,255,255,0.08);"></div>
+        <div style="text-align:center;">
+          <div style="font-size:54px; font-weight:800; background:linear-gradient(135deg,#4a9eff,#6c63ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">900+</div>
+          <p style="font-size:16px; color:#8b949e; margin-top:2px;">Contributors</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- SCENE 5: Install CTA + Brand Outro (25-32s) -->
+    <!-- ============================================ -->
+    <div id="s5" class="clip full gradient-bg grid-bg center fade-clip"
+         data-start="25" data-duration="7" data-track-index="1">
+      <div class="glow-accent" style="top:50%;left:50%;width:900px;height:900px;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(74,158,255,0.12),transparent 70%);"></div>
+
+      <div id="s5-content" style="text-align:center; position:relative;">
+        <div id="s5-section-tag" style="font-size:14px; color:#484f58; text-transform:uppercase; letter-spacing:3px; font-weight:600; margin-bottom:40px; opacity:0;">Get Started in One Command</div>
+
+        <!-- Terminal with install -->
+        <div id="s5-terminal" class="terminal" style="width:900px; margin:0 auto; opacity:0; transform:scale(0.85);">
+          <div class="terminal-titlebar">
+            <div class="terminal-dot red"></div><div class="terminal-dot yellow"></div><div class="terminal-dot green"></div>
+            <span class="terminal-title-text">openfork — install</span>
+          </div>
+          <div class="terminal-body" style="padding:22px 26px; font-size:22px; line-height:2.2;">
+            <div id="s5-l1" class="hidden"><span class="prompt">$</span> curl -fsSL <span class="highlight">https://open-fork.vercel.app/install</span> | bash</div>
+            <div id="s5-l2" class="hidden" style="margin-top:8px;"><span class="success">✓</span> OpenFork <span class="highlight">1.17.17</span> installed</div>
+            <div id="s5-l3" class="hidden" style="margin-top:12px;"><span class="prompt">$</span> <span class="cmd">openfork</span> <span id="cursor5" class="cursor-blink"></span></div>
+          </div>
+        </div>
+
+        <!-- Alt install -->
+        <div id="s5-alt" style="margin-top:24px; display:flex; gap:20px; justify-content:center; opacity:0;">
+          <span style="font-size:16px; color:#484f58; font-family:'JetBrains Mono',monospace;">npm i -g openfork@latest</span>
+          <span style="color:#30363d;">·</span>
+          <span style="font-size:16px; color:#484f58; font-family:'JetBrains Mono',monospace;">brew install openfork</span>
+          <span style="color:#30363d;">·</span>
+          <span style="font-size:16px; color:#484f58; font-family:'JetBrains Mono',monospace;">bun add -g openfork</span>
+        </div>
+
+        <!-- Brand outro -->
+        <div id="s5-outro" style="margin-top:40px; opacity:0;">
+          <div class="accent-line" style="margin:0 auto 16px;"></div>
+          <div style="display:flex; gap:10px; align-items:center; justify-content:center;">
+            <svg width="32" height="32" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="8" y="20" width="16" height="24" rx="2" fill="#4a9eff" opacity="0.6"/>
+              <rect x="28" y="12" width="16" height="40" rx="2" fill="#6c63ff" opacity="0.8"/>
+              <rect x="48" y="20" width="16" height="24" rx="2" fill="#4a9eff" opacity="0.6"/>
+            </svg>
+            <span style="font-size:24px; font-weight:700; color:#fff; letter-spacing:-0.5px;">OpenFork</span>
+          </div>
+          <p style="font-size:14px; color:#484f58; letter-spacing:2px; text-transform:uppercase; margin-top:10px;">MIT Licensed · github.com/anomalyco/openfork</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Global scanlines overlay -->
+    <div class="scanlines" style="pointer-events:none; z-index:100;"></div>
+  </div>
+
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+
+    // ======== SCENE 1: Terminal Boot + Zoom to Prompt (0-6s) ========
+
+    // Terminal fades in with scale
+    tl.fromTo("#s1-terminal", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.5, ease: "power3.out" }, 0.3);
+
+    // Line-by-line typing
+    tl.to("#s1-l1", { opacity: 1, duration: 0.2 }, 1.0);
+    tl.to("#s1-l2", { opacity: 1, duration: 0.2 }, 1.6);
+    tl.to("#s1-l3", { opacity: 1, duration: 0.2 }, 2.2);
+    tl.to("#s1-l4", { opacity: 1, duration: 0.2 }, 2.8);
+    tl.to("#s1-l5", { opacity: 1, duration: 0.3 }, 3.5);
+    tl.to("#s1-l6", { opacity: 1, duration: 0.2 }, 4.3);
+
+    // CAMERA ZOOM: slowly zoom into the prompt line (simulating a real screen recording zoom)
+    tl.to("#s1-camera-inner", { scale: 1.25, x: 120, y: -180, duration: 1.5, ease: "power3.inOut" }, 4.0);
+
+    // Zoom ring appears
+    tl.fromTo("#s1-zoom-ring", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.3 }, 4.5);
+
+    // ======== SCENE 2: Camera Zoom to ASCII Logo (6-11s) ========
+
+    // Crossfade to scene 2
+    tl.fromTo("#s2", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power2.out" }, 6.0);
+
+    // CAMERA ZOOM: start zoomed in, pull back to reveal
+    tl.fromTo("#s2-camera-inner", { scale: 0.7, y: 80 }, { scale: 1, y: 0, duration: 1.0, ease: "power3.out" }, 6.3);
+
+    // Terminal slides in from above
+    tl.fromTo("#s2-terminal", { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 6.8);
+
+    // ASCII art lines appear
+    tl.to(".ascii-art .c1", { opacity: 1, duration: 0.15 }, 7.3);
+    tl.to(".ascii-art .c2", { opacity: 1, duration: 0.15 }, 7.4);
+    tl.to(".ascii-art .c3", { opacity: 1, duration: 0.15 }, 7.5);
+
+    // Tagline fades up
+    tl.fromTo("#s2-tagline", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 8.0);
+
+    // Gentle float on content
+    tl.to("#s2-content", { y: -5, duration: 2, ease: "sine.inOut" }, 8.5);
+    tl.to("#s2-content", { y: 0, duration: 2, ease: "sine.inOut" }, 10.5);
+
+    // ======== SCENE 3: Zoom to Commands + Overlays (11-18s) ========
+
+    tl.fromTo("#s3", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 11.0);
+
+    // Terminal slides in with slight zoom
+    tl.fromTo("#s3-terminal", { opacity: 0, scale: 0.97, y: 15 }, { opacity: 1, scale: 1, y: 0, duration: 0.4, ease: "power2.out" }, 11.3);
+
+    // CAMERA ZOOM: pan to highlight 'serve' command area
+    tl.to("#s3-camera-inner", { scale: 1.15, x: -80, y: -60, duration: 1.5, ease: "power3.inOut" }, 11.8);
+
+    // Zoom rings appear on commands
+    tl.fromTo("#s3-ring1", { opacity: 0, scaleX: 0 }, { opacity: 1, scaleX: 1, duration: 0.3 }, 12.5);
+    tl.fromTo("#s3-ring2", { opacity: 0, scaleX: 0 }, { opacity: 1, scaleX: 1, duration: 0.3 }, 13.0);
+
+    // Callouts slide in from right
+    tl.fromTo("#s3-c1", { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 13.0);
+    tl.fromTo("#s3-c2", { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 14.5);
+
+    // Badges at bottom
+    tl.fromTo("#s3-badges", { opacity: 0, y: 25 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 15.5);
+
+    // Pulse zoom rings
+    tl.to("#s3-ring1", { borderColor: "rgba(108,99,255,0.6)", duration: 0.6, ease: "sine.inOut" }, 15.0);
+    tl.to("#s3-ring1", { borderColor: "rgba(74,158,255,0.4)", duration: 0.6, ease: "sine.inOut" }, 15.6);
+
+    // ======== SCENE 4: Zoom to Providers + Stats (18-25s) ========
+
+    tl.fromTo("#s4", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 18.0);
+
+    // Terminal zooms in
+    tl.fromTo("#s4-terminal", { opacity: 0, scale: 0.93, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.5, ease: "power2.out" }, 18.3);
+
+    // CAMERA ZOOM: slow zoom into provider list
+    tl.to("#s4-camera-inner", { scale: 1.2, x: 0, y: -100, duration: 2.0, ease: "power3.inOut" }, 19.0);
+
+    // Provider lines stagger in
+    tl.to("#s4-p1", { opacity: 1, duration: 0.15 }, 19.2);
+    tl.to("#s4-p2", { opacity: 1, duration: 0.15 }, 19.5);
+    tl.to("#s4-p3", { opacity: 1, duration: 0.15 }, 19.8);
+    tl.to("#s4-p4", { opacity: 1, duration: 0.15 }, 20.1);
+    tl.to("#s4-p5", { opacity: 1, duration: 0.15 }, 20.4);
+    tl.to("#s4-p6", { opacity: 1, duration: 0.15 }, 20.7);
+    tl.to("#s4-p7", { opacity: 1, duration: 0.15 }, 21.0);
+    tl.to("#s4-p8", { opacity: 1, duration: 0.15 }, 21.3);
+
+    // Stats slide up from bottom
+    tl.fromTo("#s4-stats", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 22.0);
+
+    // ======== SCENE 5: Install CTA + Outro (25-32s) ========
+
+    tl.fromTo("#s5", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power2.out" }, 25.0);
+
+    // Section tag fades in
+    tl.to("#s5-section-tag", { opacity: 1, duration: 0.3 }, 25.3);
+
+    // Terminal pops in with bounce
+    tl.fromTo("#s5-terminal", { opacity: 0, scale: 0.8, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.6, ease: "back.out(1.6)" }, 25.8);
+
+    // Typing animation for install command
+    tl.to("#s5-l1", { opacity: 1, duration: 0.2 }, 26.8);
+    tl.to("#s5-l2", { opacity: 1, duration: 0.2 }, 27.8);
+    tl.to("#s5-l3", { opacity: 1, duration: 0.2 }, 28.6);
+
+    // Alt install methods
+    tl.fromTo("#s5-alt", { opacity: 0, y: 15 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 29.5);
+
+    // Brand outro
+    tl.fromTo("#s5-outro", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 30.5);
+
+    window.__timelines["main"] = tl;
+  </script>
+</body>
 </html>
