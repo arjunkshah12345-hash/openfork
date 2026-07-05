@@ -4,3 +4,5 @@ import { registerSpinner } from "opentui-spinner/solid"
 export function registerOpencodeSpinner() {
   if (!getComponentCatalogue().spinner) registerSpinner()
 }
+
+export const registerOpenforkSpinner = registerOpencodeSpinner

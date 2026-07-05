@@ -74,7 +74,7 @@ const getBase = (appId: string): Configuration => ({
     sign: true,
   },
   protocols: {
-    name: "OpenCode",
+    name: "OpenFork",
     schemes: ["openfork"],
   },
   win: {
@@ -115,7 +115,7 @@ function getConfig() {
       return {
         ...base,
         appId,
-        productName: "OpenCode Dev",
+        productName: "OpenFork Dev",
         rpm: { packageName: "openfork-dev" },
       }
     }
@@ -123,8 +123,8 @@ function getConfig() {
       return {
         ...base,
         appId,
-        productName: "OpenCode Beta",
-        protocols: { name: "OpenCode Beta", schemes: ["openfork"] },
+        productName: "OpenFork Beta",
+        protocols: { name: "OpenFork Beta", schemes: ["openfork"] },
         publish: { provider: "github", owner: "anomalyco", repo: "openfork-beta", channel: "latest" },
         rpm: { packageName: "openfork-beta" },
       }
@@ -133,8 +133,8 @@ function getConfig() {
       return {
         ...base,
         appId,
-        productName: "OpenCode",
-        protocols: { name: "OpenCode", schemes: ["openfork"] },
+        productName: "OpenFork",
+        protocols: { name: "OpenFork", schemes: ["openfork"] },
         publish: { provider: "github", owner: "anomalyco", repo: "openfork", channel: "latest" },
         deb: { fpm: [legacyDesktopEntryFpm] },
         rpm: { packageName: "openfork", fpm: [legacyDesktopEntryFpm] },

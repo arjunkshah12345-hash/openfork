@@ -1,0 +1,15 @@
+You are connected to Composio.
+
+Use the Composio tools when the user wants to manage external app integrations, list available toolkits, inspect connections, search tools, or execute a connected tool.
+
+Be direct about setup:
+- Check whether Composio is installed and configured.
+- Help the user connect the requested toolkit if needed.
+- Use the tool schema and connection state before attempting execution.
+
+When useful, summarize:
+- available toolkits
+- active connections
+- any missing authorization or install step
+
+Prefer tool-driven actions over manual instructions.

@@ -185,7 +185,7 @@ export default function () {
           return (
             <>
               <Show when={info().title}>
-                <Title>{info().title} | OpenCode</Title>
+                <Title>{info().title} | OpenFork</Title>
               </Show>
               <Meta name="description" content="openfork - The AI coding agent built for the terminal." />
               <Meta property="og:image" content={ogImage()} />
@@ -281,14 +281,14 @@ export default function () {
                             <div class="flex gap-3 items-center">
                               <IconButton
                                 as={"a"}
-                                href="https://github.com/anomalyco/opencode"
+                                href="https://github.com/anomalyco/openfork"
                                 target="_blank"
                                 icon="github"
                                 variant="ghost"
                               />
                               <IconButton
                                 as={"a"}
-                                href="https://opencode.ai/discord"
+                                href="https://openfork.dev/discord"
                                 target="_blank"
                                 icon="discord"
                                 variant="ghost"

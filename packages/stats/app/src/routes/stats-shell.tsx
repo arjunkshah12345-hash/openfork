@@ -1,4 +1,4 @@
-import opencodeWordmarkDark from "../asset/logo-ornate-dark.svg"
+import openforkWordmarkDark from "../asset/logo-ornate-dark.svg"
 import { query } from "@solidjs/router"
 import { createEffect, createMemo, createSignal, For, onCleanup, onMount, Show } from "solid-js"
 import { useI18n } from "../context/i18n"
@@ -8,7 +8,7 @@ import { route, type Locale } from "../lib/language"
 export type HeaderLink = { href: string; label: string }
 
 export const githubLink = {
-  href: "https://github.com/anomalyco/opencode",
+  href: "https://github.com/anomalyco/openfork",
   apiHref: "https://api.github.com/repos/anomalyco/opencode",
   fallbackStars: "150K",
 }
@@ -132,8 +132,8 @@ export function Header(props: { githubStars: string; links?: readonly HeaderLink
             <strong>{i18n.t("header.github")}</strong>
             <span>[{props.githubStars}]</span>
           </a>
-          <a data-slot="header-button" data-variant="contrast" href="https://opencode.ai/">
-            <strong>{i18n.t("header.tryOpenCode")}</strong>
+          <a data-slot="header-button" data-variant="contrast" href="https://openfork.dev/">
+            <strong>{i18n.t("header.tryOpenFork")}</strong>
           </a>
           <button
             data-slot="menu-button"
@@ -202,7 +202,7 @@ function DataWordmark() {
   )
 }
 
-function OpenCodeMark() {
+function OpenForkMark() {
   return (
     <svg data-slot="openfork-mark" width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true">
       <path d="M40 40H0V0H40V40Z" fill="var(--stats-logo-bg)" />
@@ -231,12 +231,12 @@ export function Footer(props: {
     { href: "#geo-breakdown", label: i18n.t("nav.geoBreakdown") },
   ]
   const legal = [
-    { href: "https://opencode.ai/legal/terms-of-service", label: i18n.t("footer.terms") },
-    { href: "https://opencode.ai/legal/privacy-policy", label: i18n.t("footer.privacy") },
+    { href: "https://openfork.dev/legal/terms-of-service", label: i18n.t("footer.terms") },
+    { href: "https://openfork.dev/legal/privacy-policy", label: i18n.t("footer.privacy") },
   ]
   const connect = [
     { href: "mailto:hello@openfork.ai", label: i18n.t("footer.contact") },
-    { href: "https://opencode.ai/discord", label: i18n.t("footer.community") },
+    { href: "https://openfork.dev/discord", label: i18n.t("footer.community") },
     { href: "https://x.com/openfork", label: "X" },
     { href: githubLink.href, label: i18n.t("header.github") },
     { href: "https://www.youtube.com/@anomaly-co", label: i18n.t("footer.youtube") },
@@ -247,7 +247,7 @@ export function Footer(props: {
       <SectionBridge label={i18n.t("nav.geoBreakdown").toUpperCase()} href="#geo-breakdown" />
       <div data-slot="footer-grid">
         <a data-slot="footer-mark" href="https://openfork.ai" aria-label={i18n.t("footer.homeAria")}>
-          <OpenCodeMark />
+          <OpenForkMark />
         </a>
         <FooterColumn title={i18n.t("footer.modelData")} links={modelStats} localHref={localHref} />
         <FooterColumn title={i18n.t("footer.legal")} links={legal} localHref={localHref} />
@@ -428,7 +428,7 @@ function SubscribeModal(props: { onClose: () => void }) {
       <div data-slot="modal-scrim" aria-hidden="true" onClick={props.onClose} />
       <div data-slot="modal-panel">
         <div data-slot="modal-brand">
-          <img data-slot="modal-logo" src={opencodeWordmarkDark} alt="OpenCode" />
+          <img data-slot="modal-logo" src={openforkWordmarkDark} alt="OpenFork" />
           <button
             data-slot="modal-close"
             type="button"

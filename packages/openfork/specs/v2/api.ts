@@ -1,9 +1,9 @@
 // @ts-nocheck
 
-import { OpenCode } from "@openfork-ai/core"
+import { OpenFork } from "@openfork-ai/core"
 import { ReadTool } from "@openfork-ai/core/tools"
 
-const openfork = OpenCode.make({})
+const openfork = OpenFork.make({})
 
 openfork.tool.add(ReadTool)
 

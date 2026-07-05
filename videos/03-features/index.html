@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920, height=1080" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #0d1117; }
+    body { font-family: "Inter", sans-serif; }
+    .clip { position: absolute; }
+    .full { width: 1920px; height: 1080px; }
+    .abs-full { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+    .center { display: flex; align-items: center; justify-content: center; flex-direction: column; }
+    .gradient-bg { background: linear-gradient(135deg, #0d1117 0%, #161b22 30%, #1a1a2e 60%, #0f3460 100%); }
+    .terminal { background: #0d1117; border: 1px solid #30363d; border-radius: 12px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 40px rgba(74,158,255,0.05); }
+    .terminal-titlebar { background: #161b22; padding: 14px 18px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid #21262d; }
+    .terminal-dot { width: 14px; height: 14px; border-radius: 50%; }
+    .terminal-dot.red { background: #ff5f56; }
+    .terminal-dot.yellow { background: #ffbd2e; }
+    .terminal-dot.green { background: #27c93f; }
+    .terminal-title-text { color: #8b949e; font-size: 15px; font-family: 'JetBrains Mono', monospace; margin-left: 12px; }
+    .terminal-body { padding: 24px 30px; font-family: 'JetBrains Mono', monospace; font-size: 18px; line-height: 1.8; color: #e6edf3; }
+    .terminal-body.code { font-size: 15px; line-height: 1.6; }
+    .prompt { color: #7ee787; }
+    .cmd { color: #79c0ff; }
+    .output { color: #8b949e; }
+    .success { color: #3fb950; }
+    .highlight { color: #ffa657; }
+    .dim { color: #484f58; }
+    .key { color: #d2a8ff; }
+    .cursor-blink { display: inline-block; width: 12px; height: 24px; background: #4a9eff; animation: blink 1s step-end infinite; vertical-align: text-bottom; margin-left: 2px; }
+    @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0; } }
+    .scanlines { position: absolute; inset: 0; background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px); pointer-events: none; mix-blend-mode: overlay; opacity: 0.12; }
+    .feature-card { background: rgba(22,27,34,0.9); border: 1px solid #30363d; border-radius: 12px; padding: 20px 24px; backdrop-filter: blur(8px); width: 280px; }
+    .feature-card h3 { font-family: 'Inter', sans-serif; font-size: 20px; color: #4a9eff; margin-bottom: 6px; }
+    .feature-card p { font-family: 'Inter', sans-serif; font-size: 15px; color: #8b949e; line-height: 1.5; }
+    .feature-card .icon { font-size: 28px; margin-bottom: 6px; }
+    .logo-text { font-family: 'JetBrains Mono', monospace; font-size: 42px; font-weight: 800; letter-spacing: -1px; color: #e6edf3; }
+    .logo-text span { color: #4a9eff; }
+    .tagline { font-family: 'Inter', sans-serif; font-size: 24px; font-weight: 300; color: #8b949e; letter-spacing: 0.5px; }
+  </style>
+</head>
+<body>
+<div data-composition-id="features" data-duration="28" data-start="0">
+  <div class="abs-full gradient-bg"></div>
+  <div class="scanlines"></div>
+
+  <!-- SCENE 1: Provider Ecosystem (0-7s) -->
+  <div id="s1" class="clip abs-full center">
+    <div id="s1-terminal" class="terminal" style="width:1550px;">
+      <div class="terminal-titlebar">
+        <div class="terminal-dot red"></div><div class="terminal-dot yellow"></div><div class="terminal-dot green"></div>
+        <span class="terminal-title-text">openfork — bash — 80×24</span>
+      </div>
+      <div class="terminal-body code" style="height:580px;">
+        <div class="key" style="font-size:20px;">⊢ Provider Ecosystem</div>
+        <div id="s1l1" style="margin-top:8px;">$ <span class="cmd">openfork providers list</span></div>
+        <div id="s1l2" style="margin-top:4px;"><span class="success">✓</span> <span class="key">Anthropic</span>     <span class="dim">Claude Opus 4, Sonnet 4, Haiku</span></div>
+        <div id="s1l3"><span class="success">✓</span> <span class="key">OpenAI</span>         <span class="dim">GPT-5, GPT-5 Codex, o4, o4-mini</span></div>
+        <div id="s1l4"><span class="success">✓</span> <span class="key">Google</span>         <span class="dim">Gemini 2.5 Pro, 2.5 Flash</span></div>
+        <div id="s1l5"><span class="success">✓</span> <span class="key">xAI</span>            <span class="dim">Grok 3</span></div>
+        <div id="s1l6"><span class="success">✓</span> <span class="key">AWS Bedrock</span>    <span class="dim">Claude, Llama 3, Mistral</span></div>
+        <div id="s1l7"><span class="success">✓</span> <span class="key">Cloudflare</span>     <span class="dim">Workers AI, AI Gateway</span></div>
+        <div id="s1l8"><span class="success">✓</span> <span class="key">Groq</span>           <span class="dim">Llama, Mixtral</span></div>
+        <div id="s1l9"><span class="success">✓</span> <span class="key">Together AI</span>    <span class="dim">100+ open models</span></div>
+        <div id="s1l10" style="margin-top:8px;"><span class="highlight">+7 more</span> <span class="dim">|</span> <span class="success">15+ providers, 100+ models</span></div>
+      </div>
+    </div>
+    <div id="s1-callout" class="feature-card" style="visibility:hidden;position:absolute;top:380px;right:100px;transform:translateX(40px);">
+      <div class="icon">🌐</div>
+      <h3>Any Model, Any Provider</h3>
+      <p>Bring your own API key — or use the built-in OpenFork models. No vendor lock-in.</p>
+    </div>
+  </div>
+
+  <!-- SCENE 2: Agent System (7-13s) -->
+  <div id="s2" class="clip abs-full center" style="opacity:0;">
+    <div id="s2-terminal" class="terminal" style="width:1400px;">
+      <div class="terminal-titlebar">
+        <div class="terminal-dot red"></div><div class="terminal-dot yellow"></div><div class="terminal-dot green"></div>
+        <span class="terminal-title-text">openfork — bash — 80×24</span>
+      </div>
+      <div class="terminal-body code" style="height:500px;">
+        <div class="key" style="font-size:20px;">⊢ Dual Agent System</div>
+        <div id="s2l1" style="margin-top:8px;">$ <span class="cmd">openfork agent create</span></div>
+        <div id="s2l2" style="margin-top:4px;"><span class="dim">Agent name:</span> <span class="highlight">codex-assistant</span></div>
+        <div id="s2l3"><span class="dim">Provider:</span> <span class="key">openai/gpt-5.1-codex</span></div>
+        <div id="s2l4"><span class="dim">Mode:</span> <span class="success">plan</span> <span class="dim">+</span> <span class="success">build</span></div>
+        <div id="s2l5" style="margin-top:8px;"><span class="success">✓ Agent created</span></div>
+        <div id="s2l6" style="margin-top:10px;">$ <span class="cmd">openfork agent list</span></div>
+        <div id="s2l7" style="margin-top:4px;"><span class="key">default</span>    <span class="dim">claude-sonnet-4 · plan+build</span></div>
+        <div id="s2l8"><span class="key">codex-assistant</span> <span class="dim">gpt-5.1-codex · plan+build</span></div>
+        <div id="s2l9"><span class="key">quick-fix</span>  <span class="dim">gpt-4o-mini · build only</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 3: Plugins + MCP (13-20s) -->
+  <div id="s3" class="clip abs-full center" style="opacity:0;">
+    <div style="display:flex;gap:40px;align-items:center;">
+      <div id="s3-terminal" class="terminal" style="width:900px;">
+        <div class="terminal-titlebar">
+          <div class="terminal-dot red"></div><div class="terminal-dot yellow"></div><div class="terminal-dot green"></div>
+          <span class="terminal-title-text">openfork — bash — 80×24</span>
+        </div>
+        <div class="terminal-body code" style="height:480px;padding:20px 24px;">
+          <div class="key" style="font-size:18px;">⊢ Extensibility</div>
+          <div id="s3l1" style="margin-top:8px;">$ <span class="cmd">openfork plug react</span></div>
+          <div id="s3l2"><span class="dim">Installing</span> <span class="highlight">react</span> <span class="dim">plugin...</span></div>
+          <div id="s3l3"><span class="success">✓ Plugin installed</span></div>
+          <div id="s3l4" style="margin-top:10px;">$ <span class="cmd">openfork mcp add filesystem</span></div>
+          <div id="s3l5"><span class="dim">Adding MCP server:</span> <span class="highlight">filesystem</span></div>
+          <div id="s3l6"><span class="success">✓ MCP server configured</span></div>
+          <div id="s3l7" style="margin-top:10px;">$ <span class="cmd">openfork mcp list</span></div>
+          <div id="s3l8"><span class="success">✓</span> <span class="key">filesystem</span> <span class="dim">— stdio</span></div>
+          <div id="s3l9"><span class="success">✓</span> <span class="key">github</span>     <span class="dim">— stdio</span></div>
+          <div id="s3l10"><span class="success">✓</span> <span class="key">postgres</span>   <span class="dim">— stdio</span></div>
+        </div>
+      </div>
+      <div id="s3-cards" style="display:flex;flex-direction:column;gap:16px;">
+        <div class="feature-card" style="visibility:hidden;transform:translateX(20px);"><div class="icon">🔌</div><h3>Plugin System</h3><p>Language-specific plugins (React, Python, Go) add framework-aware capabilities.</p></div>
+        <div class="feature-card" style="visibility:hidden;transform:translateX(20px);"><div class="icon">🔗</div><h3>MCP Protocol</h3><p>Model Context Protocol servers connect to databases, APIs, and file systems.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 4: Web + Desktop + Privacy (20-28s) -->
+  <div id="s4" class="clip abs-full center" style="opacity:0;">
+    <div style="display:flex;gap:30px;flex-wrap:wrap;justify-content:center;max-width:1600px;">
+      <div class="feature-card" style="visibility:hidden;width:320px;padding:24px;transform:translateY(20px);">
+        <div class="icon">🌍</div>
+        <h3>Web Interface</h3>
+        <p>Run OpenFork as a web app — same power, browser-based. Perfect for remote teams.</p>
+      </div>
+      <div class="feature-card" style="visibility:hidden;width:320px;padding:24px;transform:translateY(20px);">
+        <div class="icon">🖥️</div>
+        <h3>Desktop App</h3>
+        <p>Native macOS, Windows, Linux apps with system integration and file access.</p>
+      </div>
+      <div class="feature-card" style="visibility:hidden;width:320px;padding:24px;transform:translateY(20px);">
+        <div class="icon">🔒</div>
+        <h3>Privacy First</h3>
+        <p>Choose local models or bring your own API key. Your code never leaves your machine.</p>
+      </div>
+      <div class="feature-card" style="visibility:hidden;width:320px;padding:24px;transform:translateY(20px);">
+        <div class="icon">📦</div>
+        <h3>Session Export</h3>
+        <p>Export, import, and share sessions as JSON. Collaborate without sharing API access.</p>
+      </div>
+      <div class="feature-card" style="visibility:hidden;width:320px;padding:24px;transform:translateY(20px);">
+        <div class="icon">🏷️</div>
+        <h3>LSP Integration</h3>
+        <p>Language Server Protocol support for real-time diagnostics and refactoring.</p>
+      </div>
+    </div>
+    <div id="s4-outro" style="position:absolute;bottom:60px;opacity:0;text-align:center;">
+      <div class="logo-text" style="font-size:36px;">open<span>fork</span></div>
+      <div class="tagline" style="font-size:18px;margin-top:4px;">The open source AI coding agent</div>
+    </div>
+  </div>
+</div>
+
+<script>
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({ paused: true });
+window.__timelines["features"] = tl;
+
+// SCENE 1: Provider Ecosystem (0-7s)
+tl.fromTo("#s1-terminal", { scale: 0.9, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "power2.out" });
+tl.staggerFromTo(["#s1l1","#s1l2","#s1l3","#s1l4","#s1l5","#s1l6","#s1l7","#s1l8","#s1l9","#s1l10"], { autoAlpha: 0, x: -8 }, { autoAlpha: 1, x: 0, duration: 0.2 }, 0.08, "+=0.2");
+tl.to("#s1-callout", { autoAlpha: 1, x: 0, duration: 0.5 }, "+=1");
+tl.to("#s1", { scale: 1.12, duration: 0.5, ease: "power1.in" }, "+=0.5");
+
+// SCENE 2: Agent System (7-13s)
+tl.to("#s2", { autoAlpha: 1, duration: 0.05 }, "+=0.3");
+tl.to("#s1", { autoAlpha: 0, duration: 0.05 }, "+=0");
+tl.set("#s1", { scale: 1 });
+tl.fromTo("#s2-terminal", { scale: 1.1, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "power3.out" });
+tl.staggerFromTo(["#s2l1","#s2l2","#s2l3","#s2l4","#s2l5","#s2l6","#s2l7","#s2l8","#s2l9"], { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.25 }, 0.12, "+=0.2");
+
+// SCENE 3: Plugins + MCP (13-20s)
+tl.to("#s3", { autoAlpha: 1, duration: 0.05 }, "+=1.5");
+tl.to("#s2", { autoAlpha: 0, duration: 0.05 }, "+=0");
+tl.fromTo("#s3-terminal", { scale: 0.9, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "power2.out" });
+tl.staggerFromTo(["#s3l1","#s3l2","#s3l3","#s3l4","#s3l5","#s3l6","#s3l7","#s3l8","#s3l9","#s3l10"], { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.2 }, 0.1, "+=0.2");
+tl.staggerFromTo(["#s3-cards > div"], { autoAlpha: 0, x: 20 }, { autoAlpha: 1, x: 0, duration: 0.4 }, 0.2, "+=0.5");
+
+// SCENE 4: Feature Cards (20-28s)
+tl.to("#s4", { autoAlpha: 1, duration: 0.05 }, "+=1.5");
+tl.to("#s3", { autoAlpha: 0, duration: 0.05 }, "+=0");
+tl.staggerFromTo("#s4 .feature-card", { autoAlpha: 0, y: 20, scale: 0.95 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.4, ease: "power2.out" }, 0.12, "+=0.3");
+tl.to("#s4-outro", { autoAlpha: 1, y: 0, duration: 0.6 }, "+=1");
+</script>
+</body>
+</html>

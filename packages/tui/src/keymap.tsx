@@ -26,6 +26,9 @@ const OPENFORK_MODE_KEY = "openfork.mode"
 export const OpenforkKeymapProvider = KeymapProvider
 export const useOpenforkKeymap = useKeymap
 
+export const OpencodeKeymapProvider = OpenforkKeymapProvider
+export const useOpencodeKeymap = useOpenforkKeymap
+
 export { useBindings, useKeymapSelector }
 
 export type OpenTuiKeymap = ReturnType<typeof useKeymap>
@@ -103,11 +106,15 @@ export function useOpenforkModeStack() {
   return getOpenforkModeStack(useOpenforkKeymap())
 }
 
+export const useOpencodeModeStack = useOpenforkModeStack
+
 export function getOpenforkModeStack(keymap: OpenTuiKeymap) {
   const value = modeStacks.get(keymap)
   if (!value) throw new Error("Openfork mode stack is not registered for this keymap")
   return value
 }
+
+export const getOpencodeModeStack = getOpenforkModeStack
 
 const KEY_ALIASES = {
   enter: "return",
@@ -242,6 +249,8 @@ export function registerOpenforkKeymap(keymap: OpenTuiKeymap, renderer: CliRende
     modeStack.dispose()
   }
 }
+
+export const registerOpencodeKeymap = registerOpenforkKeymap
 
 export function useLeaderActive(): Accessor<boolean> {
   return useKeymapSelector((keymap: OpenTuiKeymap) => keymap.getPendingSequence()[0]?.tokenName === LEADER_TOKEN)

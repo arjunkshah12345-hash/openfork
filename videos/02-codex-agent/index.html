@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920, height=1080" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #0d1117; }
+    body { font-family: "Inter", sans-serif; }
+    .clip { position: absolute; }
+    .full { width: 1920px; height: 1080px; }
+    .abs-full { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+    .center { display: flex; align-items: center; justify-content: center; flex-direction: column; }
+    .gradient-bg { background: linear-gradient(135deg, #0d1117 0%, #161b22 30%, #1a1a2e 60%, #0f3460 100%); }
+    .terminal { background: #0d1117; border: 1px solid #30363d; border-radius: 12px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 40px rgba(74,158,255,0.05); }
+    .terminal-titlebar { background: #161b22; padding: 14px 18px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid #21262d; }
+    .terminal-dot { width: 14px; height: 14px; border-radius: 50%; }
+    .terminal-dot.red { background: #ff5f56; }
+    .terminal-dot.yellow { background: #ffbd2e; }
+    .terminal-dot.green { background: #27c93f; }
+    .terminal-title-text { color: #8b949e; font-size: 15px; font-family: 'JetBrains Mono', monospace; margin-left: 12px; }
+    .terminal-body { padding: 24px 30px; font-family: 'JetBrains Mono', monospace; font-size: 20px; line-height: 1.9; color: #e6edf3; }
+    .terminal-body.code { font-size: 16px; line-height: 1.6; }
+    .prompt { color: #7ee787; }
+    .cmd { color: #79c0ff; }
+    .output { color: #8b949e; }
+    .success { color: #3fb950; }
+    .highlight { color: #ffa657; }
+    .dim { color: #484f58; }
+    .key { color: #d2a8ff; }
+    .cursor-blink { display: inline-block; width: 12px; height: 24px; background: #4a9eff; animation: blink 1s step-end infinite; vertical-align: text-bottom; margin-left: 2px; }
+    @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0; } }
+    .scanlines { position: absolute; inset: 0; background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px); pointer-events: none; mix-blend-mode: overlay; opacity: 0.12; }
+    .callout { background: rgba(22,27,34,0.92); border: 1px solid #30363d; border-radius: 12px; padding: 18px 24px; backdrop-filter: blur(8px); box-shadow: 0 8px 32px rgba(0,0,0,0.4); }
+    .callout h3 { font-family: 'Inter', sans-serif; font-size: 22px; color: #4a9eff; margin-bottom: 4px; }
+    .callout p { font-family: 'Inter', sans-serif; font-size: 16px; color: #8b949e; line-height: 1.5; }
+    .logo-text { font-family: 'JetBrains Mono', monospace; font-size: 48px; font-weight: 800; letter-spacing: -1px; color: #e6edf3; }
+    .logo-text span { color: #4a9eff; }
+    .tagline { font-family: 'Inter', sans-serif; font-size: 28px; font-weight: 300; color: #8b949e; letter-spacing: 0.5px; }
+    .code-block { background: #161b22; border: 1px solid #21262d; border-radius: 8px; padding: 16px 20px; font-family: 'JetBrains Mono', monospace; font-size: 18px; line-height: 1.7; color: #e6edf3; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+<div data-composition-id="codex-agent" data-duration="25" data-start="0">
+  <div class="abs-full gradient-bg"></div>
+  <div class="scanlines"></div>
+
+  <!-- SCENE 1: Codex CLI Intro (0-5s) -->
+  <div id="s1" class="clip abs-full center">
+    <div id="s1-terminal" class="terminal" style="width:1600px;">
+      <div class="terminal-titlebar">
+        <div class="terminal-dot red"></div><div class="terminal-dot yellow"></div><div class="terminal-dot green"></div>
+        <span class="terminal-title-text">codex — bash — 80×24</span>
+      </div>
+      <div class="terminal-body" style="height:540px;">
+        <div id="s1l1">$ <span class="cmd">codex --version</span></div>
+        <div id="s1l2"><span class="highlight">codex-cli 0.142.5</span></div>
+        <div id="s1l3" style="margin-top:8px;">$ <span class="cmd">codex --help</span></div>
+        <div id="s1l4"><span class="key">Commands:</span></div>
+        <div id="s1l5">  <span class="cmd">exec</span>      <span class="dim">Run Codex non-interactively</span></div>
+        <div id="s1l6">  <span class="cmd">review</span>    <span class="dim">Run code review</span></div>
+        <div id="s1l7">  <span class="cmd">app</span>       <span class="dim">Launch Codex desktop app</span></div>
+        <div id="s1l8">  <span class="cmd">resume</span>   <span class="dim">Continue a previous session</span></div>
+        <div id="s1l9" style="margin-top:8px;"><span class="dim">$</span> <span class="cmd" id="s1-ready">codex exec "write fibonacci script"</span><span class="cursor-blink"></span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 2: Codex Exec in Action (5-12s) -->
+  <div id="s2" class="clip abs-full center" style="opacity:0;">
+    <div id="s2-terminal" class="terminal" style="width:1600px;">
+      <div class="terminal-titlebar">
+        <div class="terminal-dot red"></div><div class="terminal-dot yellow"></div><div class="terminal-dot green"></div>
+        <span class="terminal-title-text">codex — bash — 80×24</span>
+      </div>
+      <div class="terminal-body code" style="height:560px;">
+        <div class="dim">$ codex exec "write a python fibonacci script"</div>
+        <div id="s2l1" style="margin-top:6px;"><span class="dim">[Codex]</span> <span class="output">Analyzing request...</span></div>
+        <div id="s2l2"><span class="dim">[Codex]</span> <span class="output">Generating solution...</span></div>
+        <div id="s2l3"><span class="dim">[Codex]</span> <span class="success">✓ Created fibonacci.py</span></div>
+        <div id="s2-code" style="margin-top:10px;" class="code-block">
+          <span class="dim">def</span> <span class="key">fibonacci</span>(n):
+              <span class="dim">if</span> n &lt;= 1:
+                  <span class="dim">return</span> n
+              <span class="dim">return</span> fibonacci(n-1) + fibonacci(n-2)
+
+          <span class="dim">def</span> <span class="key">main</span>():
+              <span class="dim">for</span> i <span class="dim">in</span> range(10):
+                  print(fibonacci(i))
+
+          <span class="dim">if</span> __name__ == <span class="highlight">"__main__"</span>:
+              main()
+        </div>
+        <div id="s2l4" style="margin-top:8px;"><span class="success">✓ Executed successfully — 0.14s</span></div>
+      </div>
+    </div>
+    <div id="s2-callout" class="callout" style="opacity:0;position:absolute;top:380px;left:80px;width:280px;transform:translateX(-40px);">
+      <h3>🤖 AI-Powered</h3>
+      <p>Codex CLI reads, writes, and edits code autonomously in your terminal.</p>
+    </div>
+  </div>
+
+  <!-- SCENE 3: Code Review (12-18s) -->
+  <div id="s3" class="clip abs-full center" style="opacity:0;">
+    <div id="s3-terminal" class="terminal" style="width:1600px;">
+      <div class="terminal-titlebar">
+        <div class="terminal-dot red"></div><div class="terminal-dot yellow"></div><div class="terminal-dot green"></div>
+        <span class="terminal-title-text">codex — bash — 80×24</span>
+      </div>
+      <div class="terminal-body code" style="height:560px;">
+        <div class="dim">$ codex review</div>
+        <div id="s3l1" style="margin-top:6px;"><span class="dim">[Codex]</span> <span class="output">Reviewing 12 files...</span></div>
+        <div id="s3l2"><span class="dim">[Codex]</span> <span class="highlight">3 issues found</span></div>
+        <div id="s3-issues" style="margin-top:10px;">
+          <div class="key">⚠ fibonacci.py:12</div>
+          <div class="dim" style="margin-left:16px;">Recursive approach O(2ⁿ) — consider memoization</div>
+          <div class="key" style="margin-top:6px;">⚠ main.py:24</div>
+          <div class="dim" style="margin-left:16px;">Unhandled exception in file I/O</div>
+          <div class="key" style="margin-top:6px;">⚠ config.py:5</div>
+          <div class="dim" style="margin-left:16px;">API key hardcoded — use environment variable</div>
+        </div>
+        <div id="s3l3" style="margin-top:10px;"><span class="success">✓ Review complete</span></div>
+      </div>
+    </div>
+    <div id="s3-callout" class="callout" style="opacity:0;position:absolute;top:420px;right:80px;width:280px;transform:translateX(40px);">
+      <h3>🔍 Automated Review</h3>
+      <p>Codex CLI reviews your codebase with actionable feedback — security, performance, and style.</p>
+    </div>
+  </div>
+
+  <!-- SCENE 4: OpenFork + Codex CTA (18-25s) -->
+  <div id="s4" class="clip abs-full center" style="opacity:0;">
+    <div id="s4-terminal" class="terminal" style="width:1500px;">
+      <div class="terminal-titlebar">
+        <div class="terminal-dot red"></div><div class="terminal-dot yellow"></div><div class="terminal-dot green"></div>
+        <span class="terminal-title-text">codex — bash — 80×24</span>
+      </div>
+      <div class="terminal-body center" style="height:520px;">
+        <div style="font-size:26px;text-align:center;">
+          <div><span class="key">Codex CLI</span> <span class="dim">+</span> <span class="cmd">OpenFork</span></div>
+          <div class="dim" style="font-size:20px;margin-top:8px;">The ultimate AI coding stack</div>
+          <div style="margin-top:24px;font-size:20px;">
+            <span class="prompt">$</span> <span class="cmd">codex exec "improve this codebase"</span><span class="cursor-blink"></span>
+          </div>
+          <div id="s4-links" style="margin-top:20px;opacity:0;">
+            <div class="dim">Install Codex CLI:</div>
+            <div class="highlight" style="font-size:18px;">brew install codex</div>
+            <div class="dim" style="margin-top:8px;">Install OpenFork:</div>
+            <div class="highlight" style="font-size:18px;">npm install -g openfork</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="s4-outro" style="position:absolute;bottom:80px;opacity:0;text-align:center;">
+      <div class="logo-text" style="font-size:36px;">open<span>fork</span></div>
+      <div class="tagline" style="font-size:18px;margin-top:4px;">github.com/anomalyco/openfork</div>
+    </div>
+  </div>
+</div>
+
+<script>
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({ paused: true });
+window.__timelines["codex-agent"] = tl;
+
+// SCENE 1: Intro (0-5s)
+tl.fromTo("#s1-terminal", { scale: 0.92, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "power2.out" });
+tl.staggerFromTo(["#s1l1","#s1l2","#s1l3","#s1l4","#s1l5","#s1l6","#s1l7","#s1l8","#s1l9"], { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.25 }, 0.15, "+=0.2");
+tl.to("#s1", { scale: 1.2, duration: 0.5, ease: "power1.in" }, "+=1");
+
+// SCENE 2: Codex Exec (5-12s) — zoom cut
+tl.to("#s2", { autoAlpha: 1, duration: 0.05 }, "+=0.2");
+tl.to("#s1", { autoAlpha: 0, duration: 0.05 }, "+=0");
+tl.set("#s1", { scale: 1 });
+tl.fromTo("#s2-terminal", { scale: 0.85, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "power3.out" });
+tl.staggerFromTo(["#s2l1","#s2l2","#s2l3"], { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 }, 0.2, "+=0.2");
+tl.fromTo("#s2-code", { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "power2.out" }, "+=0.3");
+tl.to("#s2l4", { autoAlpha: 1, duration: 0.3 }, "+=0.2");
+tl.to("#s2-callout", { autoAlpha: 1, x: 0, duration: 0.4 }, "+=0.3");
+
+// SCENE 3: Code Review (12-18s) — zoom cut
+tl.to("#s3", { autoAlpha: 1, duration: 0.05 }, "+=1.5");
+tl.to("#s2", { autoAlpha: 0, duration: 0.05 }, "+=0");
+tl.fromTo("#s3-terminal", { scale: 1.1, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "power3.out" });
+tl.staggerFromTo(["#s3l1","#s3l2"], { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 }, 0.2, "+=0.2");
+tl.fromTo("#s3-issues", { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.5 }, "+=0.3");
+tl.to("#s3l3", { autoAlpha: 1, duration: 0.3 }, "+=0.3");
+tl.to("#s3-callout", { autoAlpha: 1, x: 0, duration: 0.4 }, "+=0.3");
+
+// SCENE 4: CTA (18-25s)
+tl.to("#s4", { autoAlpha: 1, duration: 0.05 }, "+=1.5");
+tl.to("#s3", { autoAlpha: 0, duration: 0.05 }, "+=0");
+tl.fromTo("#s4-terminal", { scale: 0.88, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "power2.out" });
+tl.to("#s4-links", { autoAlpha: 1, duration: 0.5 }, "+=0.5");
+tl.to("#s4-outro", { autoAlpha: 1, y: 0, duration: 0.6 }, "+=0.3");
+</script>
+</body>
+</html>

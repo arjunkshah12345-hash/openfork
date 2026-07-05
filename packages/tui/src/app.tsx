@@ -1,5 +1,5 @@
 import { render, TimeToFirstDraw, useRenderer, useTerminalDimensions } from "@opentui/solid"
-import { registerOpencodeSpinner } from "./component/register-spinner"
+import { registerOpenforkSpinner } from "./component/register-spinner"
 import { createDefaultOpenTuiKeymap } from "@opentui/keymap/opentui"
 import { Deferred, Effect } from "effect"
 import { Global } from "@openfork-ai/core/global"
@@ -47,6 +47,7 @@ import { DialogDebug } from "./component/dialog-debug"
 import { DialogComposio } from "./component/dialog-composio"
 import { DialogTailscale } from "./component/dialog-tailscale"
 import { DialogSuperMemory } from "./component/dialog-supermemory"
+import { DialogAcp } from "./component/dialog-acp"
 import { DialogThemeList } from "./component/dialog-theme-list"
 import { DialogHelp } from "./ui/dialog-help"
 import { DialogAgent } from "./component/dialog-agent"
@@ -90,7 +91,7 @@ import { win32DisableProcessedInput, win32FlushInputBuffer } from "./terminal-wi
 import { destroyRenderer } from "./util/renderer"
 import { cliErrorMessage, errorFormat } from "./util/error"
 
-registerOpencodeSpinner()
+registerOpenforkSpinner()
 
 const appGlobalBindingCommands = [
   "session.list",
@@ -133,6 +134,7 @@ const appBindingCommands = [
   "app.debug",
   "app.console",
   "composio.dialog",
+  "acp.dialog",
   "tailscale.dialog",
   "supermemory.dialog",
   "app.heap_snapshot",
@@ -460,14 +462,14 @@ function App(props: { onSnapshot?: () => Promise<string[]>; pluginHost: TuiPlugi
     if (!terminalTitleEnabled() || Flag.OPENFORK_DISABLE_TERMINAL_TITLE) return
 
     if (route.data.type === "home") {
-      renderer.setTerminalTitle("OpenCode")
+      renderer.setTerminalTitle("OpenFork")
       return
     }
 
     if (route.data.type === "session") {
       const session = sync.session.get(route.data.sessionID)
       if (!session || isDefaultTitle(session.title)) {
-        renderer.setTerminalTitle("OpenCode")
+        renderer.setTerminalTitle("OpenFork")
         return
       }
 
@@ -709,6 +711,16 @@ function App(props: { onSnapshot?: () => Promise<string[]>; pluginHost: TuiPlugi
         },
       },
       {
+        name: "acp.dialog",
+        title: "ACP — Agent Client Protocol",
+        category: "Agent",
+        slashName: "acp",
+        slashAliases: ["agent-protocol", "agentclient"],
+        run: () => {
+          dialog.replace(() => <DialogAcp />)
+        },
+      },
+      {
         name: "tailscale.dialog",
         title: "Tailscale remote setup",
         category: "Agent",
@@ -855,7 +867,7 @@ function App(props: { onSnapshot?: () => Promise<string[]>; pluginHost: TuiPlugi
         name: "docs.open",
         title: "Open docs",
         run: () => {
-          open("https://opencode.ai/docs").catch(() => {})
+          open("https://openfork.dev/docs").catch(() => {})
           dialog.clear()
         },
         category: "System",
@@ -866,6 +878,21 @@ function App(props: { onSnapshot?: () => Promise<string[]>; pluginHost: TuiPlugi
         slashName: "exit",
         slashAliases: ["quit", "q"],
         run: () => exit(),
+        category: "System",
+      },
+      {
+        name: "app.upgrade",
+        title: "Check for upgrades",
+        slashName: "upgrade",
+        run: async () => {
+          const result = await sdk.client.global.upgrade({ target: "latest" })
+          if (result.error) {
+            toast.show({ variant: "error", message: "Upgrade check failed: already up to date" })
+          } else if (result.data?.success) {
+            toast.show({ variant: "info", message: `Upgrading to ${result.data.version}...` })
+          }
+          dialog.clear()
+        },
         category: "System",
       },
       {
@@ -1106,7 +1133,7 @@ function App(props: { onSnapshot?: () => Promise<string[]>; pluginHost: TuiPlugi
     await DialogAlert.show(
       dialog,
       "Update Complete",
-      `Successfully updated to OpenCode v${result.data.version}. Please restart the application.`,
+      `Successfully updated to OpenFork v${result.data.version}. Please restart the application.`,
     )
 
     void exit()

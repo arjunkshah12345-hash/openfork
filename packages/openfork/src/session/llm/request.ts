@@ -174,7 +174,7 @@ export const prepare = Effect.fn("LLMRequestPrep.prepare")(function* (input: Pre
     })
   }
 
-  const opencodeProjectID = input.model.providerID.startsWith("openfork")
+  const openforkProjectID = input.model.providerID.startsWith("openfork")
     ? (yield* InstanceState.context).project.id
     : undefined
 
@@ -187,7 +187,7 @@ export const prepare = Effect.fn("LLMRequestPrep.prepare")(function* (input: Pre
     headers: {
       ...(input.model.providerID.startsWith("openfork")
         ? {
-            ...(opencodeProjectID ? { "x-openfork-project": opencodeProjectID } : {}),
+            ...(openforkProjectID ? { "x-openfork-project": openforkProjectID } : {}),
             "x-openfork-session": input.sessionID,
             "x-openfork-request": input.user.id,
             "x-openfork-client": input.flags.client,

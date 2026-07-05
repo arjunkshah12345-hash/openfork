@@ -13,8 +13,8 @@ await Effect.runPromise(
         emitPromise(contract, {
           outputTypes: {
             "events.subscribe": {
-              name: "OpenCodeEventEncoded",
-              import: 'import type { OpenCodeEventEncoded } from "@openfork-ai/protocol/groups/event"',
+              name: "OpenForkEventEncoded",
+              import: 'import type { OpenForkEventEncoded } from "@openfork-ai/protocol/groups/event"',
             },
           },
         }),

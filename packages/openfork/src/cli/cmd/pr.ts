@@ -98,10 +98,10 @@ export const PrCommand = effectCmd({
     UI.println("Starting openfork...")
     UI.println()
 
-    const opencodeArgs = sessionId ? ["-s", sessionId] : []
+    const openforkArgs = sessionId ? ["-s", sessionId] : []
     const code = yield* Effect.promise(
       () =>
-        Process.spawn(["openfork", ...opencodeArgs], {
+        Process.spawn(["openfork", ...openforkArgs], {
           stdin: "inherit",
           stdout: "inherit",
           stderr: "inherit",

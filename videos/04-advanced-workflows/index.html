@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920, height=1080" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #0d1117; }
+    body { font-family: "Inter", sans-serif; }
+    .clip { position: absolute; }
+    .full { width: 1920px; height: 1080px; }
+    .abs-full { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+    .center { display: flex; align-items: center; justify-content: center; flex-direction: column; }
+    .gradient-bg { background: linear-gradient(135deg, #0d1117 0%, #161b22 30%, #1a1a2e 60%, #0f3460 100%); }
+    .terminal { background: #0d1117; border: 1px solid #30363d; border-radius: 12px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 40px rgba(74,158,255,0.05); }
+    .terminal-titlebar { background: #161b22; padding: 14px 18px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid #21262d; }
+    .terminal-dot { width: 14px; height: 14px; border-radius: 50%; }
+    .terminal-dot.red { background: #ff5f56; }
+    .terminal-dot.yellow { background: #ffbd2e; }
+    .terminal-dot.green { background: #27c93f; }
+    .terminal-title-text { color: #8b949e; font-size: 15px; font-family: 'JetBrains Mono', monospace; margin-left: 12px; }
+    .terminal-body { padding: 22px 28px; font-family: 'JetBrains Mono', monospace; font-size: 18px; line-height: 1.8; color: #e6edf3; }
+    .terminal-body.code { font-size: 15px; line-height: 1.6; }
+    .prompt { color: #7ee787; }
+    .cmd { color: #79c0ff; }
+    .output { color: #8b949e; }
+    .success { color: #3fb950; }
+    .highlight { color: #ffa657; }
+    .dim { color: #484f58; }
+    .key { color: #d2a8ff; }
+    .white { color: #e6edf3; }
+    .cursor-blink { display: inline-block; width: 12px; height: 24px; background: #4a9eff; animation: blink 1s step-end infinite; vertical-align: text-bottom; margin-left: 2px; }
+    @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0; } }
+    .scanlines { position: absolute; inset: 0; background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px); pointer-events: none; mix-blend-mode: overlay; opacity: 0.12; }
+    .callout { background: rgba(22,27,34,0.92); border: 1px solid #30363d; border-radius: 12px; padding: 18px 24px; backdrop-filter: blur(8px); box-shadow: 0 8px 32px rgba(0,0,0,0.4); }
+    .callout h3 { font-family: 'Inter', sans-serif; font-size: 22px; color: #4a9eff; margin-bottom: 4px; }
+    .callout p { font-family: 'Inter', sans-serif; font-size: 16px; color: #8b949e; line-height: 1.5; }
+    .stat-number { font-family: 'JetBrains Mono', monospace; font-size: 56px; font-weight: 700; background: linear-gradient(135deg, #4a9eff, #6c63ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .stat-label { font-family: 'Inter', sans-serif; font-size: 16px; color: #8b949e; margin-top: 4px; }
+    .logo-text { font-family: 'JetBrains Mono', monospace; font-size: 42px; font-weight: 800; letter-spacing: -1px; color: #e6edf3; }
+    .logo-text span { color: #4a9eff; }
+    .tagline { font-family: 'Inter', sans-serif; font-size: 24px; font-weight: 300; color: #8b949e; letter-spacing: 0.5px; }
+  </style>
+</head>
+<body>
+<div data-composition-id="advanced" data-duration="28" data-start="0">
+  <div class="abs-full gradient-bg"></div>
+  <div class="scanlines"></div>
+
+  <!-- SCENE 1: Stats + Usage (0-6s) -->
+  <div id="s1" class="clip abs-full center">
+    <div id="s1-terminal" class="terminal" style="width:1500px;">
+      <div class="terminal-titlebar">
+        <div class="terminal-dot red"></div><div class="terminal-dot yellow"></div><div class="terminal-dot green"></div>
+        <span class="terminal-title-text">openfork — bash — 80×24</span>
+      </div>
+      <div class="terminal-body code" style="height:480px;">
+        <div class="key" style="font-size:20px;">⊢ Token Usage &amp; Statistics</div>
+        <div id="s1l1" style="margin-top:8px;">$ <span class="cmd">openfork stats</span></div>
+        <div id="s1l2" style="margin-top:6px;"><span class="dim">Total sessions:</span> <span class="highlight">1,847</span></div>
+        <div id="s1l3"><span class="dim">Total tokens:</span> <span class="highlight">142.3M</span></div>
+        <div id="s1l4"><span class="dim">Total cost:</span> <span class="highlight">$847.12</span></div>
+        <div id="s1l5"><span class="dim">Avg tokens/session:</span> <span class="highlight">77K</span></div>
+        <div id="s1l6"><span class="dim">Active providers:</span> <span class="success">4</span></div>
+        <div id="s1l7" style="margin-top:8px;"><span class="success">✓ Analytics ready</span></div>
+      </div>
+    </div>
+    <div id="s1-stats" style="position:absolute;bottom:120px;display:flex;gap:50px;">
+      <div style="text-align:center;opacity:0;transform:translateY(15px);" id="st1"><div class="stat-number">1.2M+</div><div class="stat-label">Downloads</div></div>
+      <div style="text-align:center;opacity:0;transform:translateY(15px);" id="st2"><div class="stat-number">160K+</div><div class="stat-label">GitHub Stars</div></div>
+      <div style="text-align:center;opacity:0;transform:translateY(15px);" id="st3"><div class="stat-number">900+</div><div class="stat-label">Contributors</div></div>
+    </div>
+  </div>
+
+  <!-- SCENE 2: Session Management (6-12s) -->
+  <div id="s2" class="clip abs-full center" style="opacity:0;">
+    <div id="s2-terminal" class="terminal" style="width:1500px;">
+      <div class="terminal-titlebar">
+        <div class="terminal-dot red"></div><div class="terminal-dot yellow"></div><div class="terminal-dot green"></div>
+        <span class="terminal-title-text">openfork — bash — 80×24</span>
+      </div>
+      <div class="terminal-body code" style="height:540px;">
+        <div class="key" style="font-size:20px;">⊢ Session Management</div>
+        <div id="s2l1" style="margin-top:8px;">$ <span class="cmd">openfork session list</span></div>
+        <div id="s2l2" style="margin-top:4px;"><span class="success">✓</span> <span class="highlight">abc123</span> <span class="dim">— "Add user auth" — 3m ago</span></div>
+        <div id="s2l3"><span class="success">✓</span> <span class="highlight">def456</span> <span class="dim">— "Fix pagination bug" — 2h ago</span></div>
+        <div id="s2l4"><span class="success">✓</span> <span class="highlight">ghi789</span> <span class="dim">— "API integration" — yesterday</span></div>
+        <div id="s2l5" style="margin-top:8px;">$ <span class="cmd">openfork export abc123</span></div>
+        <div id="s2l6"><span class="dim">Exporting session</span> <span class="highlight">abc123</span> <span class="dim">as JSON...</span></div>
+        <div id="s2l7"><span class="success">✓ Exported to session-abc123.json</span></div>
+        <div id="s2l8" style="margin-top:8px;">$ <span class="cmd">openfork import session-abc123.json</span></div>
+        <div id="s2l9"><span class="success">✓ Session imported — ready to resume</span></div>
+        <div id="s2l10" style="margin-top:8px;">$ <span class="cmd">openfork --continue</span><span class="cursor-blink"></span></div>
+      </div>
+    </div>
+    <div id="s2-callout" class="callout" style="opacity:0;position:absolute;top:400px;right:100px;width:280px;transform:translateX(40px);">
+      <h3>💾 Persistent Sessions</h3>
+      <p>Export, import, fork, and resume sessions. Never lose context — share full sessions as JSON.</p>
+    </div>
+  </div>
+
+  <!-- SCENE 3: Run + Serve + Attach (12-20s) -->
+  <div id="s3" class="clip abs-full center" style="opacity:0;">
+    <div id="s3-terminal" class="terminal" style="width:1550px;">
+      <div class="terminal-titlebar">
+        <div class="terminal-dot red"></div><div class="terminal-dot yellow"></div><div class="terminal-dot green"></div>
+        <span class="terminal-title-text">openfork — bash — 80×24</span>
+      </div>
+      <div class="terminal-body code" style="height:560px;">
+        <div class="key" style="font-size:20px;">⊢ Deployment Workflows</div>
+        <div id="s3l1" style="margin-top:8px;">$ <span class="cmd">openfork run</span> <span class="output">"refactor database schema"</span> <span class="dim"># CI/CD pipeline</span></div>
+        <div id="s3l2" style="margin-top:6px;"><span class="dim">[20:24:15]</span> <span class="output">Analyzing schema...</span></div>
+        <div id="s3l3"><span class="dim">[20:24:17]</span> <span class="output">Generating migration...</span></div>
+        <div id="s3l4"><span class="dim">[20:24:21]</span> <span class="success">✓ Migration created — review at schema_v2.sql</span></div>
+        <div id="s3l5" style="margin-top:12px;">$ <span class="cmd">openfork serve</span> <span class="highlight">--port 4096</span> <span class="dim"># Headless server</span></div>
+        <div id="s3l6" style="margin-top:4px;"><span class="dim">[20:25:00]</span> <span class="output">Server listening on</span> <span class="highlight">http://0.0.0.0:4096</span></div>
+        <div id="s3l7"><span class="dim">[20:25:00]</span> <span class="success">✓ API ready — 15+ endpoints</span></div>
+        <div id="s3l8" style="margin-top:12px;">$ <span class="cmd">openfork attach</span> <span class="highlight">https://openfork.server.com</span> <span class="dim"># Remote attach</span></div>
+        <div id="s3l9" style="margin-top:4px;"><span class="success">✓ Connected to remote session — active</span></div>
+      </div>
+    </div>
+    <div id="s3-callout1" class="callout" style="opacity:0;position:absolute;top:360px;left:80px;width:260px;transform:translateX(-40px);">
+      <h3>⚙️ Non-Interactive</h3>
+      <p>Run OpenFork in CI/CD, scripts, and pipelines with the exec command.</p>
+    </div>
+    <div id="s3-callout2" class="callout" style="opacity:0;position:absolute;top:510px;right:80px;width:260px;transform:translateX(40px);">
+      <h3>🌐 Remote Access</h3>
+      <p>Serve mode exposes a REST API. Attach from any machine or team member.</p>
+    </div>
+  </div>
+
+  <!-- SCENE 4: GitHub + PR Integration (20-28s) -->
+  <div id="s4" class="clip abs-full center" style="opacity:0;">
+    <div id="s4-terminal" class="terminal" style="width:1500px;">
+      <div class="terminal-titlebar">
+        <div class="terminal-dot red"></div><div class="terminal-dot yellow"></div><div class="terminal-dot green"></div>
+        <span class="terminal-title-text">openfork — bash — 80×24</span>
+      </div>
+      <div class="terminal-body code" style="height:520px;">
+        <div class="key" style="font-size:20px;">⊢ GitHub Integration</div>
+        <div id="s4l1" style="margin-top:8px;">$ <span class="cmd">openfork github</span> <span class="output">"create PR for feature-x"</span></div>
+        <div id="s4l2" style="margin-top:4px;"><span class="dim">[GitHub]</span> <span class="output">Creating branch feature-x...</span></div>
+        <div id="s4l3"><span class="dim">[GitHub]</span> <span class="success">✓ PR #142 created</span></div>
+        <div id="s4l4" style="margin-top:10px;">$ <span class="cmd">openfork pr 142</span></div>
+        <div id="s4l5"><span class="dim">Checking out PR #142...</span></div>
+        <div id="s4l6"><span class="success">✓ Branch pr/142 ready</span></div>
+        <div id="s4l7"><span class="success">✓ Running openfork on PR...</span></div>
+        <div id="s4l8" style="margin-top:8px;"><span class="dim">$</span> <span class="cmd">openfork run</span> <span class="output">"review and improve this PR"</span><span class="cursor-blink"></span></div>
+      </div>
+    </div>
+    <div id="s4-outro" style="position:absolute;bottom:80px;opacity:0;text-align:center;">
+      <div class="logo-text">open<span>fork</span></div>
+      <div class="tagline" style="font-size:18px;margin-top:4px;">github.com/anomalyco/openfork</div>
+    </div>
+  </div>
+</div>
+
+<script>
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({ paused: true });
+window.__timelines["advanced"] = tl;
+
+// SCENE 1: Stats (0-6s)
+tl.fromTo("#s1-terminal", { scale: 0.9, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "power2.out" });
+tl.staggerFromTo(["#s1l1","#s1l2","#s1l3","#s1l4","#s1l5","#s1l6","#s1l7"], { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.25 }, 0.12, "+=0.2");
+tl.staggerFromTo(["#st1","#st2","#st3"], { autoAlpha: 0, y: 15 }, { autoAlpha: 1, y: 0, duration: 0.4 }, 0.15, "+=1");
+tl.to("#s1", { scale: 1.1, duration: 0.5, ease: "power1.in" }, "+=0.5");
+
+// SCENE 2: Sessions (6-12s)
+tl.to("#s2", { autoAlpha: 1, duration: 0.05 }, "+=0.3");
+tl.to("#s1", { autoAlpha: 0, duration: 0.05 }, "+=0");
+tl.set("#s1", { scale: 1 });
+tl.fromTo("#s2-terminal", { scale: 1.1, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "power3.out" });
+tl.staggerFromTo(["#s2l1","#s2l2","#s2l3","#s2l4","#s2l5","#s2l6","#s2l7","#s2l8","#s2l9","#s2l10"], { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.2 }, 0.1, "+=0.2");
+tl.to("#s2-callout", { autoAlpha: 1, x: 0, duration: 0.4 }, "+=0.5");
+
+// SCENE 3: Run + Serve + Attach (12-20s)
+tl.to("#s3", { autoAlpha: 1, duration: 0.05 }, "+=1.5");
+tl.to("#s2", { autoAlpha: 0, duration: 0.05 }, "+=0");
+tl.fromTo("#s3-terminal", { scale: 0.85, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "power2.out" });
+tl.staggerFromTo(["#s3l1","#s3l2","#s3l3","#s3l4","#s3l5","#s3l6","#s3l7","#s3l8","#s3l9"], { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.2 }, 0.12, "+=0.2");
+tl.to("#s3-callout1", { autoAlpha: 1, x: 0, duration: 0.4 }, "+=0.5");
+tl.to("#s3-callout2", { autoAlpha: 1, x: 0, duration: 0.4 }, "+=0.5");
+
+// SCENE 4: GitHub + PR (20-28s)
+tl.to("#s4", { autoAlpha: 1, duration: 0.05 }, "+=1.5");
+tl.to("#s3", { autoAlpha: 0, duration: 0.05 }, "+=0");
+tl.fromTo("#s4-terminal", { scale: 0.9, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "power2.out" });
+tl.staggerFromTo(["#s4l1","#s4l2","#s4l3","#s4l4","#s4l5","#s4l6","#s4l7","#s4l8"], { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.2 }, 0.1, "+=0.2");
+tl.to("#s4-outro", { autoAlpha: 1, y: 0, duration: 0.6 }, "+=0.5");
+</script>
+</body>
+</html>

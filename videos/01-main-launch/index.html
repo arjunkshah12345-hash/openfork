@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920, height=1080" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #0d1117; }
+    body { font-family: "Inter", sans-serif; }
+    .clip { position: absolute; }
+    .full { width: 1920px; height: 1080px; }
+    .abs-full { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+    .center { display: flex; align-items: center; justify-content: center; flex-direction: column; }
+    .gradient-bg { background: linear-gradient(135deg, #0d1117 0%, #161b22 30%, #1a1a2e 60%, #0f3460 100%); }
+    .accent-line { height: 4px; width: 80px; background: linear-gradient(90deg, #4a9eff, #6c63ff); border-radius: 2px; }
+    .terminal { background: #0d1117; border: 1px solid #30363d; border-radius: 12px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 40px rgba(74,158,255,0.05); }
+    .terminal-titlebar { background: #161b22; padding: 14px 18px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid #21262d; }
+    .terminal-dot { width: 14px; height: 14px; border-radius: 50%; }
+    .terminal-dot.red { background: #ff5f56; }
+    .terminal-dot.yellow { background: #ffbd2e; }
+    .terminal-dot.green { background: #27c93f; }
+    .terminal-title-text { color: #8b949e; font-size: 15px; font-family: 'JetBrains Mono', monospace; margin-left: 12px; }
+    .terminal-body { padding: 24px 30px; font-family: 'JetBrains Mono', monospace; font-size: 22px; line-height: 2; color: #e6edf3; }
+    .terminal-body.small { font-size: 18px; line-height: 1.8; }
+    .terminal-body.code { font-size: 15px; line-height: 1.6; }
+    .prompt { color: #7ee787; }
+    .cmd { color: #79c0ff; }
+    .output { color: #8b949e; }
+    .success { color: #3fb950; }
+    .highlight { color: #ffa657; }
+    .dim { color: #484f58; }
+    .key { color: #d2a8ff; }
+    .white { color: #e6edf3; }
+    .cursor-blink { display: inline-block; width: 12px; height: 24px; background: #4a9eff; animation: blink 1s step-end infinite; vertical-align: text-bottom; margin-left: 2px; }
+    @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0; } }
+    .scanlines { position: absolute; inset: 0; background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px); pointer-events: none; mix-blend-mode: overlay; opacity: 0.12; }
+    .zoom-ring { position: absolute; border: 3px solid #4a9eff; border-radius: 8px; box-shadow: 0 0 30px rgba(74,158,255,0.3), inset 0 0 30px rgba(74,158,255,0.1); pointer-events: none; }
+    .callout { background: rgba(22,27,34,0.92); border: 1px solid #30363d; border-radius: 12px; padding: 18px 24px; backdrop-filter: blur(8px); box-shadow: 0 8px 32px rgba(0,0,0,0.4); }
+    .callout h3 { font-family: 'Inter', sans-serif; font-size: 22px; color: #4a9eff; margin-bottom: 4px; }
+    .callout p { font-family: 'Inter', sans-serif; font-size: 16px; color: #8b949e; line-height: 1.5; }
+    .stat-number { font-family: 'JetBrains Mono', monospace; font-size: 64px; font-weight: 700; background: linear-gradient(135deg, #4a9eff, #6c63ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .stat-label { font-family: 'Inter', sans-serif; font-size: 18px; color: #8b949e; margin-top: 4px; }
+    .logo-text { font-family: 'JetBrains Mono', monospace; font-size: 48px; font-weight: 800; letter-spacing: -1px; color: #e6edf3; }
+    .logo-text span { color: #4a9eff; }
+    .tagline { font-family: 'Inter', sans-serif; font-size: 28px; font-weight: 300; color: #8b949e; letter-spacing: 0.5px; }
+  </style>
+</head>
+<body>
+<div data-composition-id="main-launch" data-duration="30" data-start="0">
+  <div class="abs-full gradient-bg"></div>
+  <div class="scanlines"></div>
+
+  <!-- SCENE 1: Terminal Boot (0-5s) -->
+  <div id="scene1" class="clip abs-full center">
+    <div id="terminal1" class="terminal" style="width:1600px;">
+      <div class="terminal-titlebar">
+        <div class="terminal-dot red"></div><div class="terminal-dot yellow"></div><div class="terminal-dot green"></div>
+        <span class="terminal-title-text">openfork — bash — 80×24</span>
+      </div>
+      <div class="terminal-body" style="height:580px;">
+        <div id="t1l1">$ <span class="cmd">openfork --version</span></div>
+        <div id="t1l2"><span class="success">1.17.14</span></div>
+        <div id="t1l3" style="margin-top:8px;">$ <span class="cmd">openfork serve --port 4096</span></div>
+        <div id="t1l4"><span class="dim">[20:24:15]</span> <span class="output">Starting OpenFork server...</span></div>
+        <div id="t1l5"><span class="dim">[20:24:16]</span> <span class="output">Listening on</span> <span class="highlight">http://localhost:4096</span></div>
+        <div id="t1l6"><span class="dim">[20:24:16]</span> <span class="success">✓ Server ready</span></div>
+        <div id="t1l7" style="margin-top:8px;">$ <span class="cmd">openfork run "implement fibonacci"</span><span class="cursor-blink"></span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 2: ASCII Logo (5-10s) -->
+  <div id="scene2" class="clip abs-full center" style="opacity:0;">
+    <div id="terminal2" class="terminal" style="width:1500px;">
+      <div class="terminal-titlebar">
+        <div class="terminal-dot red"></div><div class="terminal-dot yellow"></div><div class="terminal-dot green"></div>
+        <span class="terminal-title-text">openfork — bash — 80×24</span>
+      </div>
+      <div class="terminal-body small" style="height:620px;">
+        <pre id="ascii-logo" style="font-size:13px; line-height:1.2; color:#4a9eff; font-family:'JetBrains Mono',monospace; text-align:center;">
+   ⢀⣴⠾⠛⠛⠷⣦⡀
+  ⣰⠟⠁⠀⠀⠀⠀⠙⢷⡀           ▄
+  ⡟⠀⠀⠀⠀⠀⠀⠀⠀⠹⡄  █▀▀█ █▀▀█ █▀▀█ █▀▀▄ █▀▀▀ █▀▀█ █▀▀█ █▀▀█
+ ⣸⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢻  █  █ █  █ █▀▀▀ █  █ █    █  █ █  █ █▀▀▀
+ ⡇⠀⠀⠀⠀⢀⡀⠀⠀⠀⠀⠀⢸  ▀▀▀▀ █▀▀▀ ▀▀▀▀ ▀  ▀ ▀▀▀▀ ▀▀▀▀ ▀▀▀▀ ▀▀▀▀
+ ⢿⣄⠀⠀⠀⠈⠛⠃⠀⠀⣠⡾
+  ⠈⠻⣦⡀⠀⠀⠀⢀⣴⠟⠁        <span style="color:#8b949e;">The Open Source AI Coding Agent</span>
+     ⠈⠉⠉⠉⠁
+        </pre>
+        <div id="tagline-line" style="text-align:center;margin-top:8px;"><span class="success">v1.17.14</span> <span class="dim">•</span> <span class="highlight">MIT License</span> <span class="dim">•</span> <span class="key">1.2M+ downloads</span></div>
+        <div id="tagline-line2" style="text-align:center;margin-top:12px;"><span class="dim">$</span> <span class="cmd">openfork</span> <span class="dim">— your terminal, supercharged</span><span class="cursor-blink"></span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 3: Commands + Zoom Cuts (10-18s) -->
+  <div id="scene3" class="clip abs-full center" style="opacity:0;">
+    <div id="terminal3" class="terminal" style="width:1550px;">
+      <div class="terminal-titlebar">
+        <div class="terminal-dot red"></div><div class="terminal-dot yellow"></div><div class="terminal-dot green"></div>
+        <span class="terminal-title-text">openfork — bash — 80×24</span>
+      </div>
+      <div class="terminal-body code" style="height:560px;">
+        <div class="dim"># OpenFork — Key Commands</div>
+        <div id="s3l1" style="margin-top:4px;">$ <span class="cmd">openfork run</span> <span class="output">"Add auth"</span> <span class="dim" style="font-size:13px;"># Non-interactive exec</span></div>
+        <div id="s3l2">$ <span class="cmd">openfork serve</span> <span class="highlight">--port 4096</span> <span class="dim" style="font-size:13px;"># Headless API server</span></div>
+        <div id="s3l3">$ <span class="cmd">openfork [project]</span> <span class="dim" style="font-size:13px;"># Interactive TUI mode</span></div>
+        <div id="s3l4">$ <span class="cmd">openfork web</span> <span class="dim" style="font-size:13px;"># Web interface</span></div>
+        <div id="s3l5">$ <span class="cmd">openfork attach</span> <span class="highlight">&lt;url&gt;</span> <span class="dim" style="font-size:13px;"># Remote connect</span></div>
+        <div id="s3l6">$ <span class="cmd">openfork providers list</span> <span class="dim" style="font-size:13px;"># AI providers</span></div>
+        <div id="s3l7">$ <span class="cmd">openfork models</span> <span class="dim" style="font-size:13px;"># Browse models</span></div>
+        <div id="s3l8">$ <span class="cmd">openfork session list</span> <span class="dim" style="font-size:13px;"># Sessions</span></div>
+        <div id="s3l9">$ <span class="cmd">openfork plug react</span> <span class="dim" style="font-size:13px;"># Plugins</span></div>
+      </div>
+    </div>
+    <div id="zoom-ring1" class="zoom-ring" style="opacity:0;scale:0.8;top:422px;left:182px;width:370px;height:38px;"></div>
+    <div id="zoom-ring2" class="zoom-ring" style="opacity:0;scale:0.8;top:460px;left:182px;width:370px;height:38px;"></div>
+    <div id="callout-run" class="callout" style="opacity:0;position:absolute;top:420px;right:140px;width:320px;transform:translateX(40px);">
+      <h3>⚡ Dual Agent System</h3>
+      <p>Run in interactive TUI mode or non-interactive exec mode — same power, different workflows.</p>
+    </div>
+    <div id="callout-plug" class="callout" style="opacity:0;position:absolute;top:550px;right:140px;width:320px;transform:translateX(40px);">
+      <h3>🔌 Plugins + MCP</h3>
+      <p>Extend with plugins and Model Context Protocol servers for custom integrations.</p>
+    </div>
+  </div>
+
+  <!-- SCENE 4: Providers + Stats (18-26s) -->
+  <div id="scene4" class="clip abs-full center" style="opacity:0;">
+    <div id="terminal4" class="terminal" style="width:1550px;">
+      <div class="terminal-titlebar">
+        <div class="terminal-dot red"></div><div class="terminal-dot yellow"></div><div class="terminal-dot green"></div>
+        <span class="terminal-title-text">openfork — bash — 80×24</span>
+      </div>
+      <div class="terminal-body code" style="height:480px;">
+        <div class="dim">$ openfork providers list</div>
+        <div id="s4l1" style="margin-top:8px;">● <span class="key">Anthropic</span> <span class="dim">Claude 4 Sonnet, Opus 4, Haiku</span></div>
+        <div id="s4l2">● <span class="key">OpenAI</span> <span class="dim">GPT-5, GPT-5 Codex, o4, o4-mini</span></div>
+        <div id="s4l3">● <span class="key">Google</span> <span class="dim">Gemini 2.5 Pro, Flash</span></div>
+        <div id="s4l4">● <span class="key">xAI</span> <span class="dim">Grok 3</span></div>
+        <div id="s4l5">● <span class="key">AWS Bedrock</span> <span class="dim">Claude, Llama, Mistral</span></div>
+        <div id="s4l6">● <span class="key">Cloudflare</span> <span class="dim">Workers AI, AI Gateway</span></div>
+        <div id="s4l7">● <span class="highlight">+9 more providers</span></div>
+        <div id="s4l8" style="margin-top:8px;"><span class="success">✓ 15+ providers, 100+ models</span></div>
+      </div>
+    </div>
+    <div id="stats-row" style="position:absolute;bottom:100px;display:flex;gap:60px;">
+      <div style="text-align:center;opacity:0;" id="stat1"><div class="stat-number">160K+</div><div class="stat-label">GitHub Stars</div></div>
+      <div style="text-align:center;opacity:0;" id="stat2"><div class="stat-number">7.5M</div><div class="stat-label">Monthly Devs</div></div>
+      <div style="text-align:center;opacity:0;" id="stat3"><div class="stat-number">900+</div><div class="stat-label">Contributors</div></div>
+    </div>
+  </div>
+
+  <!-- SCENE 5: Install CTA + Outro (26-30s) -->
+  <div id="scene5" class="clip abs-full center" style="opacity:0;">
+    <div id="terminal5" class="terminal" style="width:1400px;">
+      <div class="terminal-titlebar">
+        <div class="terminal-dot red"></div><div class="terminal-dot yellow"></div><div class="terminal-dot green"></div>
+        <span class="terminal-title-text">openfork — bash — 80×24</span>
+      </div>
+      <div class="terminal-body center" style="height:500px;">
+        <div style="font-size:28px;margin-bottom:24px;">
+          <span class="prompt">$</span> <span class="cmd" id="install-cmd">curl -fsSL https://openfork.ai/install</span><span class="cursor-blink"></span>
+        </div>
+        <div id="install-alt" style="opacity:0;text-align:center;margin-top:16px;">
+          <div class="dim" style="font-size:18px;">Or install via</div>
+          <div style="margin-top:12px;font-size:20px;"><span class="key">npm</span> <span class="dim">|</span> <span class="key">bun</span> <span class="dim">|</span> <span class="key">brew</span> <span class="dim">|</span> <span class="key">AUR</span></div>
+        </div>
+      </div>
+    </div>
+    <div id="outro-brand" style="position:absolute;bottom:80px;opacity:0;text-align:center;">
+      <div class="logo-text">open<span>fork</span></div>
+      <div class="tagline" style="font-size:20px;margin-top:4px;">github.com/anomalyco/openfork</div>
+    </div>
+  </div>
+</div>
+
+<script>
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({ paused: true });
+window.__timelines["main-launch"] = tl;
+
+// SCENE 1: Terminal Boot (0-5s)
+tl.fromTo("#terminal1", { scale: 0.9, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "power2.out" });
+tl.fromTo("#t1l1", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 }, "+=0.2");
+tl.fromTo("#t1l2", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 }, "+=0.3");
+tl.fromTo("#t1l3", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 }, "+=0.3");
+tl.fromTo("#t1l4", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 }, "+=0.3");
+tl.fromTo("#t1l5", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 }, "+=0.3");
+tl.fromTo("#t1l6", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 }, "+=0.3");
+tl.fromTo("#t1l7", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 }, "+=0.3");
+tl.to("#scene1", { scale: 1.15, x: -60, y: -40, duration: 0.6, ease: "power1.in" }, "+=0.5");
+
+// SCENE 2: ASCII Logo (5-10s) — zoom cut
+tl.to("#scene2", { autoAlpha: 1, duration: 0.05 }, "+=0.2");
+tl.to("#scene1", { autoAlpha: 0, duration: 0.05 }, "+=0");
+tl.set("#scene1", { scale: 1, x: 0, y: 0 });
+tl.fromTo("#terminal2", { scale: 1.2, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.7, ease: "power3.out" });
+tl.fromTo("#ascii-logo", { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.6, ease: "power2.out" }, "+=0.2");
+tl.fromTo("#tagline-line", { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.4 }, "+=0.2");
+tl.fromTo("#tagline-line2", { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.4 }, "+=0.2");
+
+// SCENE 3: Commands (10-18s) — zoom cut
+tl.to("#scene3", { autoAlpha: 1, duration: 0.05 }, "+=1");
+tl.to("#scene2", { autoAlpha: 0, duration: 0.05 }, "+=0");
+tl.fromTo("#terminal3", { scale: 0.8, x: -80, opacity: 0 }, { scale: 1, x: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, "+=0.1");
+tl.staggerFromTo(["#s3l1","#s3l2","#s3l3","#s3l4","#s3l5","#s3l6","#s3l7","#s3l8","#s3l9"], { autoAlpha: 0, x: -10 }, { autoAlpha: 1, x: 0, duration: 0.25 }, 0.15, "+=0.2");
+tl.to("#zoom-ring1", { autoAlpha: 1, duration: 0.2 }, "+=0.5");
+tl.to("#callout-run", { autoAlpha: 1, x: 0, duration: 0.4 }, "+=0.1");
+tl.to("#zoom-ring2", { autoAlpha: 1, duration: 0.2 }, "+=1.5");
+tl.to("#callout-plug", { autoAlpha: 1, x: 0, duration: 0.4 }, "+=0.1");
+
+// SCENE 4: Providers + Stats (18-26s) — zoom cut
+tl.to("#scene4", { autoAlpha: 1, duration: 0.05 }, "+=1");
+tl.to("#scene3", { autoAlpha: 0, duration: 0.05 }, "+=0");
+tl.fromTo("#terminal4", { scale: 1.1, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "power3.out" }, "+=0.1");
+tl.staggerFromTo(["#s4l1","#s4l2","#s4l3","#s4l4","#s4l5","#s4l6","#s4l7","#s4l8"], { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.2 }, 0.1, "+=0.2");
+tl.staggerFromTo(["#stat1","#stat2","#stat3"], { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.5 }, 0.15, "+=1");
+tl.to("#stats-row", { y: -10, duration: 1, ease: "sine.inOut" }, "+=0.5");
+
+// SCENE 5: Install CTA (26-30s)
+tl.to("#scene5", { autoAlpha: 1, duration: 0.05 }, "+=1");
+tl.to("#scene4", { autoAlpha: 0, duration: 0.05 }, "+=0");
+tl.fromTo("#terminal5", { scale: 0.85, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "power2.out" });
+tl.to("#install-alt", { autoAlpha: 1, duration: 0.4 }, "+=0.5");
+tl.to("#outro-brand", { autoAlpha: 1, y: 0, duration: 0.6, ease: "power2.out" }, "+=0.3");
+</script>
+</body>
+</html>

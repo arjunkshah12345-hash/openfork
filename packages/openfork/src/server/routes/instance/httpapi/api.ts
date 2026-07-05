@@ -76,7 +76,7 @@ export const InstanceHttpApi = HttpApi.make("openfork-instance")
   .addHttpApi(WorkspaceApi)
   .middleware(SchemaErrorMiddleware)
 
-export const OpenCodeHttpApi = HttpApi.make("openfork")
+export const OpenForkHttpApi = HttpApi.make("openfork")
   .addHttpApi(RootHttpApi)
   .addHttpApi(EventApi)
   .addHttpApi(InstanceHttpApi)

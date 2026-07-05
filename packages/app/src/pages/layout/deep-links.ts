@@ -36,13 +36,13 @@ export const collectOpenProjectDeepLinks = (urls: string[]) =>
 export const collectNewSessionDeepLinks = (urls: string[]) =>
   urls.map(parseNewSessionDeepLink).filter((link): link is { directory: string; prompt?: string } => !!link)
 
-type OpenCodeWindow = Window & {
+type OpenForkWindow = Window & {
   __OPENFORK__?: {
     deepLinks?: string[]
   }
 }
 
-export const drainPendingDeepLinks = (target: OpenCodeWindow) => {
+export const drainPendingDeepLinks = (target: OpenForkWindow) => {
   const pending = target.__OPENFORK__?.deepLinks ?? []
   if (pending.length === 0) return []
   if (target.__OPENFORK__) target.__OPENFORK__.deepLinks = []

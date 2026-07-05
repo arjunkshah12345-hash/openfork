@@ -8,7 +8,7 @@ import { Global } from "@openfork-ai/core/global"
 import { Filesystem } from "@/util/filesystem"
 import * as ConfigPaths from "@/config/paths"
 
-const TUI_SCHEMA_URL = "https://opencode.ai/tui.json"
+const TUI_SCHEMA_URL = "https://openfork.dev/tui.json"
 
 const decodeTheme = Schema.decodeUnknownOption(Schema.String)
 const decodeRecord = Schema.decodeUnknownOption(Schema.Record(Schema.String, Schema.Unknown))
@@ -27,7 +27,7 @@ interface MigrateInput {
  * skips only locations where a tui.json already exists.
  */
 export async function migrateTuiConfig(input: MigrateInput) {
-  const openfork = await opencodeFiles(input)
+  const openfork = await openforkFiles(input)
   for (const file of openfork) {
     const source = await Filesystem.readText(file).catch(() => undefined)
     if (!source) continue
@@ -112,7 +112,7 @@ async function backupAndStripLegacy(file: string, source: string) {
     .catch(() => false)
 }
 
-async function opencodeFiles(input: { directories: string[]; cwd: string }) {
+async function openforkFiles(input: { directories: string[]; cwd: string }) {
   const files = [
     ...ConfigPaths.fileInDirectory(Global.Path.config, "openfork"),
     ...(await Filesystem.findUp(["openfork.json", "openfork.jsonc"], input.cwd, undefined, { rootFirst: true })),

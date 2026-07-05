@@ -1,0 +1,12 @@
+{"version": 2, "width": 80, "height": 24, "timestamp": 1783265934, "env": {"SHELL": "/bin/zsh", "TERM": "xterm-256color"}, "title": "codex-agent-demo"}
+[0.012611, "o", "========================================\r\n  Codex CLI v0.142.5 - Agent in Action\r\n========================================\r\n\r\n"]
+[0.149212, "o", "codex-cli 0.142.5\r\n"]
+[0.151627, "o", "\r\n"]
+[0.151641, "o", "=== Codex CLI Commands ===\r\n"]
+[0.179683, "o", "Codex CLI\r\n\r\nIf no subcommand is specified, options will be forwarded to the interactive CLI.\r\n\r\nUsage: codex [OPTIONS] [PROMPT]\r\n       codex [OPTIONS] <COMMAND> [ARGS]\r\n\r\nCommands:\r\n  exec            Run Codex non-interactively [aliases: e]\r\n  review          Run a code review non-interactively\r\n  login           Manage login\r\n  logout          Remove stored authentication credentials\r\n  mcp             Manage external MCP servers for Codex\r\n  plugin          Manage Codex plugins\r\n  mcp-server      Start Codex as an MCP server (stdio)\r\n  app-server      [experimental] Run the app server or related tooling\r\n  remote-control  [experimental] Manage the app-server daemon with remote\r\n                  control enabled\r\n  app             Launch the Codex desktop app (opens the app installer if\r\n                  missing)\r\n"]
+[0.180543, "o", "\r\n"]
+[0.180555, "o", "=== Running Codex Exec ===\r\nTask: Write a hello world script\r\n"]
+[0.205009, "o", "error: unexpected argument '--no-interactive' found\r\n\r\n  tip: to pass '--no-interactive' as a value, use '-- --no-interactive'\r\n\r\nUsage: codex exec [OPTIONS] [PROMPT]\r\n       codex exec [OPTIONS] <COMMAND> [ARGS]\r\n\r\nFor more information, try '--help'.\r\n"]
+[0.206082, "o", "\r\n=== Codex Doctor ===\r\n"]
+[1.474195, "o", "Codex Doctor v0.142.5 · macos-aarch64\r\n\r\nNotes\r\n   ⚠ sandbox      filesystem unrestricted · network enabled\r\n   ⚠ mcp          MCP configuration has optional issues - Set the missing MCP env vars or disable the affected server.\r\n   ⚠ threads      state DB rows point at missing or unusable rollout files\r\n─────────────────────────────────────────────────────────────\r\n\r\nEnvironment\r\n  ✓ system       en-US\r\n      os                       Mac OS 26.0.1 [64-bit]\r\n      OS language              en-US\r\n      LANG                     en_US.UTF-8\r\n      VISUAL                   not set\r\n      EDITOR                   not set\r\n"]
+[1.47764, "o", "\r\n=== Demo Complete ===\r\n"]
