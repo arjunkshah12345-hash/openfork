@@ -23,6 +23,10 @@ const PROVIDER_PRIORITY: Record<string, number> = {
   "github-copilot": 3,
   anthropic: 4,
   google: 5,
+  codex: 6,
+  "claude-code": 7,
+  cursor: 8,
+  freebuff: 9,
 }
 
 const CUSTOM_PROVIDER_OPTION_VALUE = "__openfork_custom_provider__"
@@ -63,6 +67,10 @@ export function providerOptions(list: { id: string; name: string }[]): ProviderO
           anthropic: "(API key)",
           openai: "(ChatGPT Plus/Pro or API key)",
           "openfork-go": "Low cost subscription for everyone",
+          codex: "OpenAI Codex CLI — Free coding agent",
+          "claude-code": "Anthropic Claude Code — Terminal coding agent",
+          cursor: "Cursor Agent — AI-native editor",
+          freebuff: "Free AI coding agent",
         }[provider.id],
         category: provider.id in PROVIDER_PRIORITY ? "Popular" : "Providers",
       })),
@@ -387,6 +395,47 @@ function ApiMethod(props: ApiMethodProps) {
               </text>
               <text fg={theme.text}>
                 Go to <span style={{ fg: theme.primary }}>https://openfork.dev/go</span> and enable OpenFork Go
+              </text>
+            </box>
+          ),
+          codex: (
+            <box gap={1}>
+              <text fg={theme.textMuted}>
+                Codex CLI is a free coding agent that uses OpenAI models through your ChatGPT account.
+              </text>
+              <text fg={theme.text}>
+                Uses ChatGPT OAuth to route requests through the Codex API. No separate API key needed.
+              </text>
+            </box>
+          ),
+          "claude-code": (
+            <box gap={1}>
+              <text fg={theme.textMuted}>
+                Claude Code is Anthropic's terminal-based coding agent. Uses Claude models through your existing Claude
+                Code setup.
+              </text>
+              <text fg={theme.text}>
+                Works with your existing Anthropic key or Claude Code session.
+              </text>
+            </box>
+          ),
+          cursor: (
+            <box gap={1}>
+              <text fg={theme.textMuted}>
+                Cursor is an AI-native code editor with powerful agent capabilities.
+              </text>
+              <text fg={theme.text}>
+                Sign in to your Cursor account to access cloud agents and models.
+              </text>
+            </box>
+          ),
+          freebuff: (
+            <box gap={1}>
+              <text fg={theme.textMuted}>
+                Freebuff is a free, open-source AI coding agent that runs in your terminal.
+              </text>
+              <text fg={theme.text}>
+                No API key required. Works out of the box.
               </text>
             </box>
           ),

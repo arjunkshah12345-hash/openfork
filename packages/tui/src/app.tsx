@@ -44,6 +44,7 @@ import { useConnected } from "./component/use-connected"
 import { DialogMcp } from "./component/dialog-mcp"
 import { DialogStatus } from "./component/dialog-status"
 import { DialogDebug } from "./component/dialog-debug"
+import { DialogComposio } from "./component/dialog-composio"
 import { DialogThemeList } from "./component/dialog-theme-list"
 import { DialogHelp } from "./ui/dialog-help"
 import { DialogAgent } from "./component/dialog-agent"
@@ -129,6 +130,7 @@ const appBindingCommands = [
   "workspace.list",
   "app.debug",
   "app.console",
+  "composio.dialog",
   "app.heap_snapshot",
   "terminal.suspend",
   "terminal.title.toggle",
@@ -690,6 +692,16 @@ function App(props: { onSnapshot?: () => Promise<string[]>; pluginHost: TuiPlugi
         slashName: "mcps",
         run: () => {
           dialog.replace(() => <DialogMcp />)
+        },
+      },
+      {
+        name: "composio.dialog",
+        title: "Composio integrations",
+        category: "Agent",
+        slashName: "composio",
+        slashAliases: ["integrations"],
+        run: () => {
+          dialog.replace(() => <DialogComposio />)
         },
       },
       {
