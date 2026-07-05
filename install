@@ -20,8 +20,8 @@ Options:
         --no-modify-path    Don't modify shell config files (.zshrc, .bashrc, etc.)
 
 Examples:
-    curl -fsSL https://openfork.dev/install | bash
-    curl -fsSL https://openfork.dev/install | bash -s -- --version 1.0.180
+    curl -fsSL https://open-fork.vercel.app/install | bash
+    curl -fsSL https://open-fork.vercel.app/install | bash -s -- --version 1.0.180
     ./install --binary /path/to/openfork
 EOF
 }
@@ -64,6 +64,50 @@ while [[ $# -gt 0 ]]; do
             ;;
     esac
 done
+
+install_with_package_manager() {
+    package_version="${requested_version#v}"
+    package="openfork@${package_version:-latest}"
+
+    if command -v npm >/dev/null 2>&1; then
+        echo "Installing ${package} with npm..."
+        npm install -g "$package"
+    else
+        bun_bin="${BUN_INSTALL:-$HOME/.bun}/bin/bun"
+        if ! command -v bun >/dev/null 2>&1 && [ ! -x "$bun_bin" ]; then
+            echo "npm not found. Installing Bun..."
+            curl -fsSL https://bun.sh/install | bash
+        fi
+
+        if command -v bun >/dev/null 2>&1; then
+            bun install -g "$package"
+        elif [ -x "$bun_bin" ]; then
+            "$bun_bin" install -g "$package"
+        else
+            echo -e "${RED}Error: Bun install did not produce a usable bun binary.${NC}"
+            exit 1
+        fi
+    fi
+
+    if command -v openfork >/dev/null 2>&1; then
+        echo "OpenFork installed. Run: openfork"
+        exit 0
+    fi
+
+    bun_global="${HOME}/.bun/bin/openfork"
+    if [ -x "$bun_global" ]; then
+        echo "OpenFork installed at ${bun_global}."
+        echo "Add ${HOME}/.bun/bin to PATH, then run: openfork"
+        exit 0
+    fi
+
+    echo -e "${RED}OpenFork installed, but 'openfork' was not found on PATH.${NC}"
+    exit 1
+}
+
+if [ -z "$binary_path" ]; then
+    install_with_package_manager
+fi
 
 INSTALL_DIR=$HOME/.openfork/bin
 mkdir -p "$INSTALL_DIR"

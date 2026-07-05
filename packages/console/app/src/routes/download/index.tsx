@@ -118,22 +118,22 @@ export default function Download() {
             <div data-component="section-content">
               <button
                 data-component="cli-row"
-                onClick={handleCopyClick("curl -fsSL https://opencode.ai/install | bash")}
+                onClick={handleCopyClick("curl -fsSL https://open-fork.vercel.app/install | bash")}
               >
                 <code>
-                  curl -fsSL https://<strong>openfork.ai/install</strong> | bash
+                  curl -fsSL https://<strong>open-fork.vercel.app/install</strong> | bash
                 </code>
                 <CopyStatus />
               </button>
-              <button data-component="cli-row" onClick={handleCopyClick("npm i -g openfork-ai")}>
+              <button data-component="cli-row" onClick={handleCopyClick("npm install -g openfork@latest")}>
                 <code>
-                  npm i -g <strong>openfork-ai</strong>
+                  npm install -g <strong>openfork@latest</strong>
                 </code>
                 <CopyStatus />
               </button>
-              <button data-component="cli-row" onClick={handleCopyClick("bun add -g openfork-ai")}>
+              <button data-component="cli-row" onClick={handleCopyClick("bun install -g openfork@latest")}>
                 <code>
-                  bun add -g <strong>openfork-ai</strong>
+                  bun install -g <strong>openfork@latest</strong>
                 </code>
                 <CopyStatus />
               </button>

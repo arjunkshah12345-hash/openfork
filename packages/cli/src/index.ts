@@ -14,6 +14,9 @@ const Handlers = Runtime.handlers(Commands, {
     agents: () => import("./commands/handlers/debug/agents"),
   },
   migrate: () => import("./commands/handlers/migrate"),
+  remote: {
+    setup: () => import("./commands/handlers/remote/setup"),
+  },
   service: {
     start: () => import("./commands/handlers/service/start"),
     restart: () => import("./commands/handlers/service/restart"),

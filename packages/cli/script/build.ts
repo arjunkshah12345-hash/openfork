@@ -10,7 +10,7 @@ import pkg from "../package.json"
 import { modelsData } from "./generate"
 
 const dir = path.resolve(import.meta.dirname, "..")
-const binary = "lildax"
+const binary = "openfork"
 process.chdir(dir)
 
 await rm("dist", { recursive: true, force: true })
@@ -114,7 +114,7 @@ for (const item of targets) {
         name: `@openfork-ai/${name}`,
         version: Script.version,
         license: "MIT",
-        repository: { type: "git", url: "git+https://github.com/anomalyco/opencode.git" },
+        repository: { type: "git", url: "git+https://github.com/anomalyco/openfork.git" },
         os: [item.os],
         cpu: [item.arch],
       },

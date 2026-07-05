@@ -4,7 +4,7 @@ import { Spec } from "../framework/spec"
 declare const OPENFORK_CLI_NAME: string | undefined
 
 export const Commands = Spec.make(typeof OPENFORK_CLI_NAME === "string" ? OPENFORK_CLI_NAME : "openfork", {
-  description: "OpenCode 2.0 preview command line interface",
+  description: "OpenFork command line interface",
   commands: [
     Spec.make("api", {
       description: "Make a request to the running server",
@@ -27,6 +27,18 @@ export const Commands = Spec.make(typeof OPENFORK_CLI_NAME === "string" ? OPENFO
       commands: [Spec.make("agents", { description: "List all agents" })],
     }),
     Spec.make("migrate", { description: "Migrate v1 data to v2" }),
+    Spec.make("remote", {
+      description: "Set up remote access",
+      commands: [
+        Spec.make("setup", {
+          description: "Install Tailscale and start a mobile-ready remote server",
+          params: {
+            hostname: Flag.string("hostname").pipe(Flag.withDefault("0.0.0.0")),
+            port: Flag.integer("port").pipe(Flag.withDefault(4096)),
+          },
+        }),
+      ],
+    }),
     Spec.make("service", {
       description: "Manage the background server",
       commands: [

@@ -49,11 +49,11 @@ Built on a powerful foundation with additional features, expanded provider suppo
 curl -fsSL https://open-fork.vercel.app/install | bash
 
 # npm
-npm i -g openfork@latest
+npm install -g openfork@latest
 
-# bun / pnpm / yarn
-bun add -g openfork
-pnpm add -g openfork
+# Bun / pnpm / yarn
+bun install -g openfork@latest
+pnpm install -g openfork@latest
 yarn global add openfork
 
 # macOS Homebrew
@@ -70,6 +70,7 @@ paru -S openfork
 
 ```bash
 openfork --help
+openfork
 ```
 
 ---
