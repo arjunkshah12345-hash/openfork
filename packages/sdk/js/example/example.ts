@@ -1,8 +1,8 @@
-import { createOpencodeClient, createOpencodeServer } from "@openfork-ai/sdk"
+import { createOpenforkClient, createOpencodeServer } from "@openfork-ai/sdk"
 import { pathToFileURL } from "bun"
 
 const server = await createOpencodeServer()
-const client = createOpencodeClient({ baseUrl: server.url })
+const client = createOpenforkClient({ baseUrl: server.url })
 
 const input = await Array.fromAsync(new Bun.Glob("packages/core/*.ts").scan())
 

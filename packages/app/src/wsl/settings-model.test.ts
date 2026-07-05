@@ -6,7 +6,7 @@ import {
   autoProbePlan,
   createProbeFailureGate,
   runAddableProbePlan,
-  wslOpencodeAction,
+  wslOpenforkAction,
   wslRuntimeRetryable,
 } from "./settings-model"
 import type { WslServersState } from "./types"
@@ -38,9 +38,9 @@ describe("WSL server settings presentation", () => {
   })
 
   test("offers install and update only when OpenCode needs attention", () => {
-    expect(wslOpencodeAction(undefined)).toBeUndefined()
+    expect(wslOpenforkAction(undefined)).toBeUndefined()
     expect(
-      wslOpencodeAction({
+      wslOpenforkAction({
         distro: "Debian",
         resolvedPath: null,
         version: null,
@@ -50,7 +50,7 @@ describe("WSL server settings presentation", () => {
       }),
     ).toBe("Install OpenCode")
     expect(
-      wslOpencodeAction({
+      wslOpenforkAction({
         distro: "Debian",
         resolvedPath: "/usr/local/bin/opencode",
         version: "1.2.2",
@@ -60,7 +60,7 @@ describe("WSL server settings presentation", () => {
       }),
     ).toBe("Update OpenCode")
     expect(
-      wslOpencodeAction({
+      wslOpenforkAction({
         distro: "Debian",
         resolvedPath: "/usr/local/bin/opencode",
         version: "1.2.3",
@@ -208,10 +208,10 @@ describe("WSL server settings presentation", () => {
     })
 
     expect(model.distroStatuses.Debian).toEqual({
-      label: { key: "wsl.onboarding.installOpencode" },
+      label: { key: "wsl.onboarding.installOpenfork" },
       tone: "warning",
     })
-    expect(model.primaryButton.action).toBe("install-opencode")
+    expect(model.primaryButton.action).toBe("install-openfork")
   })
 
   test("delegates addable probe plans to one batch command", async () => {

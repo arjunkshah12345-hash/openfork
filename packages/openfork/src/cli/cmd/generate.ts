@@ -18,9 +18,9 @@ export const GenerateCommand = {
           {
             lang: "js",
             source: [
-              `import { createOpencodeClient } from "@openfork-ai/sdk`,
+              `import { createOpenforkClient } from "@openfork-ai/sdk`,
               ``,
-              `const client = createOpencodeClient()`,
+              `const client = createOpenforkClient()`,
               `await client.${operation.operationId}({`,
               `  ...`,
               `})`,

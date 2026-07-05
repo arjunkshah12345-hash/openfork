@@ -22,7 +22,7 @@ import { UI } from "../ui"
 import { effectCmd } from "../effect-cmd"
 import { EOL } from "os"
 import { Filesystem } from "@/util/filesystem"
-import { createOpencodeClient, type OpencodeClient, type ToolPart } from "@openfork-ai/sdk/v2"
+import { createOpenforkClient, type OpencodeClient, type ToolPart } from "@openfork-ai/sdk/v2"
 import { FormatError, FormatUnknownError } from "../error"
 import { INTERACTIVE_INPUT_ERROR, resolveInteractiveStdin } from "./run/runtime.stdin"
 
@@ -347,7 +347,7 @@ export const RunCommand = effectCmd({
         ? ServerAuth.headers({ password: args.password, username: args.username })
         : undefined
       const attachSDK = (dir?: string) => {
-        return createOpencodeClient({
+        return createOpenforkClient({
           baseUrl: args.attach!,
           directory: dir,
           headers: attachHeaders,
@@ -948,7 +948,7 @@ export const RunCommand = effectCmd({
         if (auth) headers.set("Authorization", auth)
         return Server.Default().app.fetch(new Request(request, { headers }))
       }) as typeof globalThis.fetch
-      const sdk = createOpencodeClient({
+      const sdk = createOpenforkClient({
         baseUrl: "http://opencode.internal",
         fetch: fetchFn,
         directory,
