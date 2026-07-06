@@ -34,7 +34,7 @@ const scriptDir = path.dirname(fs.realpathSync(__filename))
 const cached = path.join(scriptDir, ".openfork")
 const platform = { darwin: "darwin", linux: "linux", win32: "windows" }[os.platform()] || os.platform()
 const arch = { x64: "x64", arm64: "arm64", arm: "arm" }[os.arch()] || os.arch()
-const base = "@openfork-ai/cli-" + platform + "-" + arch
+const base = "openfork-cli-" + platform + "-" + arch
 const binary = platform === "windows" ? "openfork.exe" : "openfork"
 
 function supportsAvx2() {

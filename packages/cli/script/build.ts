@@ -111,7 +111,7 @@ for (const item of targets) {
     `./dist/${name}/package.json`,
     JSON.stringify(
       {
-        name: `@openfork-ai/${name}`,
+        name: `openfork-${name}`,
         version: Script.version,
         license: "MIT",
         repository: { type: "git", url: "git+https://gitlab.com/arjunkshah/openfork-fork.git" },
