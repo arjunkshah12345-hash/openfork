@@ -4,10 +4,10 @@ const github_query = createServerReference("5f3655166e77161465875e230adace812b67
 const github = query(github_query, "github");
 const config = {
   // Base URL
-  baseUrl: "https://openfork.ai",
-  // GitHub
+  baseUrl: "https://open-fork.vercel.app",
+  // GitLab
   github: {
-    repoUrl: "https://gitlab.com/arjunkshah/opencode-fork",
+    repoUrl: "https://gitlab.com/arjunkshah/openfork-fork",
     starsFormatted: {
       compact: "160K",
       full: "160,000"
