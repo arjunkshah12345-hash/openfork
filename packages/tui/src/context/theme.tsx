@@ -262,9 +262,9 @@ export const { use: useTheme, provider: ThemeProvider } = createSimpleContext({
         const theme = store.themes[saved]
         if (theme) return resolveTheme(theme, store.mode)
       }
-
       return resolveTheme(store.themes.openfork, store.mode)
     })
+    const theme = {} as ReturnType<typeof values>
 
     createEffect(() => renderer.setBackgroundColor(values().background))
 
@@ -272,7 +272,7 @@ export const { use: useTheme, provider: ThemeProvider } = createSimpleContext({
     const subtleSyntax = createSyntaxStyleMemo(() => generateSubtleSyntax(values()))
 
     return {
-      theme: new Proxy(values(), {
+      theme: new Proxy(theme, {
         get(_target, prop) {
           // @ts-expect-error Properties are forwarded to the current reactive value.
           return values()[prop]

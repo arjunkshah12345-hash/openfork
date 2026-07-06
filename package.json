@@ -16,7 +16,6 @@
     "typecheck": "bun turbo typecheck",
     "upgrade-opentui": "bun run script/upgrade-opentui.ts",
     "postinstall": "bun run --cwd packages/core fix-node-pty",
-
     "sso": "aws sso login --sso-session=openfork --no-browser",
     "test": "echo 'Run tests from individual packages (e.g. cd packages/openfork && bun test)'"
   },
@@ -115,7 +114,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/anomalyco/openfork"
+    "url": "https://gitlab.com/arjunkshah/openfork-fork"
   },
   "license": "MIT",
   "prettier": {

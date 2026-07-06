@@ -114,7 +114,7 @@ for (const item of targets) {
         name: `@openfork-ai/${name}`,
         version: Script.version,
         license: "MIT",
-        repository: { type: "git", url: "git+https://github.com/anomalyco/openfork.git" },
+        repository: { type: "git", url: "git+https://gitlab.com/arjunkshah/openfork-fork.git" },
         os: [item.os],
         cpu: [item.arch],
       },

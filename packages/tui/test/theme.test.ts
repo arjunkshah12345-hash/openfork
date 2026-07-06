@@ -2,7 +2,7 @@ import { expect, test } from "bun:test"
 import { mkdir, writeFile } from "node:fs/promises"
 import path from "node:path"
 import type { TerminalColors } from "@opentui/core"
-import { DEFAULT_THEMES, addTheme, allThemes, hasTheme, resolveTheme, terminalMode } from "../src/theme"
+import { DEFAULT_THEMES, addTheme, allThemes, hasTheme, isTheme, resolveTheme, terminalMode } from "../src/theme"
 import { discoverThemes } from "../src/context/theme"
 import { tmpdir } from "./fixture/fixture"
 
@@ -27,6 +27,16 @@ test("addTheme keeps first theme for duplicate names", () => {
 test("addTheme ignores entries without a theme object", () => {
   const name = `plugin-theme-invalid-${Date.now()}`
   expect(addTheme(name, { defs: { a: "#ffffff" } })).toBe(false)
+  expect(allThemes()[name]).toBeUndefined()
+})
+
+test("built-in themes satisfy theme validation", () => {
+  expect(Object.values(DEFAULT_THEMES).every(isTheme)).toBe(true)
+})
+
+test("theme validation rejects incomplete theme objects", () => {
+  const name = `plugin-theme-incomplete-${Date.now()}`
+  expect(addTheme(name, { theme: { primary: "#ffffff" } })).toBe(false)
   expect(allThemes()[name]).toBeUndefined()
 })
 

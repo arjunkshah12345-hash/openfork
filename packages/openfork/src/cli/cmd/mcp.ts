@@ -392,7 +392,7 @@ export const McpLogoutCommand = effectCmd({
 })
 
 async function resolveConfigPath(baseDir: string, global = false) {
-  // Check for existing config files (prefer .jsonc over .json, check .opencode/ subdirectory too)
+  // Check for existing config files (prefer .jsonc over .json, check .openfork/ subdirectory too)
   const candidates = [path.join(baseDir, "openfork.json"), path.join(baseDir, "openfork.jsonc")]
 
   if (!global) {

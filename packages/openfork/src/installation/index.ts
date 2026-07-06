@@ -61,7 +61,7 @@ export class UpgradeFailedError extends Schema.TaggedErrorClass<UpgradeFailedErr
 }
 
 // Response schemas for external version APIs
-const GitHubRelease = Schema.Struct({ tag_name: Schema.String })
+const GitLabRelease = Schema.Struct({ tag_name: Schema.String })
 const NpmPackage = Schema.Struct({ version: Schema.String })
 const BrewFormula = Schema.Struct({ versions: Schema.Struct({ stable: Schema.String }) })
 const BrewInfoV2 = Schema.Struct({
@@ -196,8 +196,7 @@ const layer: Layer.Layer<Service, never, HttpClient.HttpClient | AppProcess.Serv
 
         for (const check of checks) {
           const output = yield* check.command()
-          const installedName =
-            check.name === "brew" || check.name === "choco" || check.name === "scoop" ? "openfork" : "openfork-ai"
+          const installedName = "openfork"
           if (output.includes(installedName)) {
             return check.name
           }
@@ -227,7 +226,7 @@ const layer: Layer.Layer<Service, never, HttpClient.HttpClient | AppProcess.Serv
         if (detectedMethod === "npm" || detectedMethod === "bun" || detectedMethod === "pnpm") {
           const response = yield* httpOk.execute(
             HttpClientRequest.get(
-              `${yield* NpmConfig.registry(process.cwd())}/openfork-ai/${InstallationChannel}`,
+              `${yield* NpmConfig.registry(process.cwd())}/openfork/${InstallationChannel}`,
             ).pipe(HttpClientRequest.acceptJson),
           )
           const data = yield* HttpClientResponse.schemaBodyJson(NpmPackage)(response)
@@ -255,11 +254,11 @@ const layer: Layer.Layer<Service, never, HttpClient.HttpClient | AppProcess.Serv
         }
 
         const response = yield* httpOk.execute(
-          HttpClientRequest.get("https://api.github.com/repos/anomalyco/openfork/releases/latest").pipe(
+          HttpClientRequest.get("https://gitlab.com/api/v4/projects/arjunkshah%2Fopenfork-fork/releases/permalink/latest").pipe(
             HttpClientRequest.acceptJson,
           ),
         )
-        const data = yield* HttpClientResponse.schemaBodyJson(GitHubRelease)(response)
+        const data = yield* HttpClientResponse.schemaBodyJson(GitLabRelease)(response)
         return data.tag_name.replace(/^v/, "")
       }, Effect.orDie),
       upgrade: Effect.fn("Installation.upgrade")(function* (m: Method, target: string) {
@@ -269,13 +268,13 @@ const layer: Layer.Layer<Service, never, HttpClient.HttpClient | AppProcess.Serv
             upgradeResult = yield* upgradeCurl(target)
             break
           case "npm":
-            upgradeResult = yield* run(["npm", "install", "-g", `openfork-ai@${target}`])
+            upgradeResult = yield* run(["npm", "install", "-g", `openfork@${target}`])
             break
           case "pnpm":
-            upgradeResult = yield* run(["pnpm", "install", "-g", `openfork-ai@${target}`])
+            upgradeResult = yield* run(["pnpm", "install", "-g", `openfork@${target}`])
             break
           case "bun":
-            upgradeResult = yield* run(["bun", "install", "-g", `openfork-ai@${target}`])
+            upgradeResult = yield* run(["bun", "install", "-g", `openfork@${target}`])
             break
           case "brew": {
             const formula = yield* getBrewFormula()

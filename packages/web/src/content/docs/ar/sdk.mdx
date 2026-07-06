@@ -28,9 +28,9 @@ npm install @openfork-ai/sdk
 أنشئ مثيلا من openfork:
 
 ```javascript
-import { createOpencode } from "@openfork-ai/sdk"
+import { createOpenfork } from "@openfork-ai/sdk"
 
-const { client } = await createOpencode()
+const { client } = await createOpenfork()
 ```
 
 هذا يشغّل خادما وعميلا معا.
@@ -52,9 +52,9 @@ const { client } = await createOpencode()
 يمكنك تمرير كائن إعدادات لتخصيص السلوك. سيستمر المثيل في التقاط `openfork.jsonc` لديك، لكن يمكنك تجاوز الإعدادات أو إضافة إعدادات مباشرة:
 
 ```javascript
-import { createOpencode } from "@openfork-ai/sdk"
+import { createOpenfork } from "@openfork-ai/sdk"
 
-const openfork = await createOpencode({
+const openfork = await createOpenfork({
   hostname: "127.0.0.1",
   port: 4096,
   config: {
@@ -72,9 +72,9 @@ openfork.server.close()
 إذا كان لديك مثيل openfork يعمل بالفعل، يمكنك إنشاء مثيل عميل للاتصال به:
 
 ```javascript
-import { createOpencodeClient } from "@openfork-ai/sdk"
+import { createOpenforkClient } from "@openfork-ai/sdk"
 
-const client = createOpencodeClient({
+const client = createOpenforkClient({
   baseUrl: "http://localhost:4096",
 })
 ```

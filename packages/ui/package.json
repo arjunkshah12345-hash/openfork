@@ -1,11 +1,11 @@
 {
   "name": "@openfork-ai/ui",
-  "version": "1.17.13",
+  "version": "1.17.35",
   "type": "module",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/anomalyco/opencode.git",
+    "url": "git+https://gitlab.com/arjunkshah/openfork-fork.git",
     "directory": "packages/ui"
   },
   "publishConfig": {

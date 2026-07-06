@@ -28,9 +28,9 @@ npm install @openfork-ai/sdk
 openfork의 인스턴스 만들기:
 
 ```javascript
-import { createOpencode } from "@openfork-ai/sdk"
+import { createOpenfork } from "@openfork-ai/sdk"
 
-const { client } = await createOpencode()
+const { client } = await createOpenfork()
 ```
 
 서버와 클라이언트 모두 시작
@@ -52,9 +52,9 @@ const { client } = await createOpencode()
 구성 객체를 전달할 수 있습니다. 인스턴스는 여전히 `openfork.jsonc`를 선택하지만 구성 인라인을 추가 할 수 있습니다.
 
 ```javascript
-import { createOpencode } from "@openfork-ai/sdk"
+import { createOpenfork } from "@openfork-ai/sdk"
 
-const openfork = await createOpencode({
+const openfork = await createOpenfork({
   hostname: "127.0.0.1",
   port: 4096,
   config: {
@@ -72,9 +72,9 @@ openfork.server.close()
 openfork의 실행 인스턴스가 이미 있다면 클라이언트 인스턴스를 만들 수 있습니다.
 
 ```javascript
-import { createOpencodeClient } from "@openfork-ai/sdk"
+import { createOpenforkClient } from "@openfork-ai/sdk"
 
-const client = createOpencodeClient({
+const client = createOpenforkClient({
   baseUrl: "http://localhost:4096",
 })
 ```

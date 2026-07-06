@@ -28,9 +28,9 @@ npm install @openfork-ai/sdk
 สร้างอินสแตนซ์ของ openfork:
 
 ```javascript
-import { createOpencode } from "@openfork-ai/sdk"
+import { createOpenfork } from "@openfork-ai/sdk"
 
-const { client } = await createOpencode()
+const { client } = await createOpenfork()
 ```
 
 สิ่งนี้จะเริ่มต้นทั้งเซิร์ฟเวอร์และไคลเอนต์
@@ -52,9 +52,9 @@ const { client } = await createOpencode()
 คุณสามารถส่งผ่านออบเจ็กต์การกำหนดค่าเพื่อปรับแต่งลักษณะการทำงานได้ อินสแตนซ์ยังคงรับ `openfork.jsonc` ของคุณ แต่คุณสามารถแทนที่หรือเพิ่มการกำหนดค่าแบบอินไลน์ได้:
 
 ```javascript
-import { createOpencode } from "@openfork-ai/sdk"
+import { createOpenfork } from "@openfork-ai/sdk"
 
-const openfork = await createOpencode({
+const openfork = await createOpenfork({
   hostname: "127.0.0.1",
   port: 4096,
   config: {
@@ -72,9 +72,9 @@ openfork.server.close()
 หากคุณมีอินสแตนซ์ openfork ที่ทำงานอยู่แล้ว คุณสามารถสร้างอินสแตนซ์ไคลเอ็นต์เพื่อเชื่อมต่อได้:
 
 ```javascript
-import { createOpencodeClient } from "@openfork-ai/sdk"
+import { createOpenforkClient } from "@openfork-ai/sdk"
 
-const client = createOpencodeClient({
+const client = createOpenforkClient({
   baseUrl: "http://localhost:4096",
 })
 ```

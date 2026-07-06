@@ -9,7 +9,7 @@ import { Npm } from "@openfork-ai/core/npm"
 import { Hash } from "@openfork-ai/core/util/hash"
 import { Plugin } from "../plugin"
 import { serviceUse } from "@openfork-ai/core/effect/service-use"
-import { type LanguageModelV3 } from "@ai-sdk/provider"
+import { type LanguageModelV3, type LanguageModelV3CallOptions, type LanguageModelV3StreamPart } from "@ai-sdk/provider"
 import { ModelsDev } from "@openfork-ai/core/models-dev"
 import { Auth } from "../auth"
 import { Env } from "../env"
@@ -953,6 +953,21 @@ function custom(dep: CustomDep): Record<string, CustomLoader> {
   }
 }
 
+function normalizeModelsDev(input: Record<string, ModelsDev.Provider>) {
+  const legacy = input["opencode"]
+  if (!legacy || input["openfork"]) return input
+  return {
+    ...input,
+    openfork: {
+      ...legacy,
+      id: "openfork",
+      name: legacy.name.replace(/OpenCode/g, "OpenFork"),
+      env: ["OPENFORK_API_KEY", ...legacy.env.filter((item) => item !== "OPENFORK_API_KEY")],
+      api: legacy.api === "https://opencode.ai/zen/v1" ? "https://open-fork.vercel.app/zen/v1" : legacy.api,
+    },
+  }
+}
+
 const ProviderApiInfo = Schema.Struct({
   id: Schema.String,
   url: Schema.String,
@@ -1318,7 +1333,7 @@ const layer = Layer.effect(
       Effect.gen(function* () {
         const bridge = yield* EffectBridge.make()
         const cfg = yield* config.get()
-        const modelsDev = yield* modelsDevSvc.get()
+        const modelsDev = normalizeModelsDev(yield* modelsDevSvc.get())
         const catalog = mapValues(modelsDev, fromModelsDevProvider)
         const database = mapValues(catalog, toPublicInfo)
 
@@ -1578,6 +1593,68 @@ const layer = Layer.effect(
           })
         }
 
+        // Auto-discover local CLI coding agents
+        yield* Effect.promise(async () => {
+          const localAgents: Record<string, string> = {}
+          const knownAgents: Record<string, { name: string; id: string }> = {
+            openfork: { name: "OpenFork CLI", id: "openfork" },
+            opencode: { name: "OpenCode CLI", id: "opencode" },
+            claude: { name: "Claude Code CLI", id: "claude-code" },
+          }
+          for (const [bin, info] of Object.entries(knownAgents)) {
+            try {
+              const result = Bun.spawnSync(["which", bin])
+              if (result.exitCode === 0) localAgents[info.id] = bin
+            } catch {}
+          }
+          if (Object.keys(localAgents).length > 0) {
+            const agentProviderID = ProviderV2.ID.make("local-agent")
+            const existing = providers[agentProviderID]
+            const userCommands = (existing?.options?.["commands"] as Record<string, string> | undefined) ?? {}
+            for (const [id, bin] of Object.entries(localAgents)) {
+              if (!userCommands[id]) userCommands[id] = bin
+              if (existing?.models?.[id]) continue
+              const agentInfo = knownAgents[bin] ?? knownAgents[id] ?? { name: id, id }
+                const defaultModel: Model = {
+                  id: ModelV2.ID.make(id),
+                  providerID: agentProviderID,
+                  api: { id, url: "", npm: "@openfork-ai/local-agent" },
+                  name: agentInfo.name,
+                  family: "local",
+                  capabilities: {
+                    temperature: false,
+                    reasoning: true,
+                    attachment: true,
+                    toolcall: false,
+                    input: { text: true, audio: false, image: false, video: false, pdf: false },
+                    output: { text: true, audio: false, image: false, video: false, pdf: false },
+                    interleaved: false,
+                  },
+                  cost: { input: 0, output: 0, cache: { read: 0, write: 0 } },
+                  limit: { context: 0, input: undefined, output: 0 },
+                  status: "active",
+                  options: {},
+                  headers: {},
+                  release_date: "",
+                }
+                if (existing) {
+                  providers[agentProviderID].models[id] = defaultModel
+                  providers[agentProviderID].options!["commands"] = userCommands
+                } else {
+                  providers[agentProviderID] = {
+                    id: agentProviderID,
+                    name: "Local CLI Agents",
+                    source: "custom",
+                    env: [],
+                    key: undefined,
+                    options: { commands: userCommands },
+                    models: { [id]: defaultModel },
+                  }
+              }
+            }
+          }
+        })
+
         for (const [id, provider] of Object.entries(providers)) {
           const providerID = ProviderV2.ID.make(id)
           if (!isProviderAllowed(providerID)) {
@@ -1774,6 +1851,146 @@ const layer = Layer.effect(
       }
     }
 
+    async function createLocalAgentLanguageModel(model: Model, provider: Info): Promise<LanguageModelV3> {
+      const options = provider.options ?? {}
+      const commands = options["commands"] as Record<string, string> | undefined
+      const command = (options["command"] as string | undefined) ?? commands?.[model.id] ?? model.id
+      const useStdin = options["stdin"] !== false
+      const timeoutMs = (options["timeout"] as number | undefined) ?? 300000
+      const args = useStdin
+        ? ((options["args"] as string[]) ?? [])
+        : ((options["args"] as string[]) ?? []).concat(["{prompt}"])
+
+      function localAgentErrorMessage(cmd: string, exitCode: number, stderr: string): string {
+        return stderr.trim()
+          ? `Local agent "${cmd}" exited with code ${exitCode}: ${stderr.trim().slice(0, 500)}`
+          : `Local agent "${cmd}" exited with code ${exitCode}`
+      }
+
+      return {
+        specificationVersion: "v3",
+        provider: model.providerID,
+        modelId: model.id,
+        supportedUrls: {},
+
+        async doGenerate(callOptions: LanguageModelV3CallOptions) {
+          const prompt = flattenLocalAgentPrompt(callOptions.prompt)
+          const finalArgs = args.map((a: string) => a.replace("{prompt}", prompt))
+          const signal = timeoutMs > 0 ? AbortSignal.timeout(timeoutMs) : undefined
+
+          const proc = Bun.spawnSync([command, ...finalArgs], {
+            stdin: useStdin ? new TextEncoder().encode(prompt) : "inherit",
+            stdout: "pipe",
+            stderr: "pipe",
+            signal,
+          })
+          const stdout = proc.stdout?.toString() ?? ""
+          const stderr = proc.stderr?.toString() ?? ""
+          if (proc.exitCode !== 0) throw new Error(localAgentErrorMessage(command, proc.exitCode ?? -1, stderr))
+
+          return {
+            content: [{ type: "text", text: stdout }],
+            finishReason: { unified: "stop", raw: "stop" },
+            usage: {
+              inputTokens: { total: undefined, noCache: undefined, cacheRead: undefined, cacheWrite: undefined },
+              outputTokens: { total: undefined, text: undefined, reasoning: undefined },
+            },
+            warnings: [],
+          }
+        },
+
+        async doStream(callOptions: LanguageModelV3CallOptions) {
+          const prompt = flattenLocalAgentPrompt(callOptions.prompt)
+          const finalArgs = args.map((a: string) => a.replace("{prompt}", prompt))
+
+          const abortCtl = timeoutMs > 0 ? new AbortController() : undefined
+          const timeoutId = abortCtl ? setTimeout(() => abortCtl.abort(), timeoutMs) : undefined
+
+          const proc = Bun.spawn([command, ...finalArgs], {
+            stdin: useStdin ? "pipe" : "inherit",
+            stdout: "pipe",
+            stderr: "pipe",
+            signal: abortCtl?.signal,
+          })
+          if (useStdin && proc.stdin) {
+            const encoder = new TextEncoder()
+            proc.stdin.write(encoder.encode(prompt))
+            proc.stdin.end()
+          }
+
+          const stderrPromise = (async () => {
+            let buf = ""
+            if (proc.stderr) {
+              const reader = proc.stderr.getReader()
+              const decoder = new TextDecoder()
+              while (true) {
+                const { done, value } = await reader.read()
+                if (done) break
+                buf += decoder.decode(value, { stream: true })
+              }
+            }
+            return buf
+          })()
+
+          const stream = new ReadableStream<LanguageModelV3StreamPart>({
+            async start(controller) {
+              const decoder = new TextDecoder()
+              const id = "local-agent-" + model.id
+              const reader = proc.stdout.getReader()
+
+              try {
+                while (true) {
+                  const { done, value } = await reader.read()
+                  if (done) break
+                  controller.enqueue({
+                    type: "text-delta",
+                    id,
+                    delta: decoder.decode(value, { stream: true }),
+                  })
+                }
+                const exitCode = await proc.exited
+                clearTimeout(timeoutId)
+                if (exitCode !== 0) {
+                  const stderr = await stderrPromise
+                  controller.error(new Error(localAgentErrorMessage(command, exitCode, stderr)))
+                } else {
+                  controller.close()
+                }
+              } catch (err: any) {
+                clearTimeout(timeoutId)
+                if (err?.name === "AbortError") {
+                  proc.kill()
+                  controller.error(new Error(`Local agent "${command}" timed out after ${timeoutMs}ms`))
+                } else {
+                  controller.error(err)
+                }
+              }
+            },
+          })
+
+          return { stream }
+        },
+      }
+    }
+
+    function flattenLocalAgentPrompt(prompt: LanguageModelV3CallOptions["prompt"]): string {
+      const parts: string[] = []
+      for (const msg of prompt) {
+        if (msg.role === "system") {
+          parts.push(msg.content)
+        } else if (msg.role === "user") {
+          for (const part of msg.content) {
+            if (part.type === "text") parts.push(part.text)
+          }
+        } else if (msg.role === "assistant") {
+          for (const part of msg.content) {
+            if (part.type === "text") parts.push(part.text)
+          }
+        }
+      }
+      return parts.join("\n\n")
+    }
+
     const getProvider = Effect.fn("Provider.getProvider")((providerID: ProviderV2.ID) =>
       InstanceState.use(state, (s) => s.providers[providerID]),
     )
@@ -1811,18 +2028,23 @@ const layer = Layer.effect(
       const provider = s.providers[model.providerID]
       return yield* EffectPromise.refineRejection(
         async () => {
-          const sdk = await resolveSDK(model, s, envs)
-          const language = s.modelLoaders[model.providerID]
-            ? await s.modelLoaders[model.providerID](
-                sdk,
-                model.api.id,
-                {
-                  ...provider.options,
-                  ...model.options,
-                },
-                model,
-              )
-            : sdk.languageModel(model.api.id)
+          const language =
+            model.api.npm === "@openfork-ai/local-agent"
+              ? await createLocalAgentLanguageModel(model, provider)
+              : await (async () => {
+                  const sdk = await resolveSDK(model, s, envs)
+                  return s.modelLoaders[model.providerID]
+                    ? await s.modelLoaders[model.providerID](
+                        sdk,
+                        model.api.id,
+                        {
+                          ...provider.options,
+                          ...model.options,
+                        },
+                        model,
+                      )
+                    : sdk.languageModel(model.api.id)
+                })()
           s.models.set(key, language)
           return language
         },

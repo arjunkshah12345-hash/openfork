@@ -31,8 +31,8 @@ const SKILL_PATTERN = "**/SKILL.md"
 // actual schemas instead of guesses.
 const CUSTOMIZE_OPENFORK_SKILL_NAME = "customize-openfork"
 const CUSTOMIZE_OPENFORK_SKILL_DESCRIPTION =
-  "Use ONLY when the user is editing or creating openfork's own configuration: openfork.json, openfork.jsonc, files under .opencode/, or files under ~/.config/openfork/. Also use when creating or fixing openfork agents, subagents, skills, plugins, MCP servers, or permission rules. Do not use for the user's own application code, or for any project that is not configuring openfork itself."
-const CUSTOMIZE_OPENFORK_SKILL_BODY = SkillPlugin.CustomizeOpencodeContent
+  "Use ONLY when the user is editing or creating openfork's own configuration: openfork.json, openfork.jsonc, files under .openfork/, or files under ~/.config/openfork/. Also use when creating or fixing openfork agents, subagents, skills, plugins, MCP servers, or permission rules. Do not use for the user's own application code, or for any project that is not configuring openfork itself."
+const CUSTOMIZE_OPENFORK_SKILL_BODY = SkillPlugin.CustomizeOpenforkContent
 
 export const Info = Schema.Struct({
   name: Schema.String,

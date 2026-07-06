@@ -16,7 +16,7 @@ is wrong. The shapes below cover the common surface area, but they are a
 The authoritative list of every config option — with field types, enums,
 defaults, and descriptions — lives in the published JSON Schema:
 
-**<https://opencode.ai/config.json>**
+**<https://openfork.ai/config.json>**
 
 If a field is not documented in this skill, or you need to confirm an exact
 shape before writing config, **fetch that URL and read the schema directly**
@@ -24,7 +24,7 @@ rather than guessing. OpenFork hard-fails on invalid config, so the cost of a
 wrong shape is a broken startup.
 
 Independently, every `openfork.json` should declare
-`"$schema": "https://opencode.ai/config.json"` so the user's editor catches
+`"$schema": "https://openfork.ai/config.json"` so the user's editor catches
 mistakes as they type.
 
 ## Applying changes
@@ -39,13 +39,13 @@ already-loaded config until then.
 
 | Scope                         | Path                                                                                                                        |
 | ----------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| Project config                | `./openfork.json`, `./openfork.jsonc`, or `.opencode/openfork.json` (walks up from the cwd to the worktree root) |
+| Project config                | `./openfork.json`, `./openfork.jsonc`, or `.openfork/openfork.json` (walks up from the cwd to the worktree root) |
 | Global config                 | `~/.config/openfork/openfork.json` (NOT `~/.opencode/`)                                                                     |
-| Project agents                | `.opencode/agent/<name>.md` or `.opencode/agents/<name>.md`                                                                 |
+| Project agents                | `.openfork/agent/<name>.md` or `.openfork/agents/<name>.md`                                                                 |
 | Global agents                 | `~/.config/openfork/agent(s)/<name>.md`                                                                                     |
-| Project commands              | `.opencode/command/<name>.md` or `.opencode/commands/<name>.md`                                                             |
+| Project commands              | `.openfork/command/<name>.md` or `.openfork/commands/<name>.md`                                                             |
 | Global commands               | `~/.config/openfork/command(s)/<name>.md`                                                                                   |
-| Project skills                | `.opencode/skill(s)/<name>/SKILL.md`                                                                                        |
+| Project skills                | `.openfork/skill(s)/<name>/SKILL.md`                                                                                        |
 | Global skills                 | `~/.config/openfork/skill(s)/<name>/SKILL.md`                                                                               |
 | External skills (auto-loaded) | `~/.claude/skills/<name>/SKILL.md`, `~/.agents/skills/<name>/SKILL.md`                                                      |
 
@@ -58,7 +58,7 @@ Every field is optional.
 
 ```json
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://openfork.ai/config.json",
   "username": "string",
   "model": "provider/model-id",
   "small_model": "provider/model-id",
@@ -71,7 +71,7 @@ Every field is optional.
   "instructions": ["AGENTS.md", "docs/style.md"],
 
   "skills": {
-    "paths": [".opencode/skills", "/abs/path/to/skills"],
+    "paths": [".openfork/skills", "/abs/path/to/skills"],
     "urls": ["https://example.com/.well-known/skills/"]
   },
 
@@ -165,7 +165,7 @@ file is named `SKILL.md` exactly, and lives in its own folder named after the
 skill:
 
 ```
-.opencode/skills/my-skill/SKILL.md
+.openfork/skills/my-skill/SKILL.md
 ```
 
 Frontmatter:
@@ -244,7 +244,7 @@ Two ways to define an agent. Use the file form for anything non-trivial.
 ### File
 
 ```
-.opencode/agent/my-reviewer.md      OR     .opencode/agents/my-reviewer.md
+.openfork/agent/my-reviewer.md      OR     .openfork/agents/my-reviewer.md
 ```
 
 ```markdown
@@ -286,7 +286,7 @@ OpenFork's command loader scans for `**/*.md` inside command directories. The
 file is named after the command, and lives directly inside the `command` folder:
 
 ```
-.opencode/command/deploy.md
+.openfork/command/deploy.md
 ```
 
 Frontmatter:
@@ -320,7 +320,7 @@ model: anthropic/claude-sonnet-4-6
 ```
 
 Auto-discovered plugins (no config entry needed): any `*.ts` or `*.js` file in
-`.opencode/plugin/` or `.opencode/plugins/`.
+`.openfork/plugin/` or `.openfork/plugins/`.
 
 A plugin module exports `default` (or any named export) of type
 `Plugin = (input: PluginInput, options?) => Promise<Hooks>`. The export is a
@@ -429,7 +429,7 @@ When a user's config is broken and OpenFork won't start, these env vars help:
   and start from globals only. Run from the project directory, OpenFork loads,
   the user edits the broken file, then they restart without the flag.
 - `OPENFORK_CONFIG=/path/to/file.json`: load an additional explicit config.
-- `OPENFORK_CONFIG_CONTENT='{"$schema":"https://opencode.ai/config.json"}'`:
+- `OPENFORK_CONFIG_CONTENT='{"$schema":"https://openfork.ai/config.json"}'`:
   inject inline JSON as a final local-scope merge.
 - `OPENFORK_DISABLE_DEFAULT_PLUGINS=1`: skip default plugins.
 - `OPENFORK_PURE=1`: skip external plugins entirely.
@@ -441,7 +441,7 @@ When a user's config is broken and OpenFork won't start, these env vars help:
 
 - Validate against the schema before writing. If you are unsure of a field's
   exact shape, or the field is not covered in this skill, fetch
-  `https://opencode.ai/config.json` and read the schema rather than guessing.
+  `https://openfork.ai/config.json` and read the schema rather than guessing.
 - Preserve `$schema` and any existing fields the user did not ask to change.
 - For agent, command, skill, and plugin definitions, prefer creating new files
   in the correct location over inlining everything in `openfork.json`.

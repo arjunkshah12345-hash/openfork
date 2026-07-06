@@ -2,10 +2,10 @@
   "name": "@openfork-ai/web",
   "type": "module",
   "license": "MIT",
-  "version": "1.17.13",
+  "version": "1.17.35",
   "scripts": {
     "dev": "astro dev",
-    "dev:remote": "VITE_API_URL=https://api.opencode.ai astro dev",
+    "dev:remote": "VITE_API_URL=https://api.openfork.ai astro dev",
     "start": "astro dev",
     "build": "astro build",
     "preview": "astro preview",

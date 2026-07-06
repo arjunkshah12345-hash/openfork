@@ -2,9 +2,11 @@ export * from "./gen/types.gen.js"
 
 import { createClient } from "./gen/client/client.gen.js"
 import { type Config } from "./gen/client/types.gen.js"
-import { OpencodeClient } from "./gen/sdk.gen.js"
+import { OpenforkClient } from "./gen/sdk.gen.js"
 import { wrapClientError } from "./error-interceptor.js"
-export { type Config as OpencodeClientConfig, OpencodeClient }
+export { type Config as OpenforkClientConfig, OpenforkClient }
+export type OpencodeClientConfig = Config
+export { OpenforkClient as OpencodeClient }
 
 function pick(value: string | null, fallback?: string) {
   if (!value) return
@@ -53,5 +55,5 @@ export function createOpenforkClient(config?: Config & { directory?: string }) {
   const client = createClient(config)
   client.interceptors.request.use((request) => rewrite(request, config?.directory))
   client.interceptors.error.use(wrapClientError)
-  return new OpencodeClient({ client })
+  return new OpenforkClient({ client })
 }

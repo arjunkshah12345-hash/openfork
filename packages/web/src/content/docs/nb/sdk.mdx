@@ -28,9 +28,9 @@ npm install @openfork-ai/sdk
 Opprett en forekomst av OpenFork:
 
 ```javascript
-import { createOpencode } from "@openfork-ai/sdk"
+import { createOpenfork } from "@openfork-ai/sdk"
 
-const { client } = await createOpencode()
+const { client } = await createOpenfork()
 ```
 
 Dette starter både en server og en klient
@@ -52,9 +52,9 @@ Dette starter både en server og en klient
 Du kan sende et konfigurasjonsobjekt for å tilpasse virkemåten. Forekomsten henter fortsatt din `openfork.jsonc`, men du kan overstyre eller legge til konfigurasjon inline:
 
 ```javascript
-import { createOpencode } from "@openfork-ai/sdk"
+import { createOpenfork } from "@openfork-ai/sdk"
 
-const openfork = await createOpencode({
+const openfork = await createOpenfork({
   hostname: "127.0.0.1",
   port: 4096,
   config: {
@@ -72,9 +72,9 @@ openfork.server.close()
 Hvis du allerede har en kjørende forekomst av OpenFork, kan du opprette en klientforekomst for å koble til den:
 
 ```javascript
-import { createOpencodeClient } from "@openfork-ai/sdk"
+import { createOpenforkClient } from "@openfork-ai/sdk"
 
-const client = createOpencodeClient({
+const client = createOpenforkClient({
   baseUrl: "http://localhost:4096",
 })
 ```

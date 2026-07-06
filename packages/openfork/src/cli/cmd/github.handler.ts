@@ -362,7 +362,7 @@ jobs:
           persist-credentials: false
 
       - name: Run openfork
-        uses: anomalyco/openfork/github@latest${envStr}
+        uses: arjunkshah/openfork-fork/github@latest${envStr}
         with:
           model: ${provider}/${model}`,
         )

@@ -2,11 +2,11 @@ export * from "./client.js"
 export * from "./server.js"
 
 import { createOpenforkClient } from "./client.js"
-import { createOpencodeServer } from "./server.js"
+import { createOpenforkServer } from "./server.js"
 import type { ServerOptions } from "./server.js"
 
-export async function createOpencode(options?: ServerOptions) {
-  const server = await createOpencodeServer({
+export async function createOpenfork(options?: ServerOptions) {
+  const server = await createOpenforkServer({
     ...options,
   })
 
@@ -19,3 +19,5 @@ export async function createOpencode(options?: ServerOptions) {
     server,
   }
 }
+
+export const createOpencode = createOpenfork

@@ -38,13 +38,13 @@ import { McpEvent } from "@openfork-ai/schema/mcp-event"
 const DEFAULT_TIMEOUT = 30_000
 const CLIENT_OPTIONS = {
   capabilities: {
-    // https://github.com/anomalyco/openfork/issues/11948
+    // https://gitlab.com/arjunkshah/openfork-fork/-/issues/11948
     // sampling: {},
-    // https://github.com/anomalyco/openfork/issues/23066
+    // https://gitlab.com/arjunkshah/openfork-fork/-/issues/23066
     // elicitation: {},
-    // https://github.com/anomalyco/openfork/issues/2308
+    // https://gitlab.com/arjunkshah/openfork-fork/-/issues/2308
     roots: {},
-    // https://github.com/anomalyco/openfork/issues/28567
+    // https://gitlab.com/arjunkshah/openfork-fork/-/issues/28567
     // tasks: {},
   },
 } satisfies ClientOptions
