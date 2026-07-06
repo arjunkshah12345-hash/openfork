@@ -7,7 +7,7 @@ const config = {
   baseUrl: "https://openfork.ai",
   // GitHub
   github: {
-    repoUrl: "https://github.com/anomalyco/openfork",
+    repoUrl: "https://gitlab.com/arjunkshah/opencode-fork",
     starsFormatted: {
       compact: "160K",
       full: "160,000"
