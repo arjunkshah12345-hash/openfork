@@ -1,6 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
-  "version": "1.17.20",
+  "version": "1.17.21",
   "name": "openfork",
   "type": "module",
   "license": "MIT",

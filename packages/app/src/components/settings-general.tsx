@@ -457,7 +457,7 @@ export const SettingsGeneral: Component = () => {
           description={
             <>
               {language.t("settings.general.row.theme.description")}{" "}
-              <Link href="https://openfork.dev/docs/themes/">{language.t("common.learnMore")}</Link>
+              <Link href="https://open-fork.vercel.app/docs/themes/">{language.t("common.learnMore")}</Link>
             </>
           }
         >

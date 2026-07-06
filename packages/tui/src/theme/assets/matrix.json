@@ -1,5 +1,5 @@
 {
-  "$schema": "https://openfork.dev/theme.json",
+  "$schema": "https://open-fork.vercel.app/theme.json",
   "defs": {
     "matrixInk0": "#0a0e0a",
     "matrixInk1": "#0e130d",

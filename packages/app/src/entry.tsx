@@ -69,7 +69,7 @@ const notify: Platform["notify"] = async (title, description, href) => {
 
   const notification = new Notification(title, {
     body: description ?? "",
-    icon: "https://openfork.dev/favicon-96x96-v3.png",
+    icon: "https://open-fork.vercel.app/favicon-96x96-v3.png",
   })
 
   notification.onclick = () => {

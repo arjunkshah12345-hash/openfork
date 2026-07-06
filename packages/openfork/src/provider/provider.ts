@@ -449,7 +449,7 @@ function custom(dep: CustomDep): Record<string, CustomLoader> {
         autoload: false,
         options: {
           headers: {
-            "HTTP-Referer": "https://openfork.dev/",
+            "HTTP-Referer": "https://open-fork.vercel.app/",
             "X-Title": "openfork",
             "X-Source": "openfork",
           },
@@ -460,7 +460,7 @@ function custom(dep: CustomDep): Record<string, CustomLoader> {
         autoload: false,
         options: {
           headers: {
-            "HTTP-Referer": "https://openfork.dev/",
+            "HTTP-Referer": "https://open-fork.vercel.app/",
             "X-Title": "openfork",
           },
         },
@@ -470,7 +470,7 @@ function custom(dep: CustomDep): Record<string, CustomLoader> {
         autoload: provider.source === "config",
         options: {
           headers: {
-            "HTTP-Referer": "https://openfork.dev/",
+            "HTTP-Referer": "https://open-fork.vercel.app/",
             "X-Title": "openfork",
             "X-BILLING-INVOKE-ORIGIN": "OpenFork",
           },
@@ -481,7 +481,7 @@ function custom(dep: CustomDep): Record<string, CustomLoader> {
         autoload: false,
         options: {
           headers: {
-            "http-referer": "https://openfork.dev/",
+            "http-referer": "https://open-fork.vercel.app/",
             "x-title": "openfork",
           },
         },
@@ -587,7 +587,7 @@ function custom(dep: CustomDep): Record<string, CustomLoader> {
         autoload: false,
         options: {
           headers: {
-            "HTTP-Referer": "https://openfork.dev/",
+            "HTTP-Referer": "https://open-fork.vercel.app/",
             "X-Title": "openfork",
           },
         },
@@ -845,7 +845,7 @@ function custom(dep: CustomDep): Record<string, CustomLoader> {
         autoload: false,
         options: {
           headers: {
-            "HTTP-Referer": "https://openfork.dev/",
+            "HTTP-Referer": "https://open-fork.vercel.app/",
             "X-Title": "openfork",
           },
         },

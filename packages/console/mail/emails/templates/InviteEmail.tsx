@@ -15,7 +15,7 @@ import {
   buttonText,
 } from "../styles"
 
-const CONSOLE_URL = "https://openfork.dev/"
+const CONSOLE_URL = "https://open-fork.vercel.app/"
 
 interface InviteEmailProps {
   inviter: string

@@ -147,7 +147,7 @@ export namespace User {
             // @ts-ignore
             InviteEmail({
               inviter: emailInfo.inviterEmail,
-              assetsUrl: `https://openfork.dev/email`,
+              assetsUrl: `https://open-fork.vercel.app/email`,
               workspaceID: workspaceID,
               workspaceName: emailInfo.workspaceName,
             }),

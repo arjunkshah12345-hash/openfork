@@ -1104,7 +1104,7 @@ function App(props: { onSnapshot?: () => Promise<string[]>; pluginHost: TuiPlugi
         name: "docs.open",
         title: "Open docs",
         run: () => {
-          open("https://openfork.dev/docs").catch(() => {})
+          open("https://open-fork.vercel.app/docs").catch(() => {})
           dialog.clear()
         },
         category: "System",

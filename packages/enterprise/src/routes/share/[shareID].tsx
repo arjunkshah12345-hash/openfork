@@ -288,7 +288,7 @@ export default function () {
                               />
                               <IconButton
                                 as={"a"}
-                                href="https://openfork.dev/discord"
+                                href="https://open-fork.vercel.app/discord"
                                 target="_blank"
                                 icon="discord"
                                 variant="ghost"

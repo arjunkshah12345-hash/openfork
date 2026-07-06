@@ -12,7 +12,7 @@ export async function statsProxy(evt: APIEvent) {
 
   const targetUrl = new URL(req.url)
   targetUrl.protocol = "https:"
-  targetUrl.hostname = Resource.App.stage === "production" ? "stats.openfork.ai" : "stats.dev.openfork.dev"
+  targetUrl.hostname = Resource.App.stage === "production" ? "stats.openfork.ai" : "stats.dev.open-fork.vercel.app"
   targetUrl.port = ""
 
   if (

@@ -1,7 +1,7 @@
 export const domain = (() => {
-  if ($app.stage === "production") return "openfork.dev"
-  if ($app.stage === "dev") return "dev.openfork.dev"
-  return `${$app.stage}.dev.openfork.dev`
+  if ($app.stage === "production") return "open-fork.vercel.app"
+  if ($app.stage === "dev") return "dev.open-fork.vercel.app"
+  return `${$app.stage}.dev.open-fork.vercel.app`
 })()
 
 export const zoneID = "430ba34c138cfb5360826c4909f99be8"

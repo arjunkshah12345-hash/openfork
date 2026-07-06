@@ -132,7 +132,7 @@ export function Header(props: { githubStars: string; links?: readonly HeaderLink
             <strong>{i18n.t("header.github")}</strong>
             <span>[{props.githubStars}]</span>
           </a>
-          <a data-slot="header-button" data-variant="contrast" href="https://openfork.dev/">
+          <a data-slot="header-button" data-variant="contrast" href="https://open-fork.vercel.app/">
             <strong>{i18n.t("header.tryOpenFork")}</strong>
           </a>
           <button
@@ -231,12 +231,12 @@ export function Footer(props: {
     { href: "#geo-breakdown", label: i18n.t("nav.geoBreakdown") },
   ]
   const legal = [
-    { href: "https://openfork.dev/legal/terms-of-service", label: i18n.t("footer.terms") },
-    { href: "https://openfork.dev/legal/privacy-policy", label: i18n.t("footer.privacy") },
+    { href: "https://open-fork.vercel.app/legal/terms-of-service", label: i18n.t("footer.terms") },
+    { href: "https://open-fork.vercel.app/legal/privacy-policy", label: i18n.t("footer.privacy") },
   ]
   const connect = [
     { href: "mailto:hello@openfork.ai", label: i18n.t("footer.contact") },
-    { href: "https://openfork.dev/discord", label: i18n.t("footer.community") },
+    { href: "https://open-fork.vercel.app/discord", label: i18n.t("footer.community") },
     { href: "https://x.com/openfork", label: "X" },
     { href: githubLink.href, label: i18n.t("header.github") },
     { href: "https://www.youtube.com/@anomaly-co", label: i18n.t("footer.youtube") },
