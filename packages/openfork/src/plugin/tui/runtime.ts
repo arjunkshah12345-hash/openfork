@@ -141,6 +141,12 @@ function warn(message: string, data: Record<string, unknown>) {
 }
 
 function createScopedKeymap(keymap: TuiPluginApi["keymap"], scope: PluginScope): TuiPluginApi["keymap"] {
+  // Some startup paths can hand us an uninitialized keymap placeholder.
+  // Keep plugin loading alive instead of throwing during Proxy construction.
+  if (keymap === null || (typeof keymap !== "object" && typeof keymap !== "function")) {
+    return keymap
+  }
+
   const cache = new Map<PropertyKey, unknown>()
   return new Proxy(keymap, {
     get(target, prop) {
@@ -299,7 +305,7 @@ function createThemeInstaller(
         return
       }
 
-      if (exists || !(await Filesystem.exists(dest))) {
+      if (plugin.meta.state === "updated" || !(await Filesystem.exists(dest))) {
         await Filesystem.write(dest, text).catch(() => {})
       }
 

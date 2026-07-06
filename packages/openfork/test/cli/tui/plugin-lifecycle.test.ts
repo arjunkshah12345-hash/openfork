@@ -59,6 +59,38 @@ test("runs onDispose callbacks with aborted signal and is idempotent", async () 
   }
 })
 
+test("does not crash when a plugin host keymap is unavailable", async () => {
+  await using tmp = await tmpdir({
+    init: async (dir) => {
+      const file = path.join(dir, "no-keymap-plugin.ts")
+      const spec = pathToFileURL(file).href
+
+      await Bun.write(
+        file,
+        `export default {
+  id: "demo.no-keymap",
+  tui: async () => {},
+}
+`,
+      )
+
+      return { spec }
+    },
+  })
+
+  const { config, restore } = mockTuiRuntime(tmp.path, [tmp.extra.spec])
+
+  try {
+    await TuiPluginRuntime.init({
+      api: createTuiPluginApi({ keymap: null as never }),
+      config,
+    })
+  } finally {
+    await TuiPluginRuntime.dispose()
+    restore()
+  }
+})
+
 test("rolls back failed plugin and continues loading next", async () => {
   await using tmp = await tmpdir({
     init: async (dir) => {

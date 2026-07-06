@@ -140,7 +140,7 @@ async function row(file: string): Promise<Row> {
 }
 
 async function load(): Promise<Data> {
-  const stamp = Date.now()
+  const stamp = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`
   const globalConfigPath = path.join(Global.Path.config, "tui.json")
   const backup = await Bun.file(globalConfigPath)
     .text()
@@ -148,6 +148,14 @@ async function load(): Promise<Data> {
 
   await using tmp = await tmpdir({
     init: async (dir) => {
+      const baseTheme = structuredClone(allThemes().openfork)
+      const theme = (primary: string) => ({
+        ...structuredClone(baseTheme),
+        theme: {
+          ...structuredClone(baseTheme.theme),
+          primary,
+        },
+      })
       const localPluginPath = path.join(dir, "local-plugin.ts")
       const invalidPluginPath = path.join(dir, "invalid-plugin.ts")
       const preloadedPluginPath = path.join(dir, "preloaded-plugin.ts")
@@ -178,11 +186,11 @@ async function load(): Promise<Data> {
       const preloadedMarker = path.join(dir, "preloaded-called.json")
       const localConfigPath = path.join(dir, "tui.json")
 
-      await Bun.write(localThemePath, JSON.stringify({ theme: { primary: "#101010" } }, null, 2))
+      await Bun.write(localThemePath, JSON.stringify(theme("#101010"), null, 2))
       await Bun.write(invalidThemePath, "{ invalid json }")
-      await Bun.write(globalThemePath, JSON.stringify({ theme: { primary: "#202020" } }, null, 2))
-      await Bun.write(preloadedThemePath, JSON.stringify({ theme: { primary: "#f0f0f0" } }, null, 2))
-      await Bun.write(preloadedDest, JSON.stringify({ theme: { primary: "#303030" } }, null, 2))
+      await Bun.write(globalThemePath, JSON.stringify(theme("#202020"), null, 2))
+      await Bun.write(preloadedThemePath, JSON.stringify(theme("#f0f0f0"), null, 2))
+      await Bun.write(preloadedDest, JSON.stringify(theme("#303030"), null, 2))
 
       await Bun.write(
         localPluginPath,
@@ -447,7 +455,7 @@ export default {
   const wait = spyOn(TuiConfig, "waitForDependencies").mockResolvedValue()
 
   try {
-    expect(addTheme(tmp.extra.preloadedThemeName, { theme: { primary: "#303030" } })).toBe(true)
+    expect(addTheme(tmp.extra.preloadedThemeName, allThemes().openfork)).toBe(true)
 
     const localOpts = {
       fn_marker: tmp.extra.fnMarker,
@@ -1224,12 +1232,13 @@ test("updates installed theme when plugin metadata changes", async () => {
     pluginPath: string
     themePath: string
     dest: string
+    themeFile: string
     themeName: string
   }>({
     init: async (dir) => {
       const pluginPath = path.join(dir, "theme-update-plugin.ts")
       const spec = pathToFileURL(pluginPath).href
-      const themeFile = "theme-update.json"
+      const themeFile = `theme-update-${Date.now()}-${Math.random().toString(36).slice(2, 8)}.json`
       const themePath = path.join(dir, themeFile)
       const dest = path.join(dir, ".openfork", "themes", themeFile)
       const themeName = themeFile.replace(/\.json$/, "")
@@ -1263,6 +1272,7 @@ test("updates installed theme when plugin metadata changes", async () => {
         pluginPath,
         themePath,
         dest,
+        themeFile,
         themeName,
       }
     },
@@ -1283,10 +1293,10 @@ test("updates installed theme when plugin metadata changes", async () => {
 
   const mkConfig = () =>
     createTuiResolvedConfig({
-      plugin: [[tmp.extra.spec, { theme_path: `./theme-update.json` }]],
+      plugin: [[tmp.extra.spec, { theme_path: `./${tmp.extra.themeFile}` }]],
       plugin_origins: [
         {
-          spec: [tmp.extra.spec, { theme_path: `./theme-update.json` }],
+          spec: [tmp.extra.spec, { theme_path: `./${tmp.extra.themeFile}` }],
           scope: "local",
           source: path.join(tmp.path, "tui.json"),
         },
