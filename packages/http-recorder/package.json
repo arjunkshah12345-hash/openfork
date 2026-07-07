@@ -7,11 +7,11 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://gitlab.com/arjunkshah/openfork-fork.git",
+    "url": "git+https://gitlab.com/arjunkshah/openfork.git",
     "directory": "packages/http-recorder"
   },
-  "homepage": "https://gitlab.com/arjunkshah/openfork-fork/-/tree/dev/packages/http-recorder",
-  "bugs": "https://gitlab.com/arjunkshah/openfork-fork/-/issues",
+  "homepage": "https://gitlab.com/arjunkshah/openfork/-/tree/dev/packages/http-recorder",
+  "bugs": "https://gitlab.com/arjunkshah/openfork/-/issues",
   "keywords": [
     "effect",
     "http",

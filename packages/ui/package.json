@@ -5,7 +5,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://gitlab.com/arjunkshah/openfork-fork.git",
+    "url": "git+https://gitlab.com/arjunkshah/openfork.git",
     "directory": "packages/ui"
   },
   "publishConfig": {

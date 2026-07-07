@@ -114,7 +114,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://gitlab.com/arjunkshah/openfork-fork"
+    "url": "https://gitlab.com/arjunkshah/openfork"
   },
   "license": "MIT",
   "prettier": {
