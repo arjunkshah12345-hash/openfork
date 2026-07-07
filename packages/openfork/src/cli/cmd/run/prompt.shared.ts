@@ -52,6 +52,16 @@ export function isNewCommand(input: string): boolean {
   return input.trim().toLowerCase() === "/new"
 }
 
+export function isIntegrationsCommand(input: string): boolean {
+  const text = input.trim().toLowerCase()
+  return text === "/integrations" || text.startsWith("/integrations ")
+}
+
+export function isRemoteCommand(input: string): boolean {
+  const text = input.trim().toLowerCase()
+  return text === "/remote" || text.startsWith("/remote ")
+}
+
 export function createPromptHistory(items?: RunPrompt[]): PromptHistoryState {
   const list = (items ?? []).filter((item) => item.text.trim().length > 0).map(promptCopy)
   const next: RunPrompt[] = []

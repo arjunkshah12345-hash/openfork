@@ -293,6 +293,28 @@ export const ProvidersListCommand = effectCmd({
 
       yield* Prompt.outro(`${activeEnvVars.length} environment variable` + (activeEnvVars.length === 1 ? "" : "s"))
     }
+
+    // Auto-discovered local CLI coding agents
+    const knownAgents: Record<string, string> = {
+      openfork: "OpenFkr CLI",
+      opencode: "OpenFkr CLI",
+      claude: "Claude Code CLI",
+    }
+    const found: Array<{ bin: string; name: string }> = []
+    for (const [bin, name] of Object.entries(knownAgents)) {
+      try {
+        const result = Bun.spawnSync(["which", bin])
+        if (result.exitCode === 0) found.push({ bin, name })
+      } catch {}
+    }
+    if (found.length > 0) {
+      UI.empty()
+      yield* Prompt.intro("Local CLI Agents")
+      for (const { bin, name } of found) {
+        yield* Prompt.log.info(`${name} ${UI.Style.TEXT_DIM}${bin}`)
+      }
+      yield* Prompt.outro(`${found.length} agent` + (found.length === 1 ? "" : "s"))
+    }
   }),
 })
 

@@ -46,6 +46,8 @@ export function hints(template: string) {
 export const Default = {
   INIT: "init",
   REVIEW: "review",
+  INTEGRATIONS: "integrations",
+  REMOTE: "remote",
 } as const
 
 export interface Interface {
@@ -85,6 +87,22 @@ const layer = Layer.effect(
         },
         subtask: true,
         hints: hints(PROMPT_REVIEW),
+      }
+
+      commands[Default.INTEGRATIONS] = {
+        name: Default.INTEGRATIONS,
+        description: "manage integrations (Composio, Supermemory, Mem0, OpenSearch, Remote Tools)",
+        source: "command",
+        template: "",
+        hints: [],
+      }
+
+      commands[Default.REMOTE] = {
+        name: Default.REMOTE,
+        description: "manage remote connections",
+        source: "command",
+        template: "",
+        hints: [],
       }
 
       for (const [name, command] of Object.entries(cfg.command ?? {})) {

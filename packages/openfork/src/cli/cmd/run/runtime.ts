@@ -12,8 +12,10 @@
 //   3. starts the stream transport (SDK event subscription), lazily for fresh
 //      local sessions,
 //   4. runs the prompt queue until the footer closes.
+import path from "path"
 import { createOpenforkClient } from "@openfork-ai/sdk/v2"
 import { Flag } from "@openfork-ai/core/flag/flag"
+import { Global } from "@openfork-ai/core/global"
 import { MessageID } from "@/session/schema"
 import { createRunDemo } from "./demo"
 import { resolveModelInfo, resolveRunTuiConfig, resolveSessionInfo } from "./runtime.boot"
@@ -556,6 +558,65 @@ async function runInteractiveRuntime(input: RunRuntimeInput, deps: RunRuntimeDep
             phase: "start",
             source: "system",
             messageID: prompt.messageID,
+          })
+        }
+      },
+      onCommand: async (name, text) => {
+        if (name === "integrations") {
+          const dirs = {
+            composio: { path: path.join(Global.Path.config, "composio.json"), label: "Composio" },
+            supermemory: { path: path.join(Global.Path.config, "supermemory.json"), label: "Supermemory" },
+            mem0: { path: path.join(Global.Path.config, "mem0.json"), label: "Mem0" },
+            opensearch: { path: path.join(Global.Path.config, "opensearch.json"), label: "OpenSearch" },
+            remote: { path: path.join(Global.Path.config, "remote.json"), label: "Remote Tools" },
+          }
+          const configured: string[] = []
+          const notConfigured: string[] = []
+          for (const [key, info] of Object.entries(dirs)) {
+            const exists = await Bun.file(info.path).exists()
+            ;(exists ? configured : notConfigured).push(info.label)
+          }
+          const lines: string[] = ["## Integrations"]
+          if (configured.length > 0) {
+            lines.push("", "**Configured:**")
+            for (const name of configured) lines.push(`  ✅ ${name}`)
+          }
+          if (notConfigured.length > 0) {
+            lines.push("", "**Available to set up:**")
+            for (const name of notConfigured) lines.push(`  ${name}`)
+            if (configured.length === 0) {
+              lines.push(
+                "",
+                "Set one up by exiting and running:",
+                "  `openfork integrations <name> --configure`",
+              )
+            }
+          }
+          footer.append({
+            kind: "system",
+            text: lines.join("\n"),
+            phase: "final",
+            source: "system",
+          })
+        }
+        if (name === "remote") {
+          const configPath = path.join(Global.Path.config, "remote.json")
+          const exists = await Bun.file(configPath).exists()
+          const lines: string[] = ["## Remote"]
+          if (exists) {
+            const config = JSON.parse(await Bun.file(configPath).text())
+            lines.push("", `Remote host configured: ${config.remoteHost}`, "")
+            lines.push("Connect from another instance:")
+            lines.push(`  \`openfork attach http://${config.remoteHost}:19876\``)
+          } else {
+            lines.push("", "Remote tools not configured.", "")
+            lines.push("To set up:", "  `openfork integrations remote --configure`")
+          }
+          footer.append({
+            kind: "system",
+            text: lines.join("\n"),
+            phase: "final",
+            source: "system",
           })
         }
       },
