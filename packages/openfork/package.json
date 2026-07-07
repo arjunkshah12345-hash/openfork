@@ -1,6 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
-  "version": "1.17.36",
+  "version": "1.17.37",
   "name": "openfork",
   "type": "module",
   "license": "MIT",
@@ -19,7 +19,7 @@
     "dev:temporary": "bun run --conditions=browser ./src/temporary.ts"
   },
   "bin": {
-    "openfork": "./bin/openfork"
+    "openfork": "./bin/openfork.cjs"
   },
   "exports": {
     "./*": "./src/*.ts"
