@@ -347,4 +347,5 @@ export type FooterApi = {
   idle(): Promise<void>
   close(): void
   destroy(): void
+  runExternal<T>(fn: () => Promise<T>): Promise<T>
 }

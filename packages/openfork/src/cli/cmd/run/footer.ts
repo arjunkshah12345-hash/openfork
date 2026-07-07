@@ -633,6 +633,19 @@ export class RunFooter implements FooterApi {
     this.handleDestroy()
   }
 
+  public async runExternal<T>(fn: () => Promise<T>): Promise<T> {
+    await this.renderer.idle().catch(() => {})
+    this.renderer.suspend()
+    this.renderer.currentRenderBuffer.clear()
+    try {
+      return await fn()
+    } finally {
+      this.renderer.currentRenderBuffer.clear()
+      this.renderer.resume()
+      this.renderer.requestRender()
+    }
+  }
+
   private notifyClose(): void {
     if (this.closed) {
       return

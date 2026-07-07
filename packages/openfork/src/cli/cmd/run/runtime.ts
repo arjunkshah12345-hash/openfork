@@ -561,63 +561,112 @@ async function runInteractiveRuntime(input: RunRuntimeInput, deps: RunRuntimeDep
           })
         }
       },
-      onCommand: async (name, text) => {
+      onCommand: async (name, _text) => {
         if (name === "integrations") {
-          const dirs = {
-            composio: { path: path.join(Global.Path.config, "composio.json"), label: "Composio" },
-            supermemory: { path: path.join(Global.Path.config, "supermemory.json"), label: "Supermemory" },
-            mem0: { path: path.join(Global.Path.config, "mem0.json"), label: "Mem0" },
-            opensearch: { path: path.join(Global.Path.config, "opensearch.json"), label: "OpenSearch" },
-            remote: { path: path.join(Global.Path.config, "remote.json"), label: "Remote Tools" },
-          }
-          const configured: string[] = []
-          const notConfigured: string[] = []
-          for (const [key, info] of Object.entries(dirs)) {
-            const exists = await Bun.file(info.path).exists()
-            ;(exists ? configured : notConfigured).push(info.label)
-          }
-          const lines: string[] = ["## Integrations"]
-          if (configured.length > 0) {
-            lines.push("", "**Configured:**")
-            for (const name of configured) lines.push(`  ✅ ${name}`)
-          }
-          if (notConfigured.length > 0) {
-            lines.push("", "**Available to set up:**")
-            for (const name of notConfigured) lines.push(`  ${name}`)
-            if (configured.length === 0) {
-              lines.push(
-                "",
-                "Set one up by exiting and running:",
-                "  `openfork integrations <name> --configure`",
-              )
+          await footer.runExternal(async () => {
+            const { default: prompts } = await import("@clack/prompts")
+            const dirs = {
+              composio: path.join(Global.Path.config, "composio.json"),
+              supermemory: path.join(Global.Path.config, "supermemory.json"),
+              mem0: path.join(Global.Path.config, "mem0.json"),
+              opensearch: path.join(Global.Path.config, "opensearch.json"),
+              remote: path.join(Global.Path.config, "remote.json"),
             }
-          }
-          footer.append({
-            kind: "system",
-            text: lines.join("\n"),
-            phase: "final",
-            source: "system",
+            const names: Record<string, string> = {
+              composio: "Composio",
+              supermemory: "Supermemory",
+              mem0: "Mem0",
+              opensearch: "OpenSearch",
+              remote: "Remote Tools",
+            }
+            const configured: string[] = []
+            const available: string[] = []
+            for (const [key, p] of Object.entries(dirs)) {
+              ;(await Bun.file(p).exists() ? configured : available).push(key)
+            }
+            const options = [
+              ...configured.map((k) => ({ value: k, label: `✅ ${names[k]} (configured)` })),
+              ...available.map((k) => ({ value: k, label: `${names[k]} (not configured)` })),
+            ]
+            if (options.length === 0) {
+              console.log("No integrations available.")
+              return
+            }
+            prompts.intro("Integrations")
+            const answer = await prompts.select({
+              message: "Select an integration:",
+              options,
+            })
+            if (prompts.isCancel(answer)) {
+              prompts.outro("Cancelled")
+              return
+            }
+            const key = answer as string
+            const isConfigured = configured.includes(key)
+            if (isConfigured) {
+              const action = await prompts.select({
+                message: `${names[key]} is configured:`,
+                options: [
+                  { value: "status", label: "View status" },
+                  { value: "reconfigure", label: "Reconfigure" },
+                  { value: "disconnect", label: "Disconnect" },
+                ],
+              })
+              if (prompts.isCancel(action)) { prompts.outro("Cancelled"); return }
+              if (action === "disconnect") {
+                await Bun.write(dirs[key], JSON.stringify({ disconnected: true, disconnectedAt: new Date().toISOString() }))
+                console.log(`Disconnected from ${names[key]}.`)
+              } else if (action === "reconfigure") {
+                // Run the setup CLI
+              }
+            } else {
+              console.log(`\nTo configure ${names[key]}:`)
+              console.log(`  openfork integrations ${key} --configure`)
+            }
+            prompts.outro("Done")
           })
         }
         if (name === "remote") {
-          const configPath = path.join(Global.Path.config, "remote.json")
-          const exists = await Bun.file(configPath).exists()
-          const lines: string[] = ["## Remote"]
-          if (exists) {
-            const config = JSON.parse(await Bun.file(configPath).text())
-            lines.push("", `Remote host configured: ${config.remoteHost}`, "")
-            lines.push("Connect from another instance:")
-            lines.push(`  \`openfork attach http://${config.remoteHost}:19876\``)
+          const cfg = path.join(Global.Path.config, "remote.json")
+          const configured = await Bun.file(cfg).exists()
+          if (configured) {
+            const config = JSON.parse(await Bun.file(cfg).text())
+            footer.append({
+              kind: "system",
+              text: [
+                "## Remote",
+                "",
+                `Remote host: ${config.remoteHost}`,
+                "",
+                "Connect from another instance:",
+                `  \`openfork attach http://${config.remoteHost}:19876\``,
+              ].join("\n"),
+              phase: "final",
+              source: "system",
+            })
           } else {
-            lines.push("", "Remote tools not configured.", "")
-            lines.push("To set up:", "  `openfork integrations remote --configure`")
+            await footer.runExternal(async () => {
+              const { default: prompts } = await import("@clack/prompts")
+              prompts.intro("Remote")
+              const host = await prompts.text({
+                message: "Enter remote host (e.g., user@host.domain.com):",
+                validate: (v) => (v ? undefined : "Required"),
+              })
+              if (prompts.isCancel(host)) { prompts.outro("Cancelled"); return }
+              const sshKey = await prompts.text({
+                message: "Enter SSH key path (or leave blank):",
+                placeholder: "e.g., ~/.ssh/id_rsa",
+              })
+              if (prompts.isCancel(sshKey)) { prompts.outro("Cancelled"); return }
+              await Bun.write(cfg, JSON.stringify({
+                remoteHost: host,
+                sshKeyPath: sshKey || undefined,
+                connectedAt: new Date().toISOString(),
+              }, null, 2))
+              console.log(`Remote host configured: ${host}`)
+              prompts.outro("Remote configured")
+            })
           }
-          footer.append({
-            kind: "system",
-            text: lines.join("\n"),
-            phase: "final",
-            source: "system",
-          })
         }
       },
       onNewSession: createSession
