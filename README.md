@@ -2,7 +2,7 @@
   <picture>
     <source srcset="packages/console/app/src/asset/logo-ornate-dark.svg" media="(prefers-color-scheme: dark)">
     <source srcset="packages/console/app/src/asset/logo-ornate-light.svg" media="(prefers-color-scheme: light)">
-    <img src="packages/console/app/src/asset/logo-ornate-light.svg" alt="OpenFkr" width="400">
+    <img src="packages/console/app/src/asset/logo-ornate-light.svg" alt="openfork" width="400">
   </picture>
 
   <p><strong>The open source AI coding agent.</strong></p>
@@ -13,58 +13,38 @@
     <a href="https://www.npmjs.com/package/openfork"><img alt="npm downloads" src="https://img.shields.io/npm/dm/openfork?style=flat-square" /></a>
     <img alt="license" src="https://img.shields.io/github/license/anomalyco/openfork?style=flat-square" />
     <img alt="bun" src="https://img.shields.io/badge/bun-1.3%2B-blue?style=flat-square&logo=bun" />
-    <a href="https://open-fork.vercel.app"><img alt="website" src="https://img.shields.io/badge/website-open--fork.vercel.app-blue?style=flat-square" /></a>
+    <a href="https://gitlab.com/arjunkshah/openfork"><img alt="gitlab" src="https://img.shields.io/badge/repo-gitlab-blue?style=flat-square&logo=gitlab" /></a>
   </p>
 
   <br>
-  <a href="https://open-fork.vercel.app">
-    <img src="packages/web/src/assets/lander/screenshot.png" alt="OpenFkr Terminal UI" width="800">
-  </a>
 </div>
 
 ---
 
-## 🚀 What is OpenFkr?
+## What is openfork?
 
-**OpenFkr** is an AI-powered coding agent that runs in your terminal — think of it as a collaborative pair programmer that can understand your codebase, write code, run commands, and manage complex development tasks.
+**openfork** is an AI-powered coding agent that runs in your terminal — think of it as a collaborative pair programmer that can understand your codebase, write code, run commands, and manage complex development tasks.
 
-Built on a powerful foundation with additional features, expanded provider support, and an active development pace, OpenFkr brings the best of AI-assisted coding to your workflow.
+Built on a powerful foundation with additional features, expanded provider support, and an active development pace, openfork brings the best of AI-assisted coding to your workflow.
 
 **Key capabilities:**
-- 🧠 **Multi-provider AI** — works with Anthropic, OpenAI, Google, Groq, xAI, and dozens more
-- 💻 **Terminal-native** — full TUI with syntax highlighting, code editing, and shell access
-- 🏗️ **Dual agents** — **build** (full access) and **plan** (read-only analysis) modes
-- 🔌 **Extensible** — plugin system, MCP support, and custom tooling
-- 📁 **Project-aware** — understands your project structure, conventions, and dependencies
-- 🔒 **Permission system** — granular control over file, shell, and tool access
-- 🎯 **LSP enabled** — automatically loads the right LSPs for the LLM
-- 🔗 **Share links** — share any session for reference or debugging
+- **Multi-provider AI** — works with Anthropic, OpenAI, Google, Groq, xAI, and dozens more
+- **Terminal-native** — full TUI with syntax highlighting, code editing, and shell access
+- **Dual agents** — **build** (full access) and **plan** (read-only analysis) modes
+- **Extensible** — plugin system, MCP support, and custom tooling
+- **Project-aware** — understands your project structure, conventions, and dependencies
+- **Permission system** — granular control over file, shell, and tool access
+- **LSP enabled** — automatically loads the right LSPs for the LLM
+- **Share links** — share any session for reference or debugging
 
 ---
 
-## 📦 Installation
+## Installation
 
 ```bash
-# One-liner (recommended)
-curl -fsSL https://open-fork.vercel.app/install | bash
-
-# npm
+# Fastest — install globally via npm
 npm install -g openfork@latest
-
-# Bun / pnpm / yarn
-bun install -g openfork@latest
-pnpm install -g openfork@latest
-yarn global add openfork
-
-# macOS Homebrew
-brew install openfork
-
-# Arch Linux (AUR)
-paru -S openfork
 ```
-
-> [!TIP]
-> Remove previous versions of opencode before installing.
 
 ### Verify installation
 
@@ -75,7 +55,7 @@ openfork
 
 ---
 
-## 🎯 Quick Start
+## Quick Start
 
 ```bash
 # Open the terminal UI in the current directory
@@ -94,13 +74,13 @@ openfork web
 openfork attach
 ```
 
-OpenFkr starts in **build** mode (full access). Press `Tab` to switch to **plan** mode (read-only). Use `@general` to invoke the general sub-agent for complex multi-step tasks.
+openfork starts in **build** mode (full access). Press `Tab` to switch to **plan** mode (read-only). Use `@general` to invoke the general sub-agent for complex multi-step tasks.
 
 ---
 
-## ✨ Features
+## Features
 
-### 🧩 Dual Agent System
+### Dual Agent System
 
 | Mode | Access | Use Case |
 |------|--------|----------|
@@ -109,7 +89,7 @@ OpenFkr starts in **build** mode (full access). Press `Tab` to switch to **plan*
 
 Switch between modes with the `Tab` key at any time.
 
-### 🖥️ Terminal UI (TUI)
+### Terminal UI (TUI)
 
 - Full-screen terminal interface built with SolidJS
 - Syntax-highlighted code editing
@@ -118,9 +98,9 @@ Switch between modes with the `Tab` key at any time.
 - Session history and replay
 - Multiple tabs for concurrent conversations
 
-### 🌐 Provider Ecosystem
+### Provider Ecosystem
 
-OpenFkr supports every major AI provider out of the box:
+openfork supports every major AI provider out of the box:
 
 | Provider | Models |
 |----------|--------|
@@ -143,7 +123,7 @@ OpenFkr supports every major AI provider out of the box:
 
 Configure providers in `~/.config/openfork/openfork.jsonc`.
 
-### 🛠️ Powerful Tooling
+### Powerful Tooling
 
 - **File operations** — read, write, edit, patch files with precision
 - **Shell access** — run commands with permission gating
@@ -154,14 +134,14 @@ Configure providers in `~/.config/openfork/openfork.jsonc`.
 - **Task management** — track progress across multi-step operations
 - **MCP support** — Model Context Protocol for external tools
 
-### 🔒 Privacy & Security
+### Privacy & Security
 
 - **No code storage** — your code never leaves your machine without explicit permission
 - **Granular permissions** — approve or deny file/shell operations
 - **Air-gapped ready** — works in privacy-sensitive environments
 - **Open source** — fully auditable, MIT licensed
 
-### 🎨 Desktop App
+### Desktop App
 
 - Native macOS, Windows, and Linux apps (Electron)
 - Standalone window with integrated terminal
@@ -170,9 +150,9 @@ Configure providers in `~/.config/openfork/openfork.jsonc`.
 
 ---
 
-## ⚙️ Configuration
+## Configuration
 
-OpenFkr is configured via `~/.config/openfork/openfork.jsonc`:
+openfork is configured via `~/.config/openfork/openfork.jsonc`:
 
 ```jsonc
 {
@@ -197,15 +177,13 @@ OpenFkr is configured via `~/.config/openfork/openfork.jsonc`:
 }
 ```
 
-See [open-fork.vercel.app](https://open-fork.vercel.app) for the full documentation.
-
 ---
 
-## 🔌 Extensibility
+## Extensibility
 
 ### Plugin System
 
-OpenFkr supports plugins via `@openfork-ai/plugin`:
+openfork supports plugins via `@openfork-ai/plugin`:
 
 ```typescript
 import { define } from "@openfork-ai/plugin/v2/effect/plugin"
@@ -231,7 +209,7 @@ Define specialized agents for your workflow with custom system prompts and tool 
 
 ### SDK
 
-Integrate OpenFkr into your own applications via `@openfork-ai/sdk`:
+Integrate openfork into your own applications via `@openfork-ai/sdk`:
 
 ```typescript
 import { createOpenfork } from "@openfork-ai/sdk"
@@ -242,7 +220,7 @@ const session = await openfork.client.session.create()
 
 ---
 
-## 🛠️ Development
+## Development
 
 ```bash
 # Requirements: Bun 1.3+
@@ -291,31 +269,19 @@ openfork/
 
 ---
 
-## 📚 Resources
+## Resources
 
-- **Website:** [open-fork.vercel.app](https://open-fork.vercel.app)
-- **GitHub:** [github.com/anomalyco/openfork](https://github.com/anomalyco/openfork)
+- **Repository:** [gitlab.com/arjunkshah/openfork](https://gitlab.com/arjunkshah/openfork)
 - **npm:** [npmjs.com/package/openfork](https://www.npmjs.com/package/openfork)
-- **Launch Video:** [Watch on Vercel](#)
 
 ---
 
-## 🤝 Contributing
-
-We welcome contributions! See [CONTRIBUTING.md](./CONTRIBUTING.md) for guidelines.
-
-- Report bugs via [GitHub Issues](https://github.com/anomalyco/openfork/issues)
-- Submit pull requests for new features and fixes
-- Join the community
-
----
-
-## 📄 License
+## License
 
 MIT — see [LICENSE](./LICENSE).
 
 ---
 
 <div align="center">
-  <sub>Built with ❤️ by the community · Not affiliated with OpenFkr or Anomaly</sub>
+  <sub>Built with the community</sub>
 </div>
