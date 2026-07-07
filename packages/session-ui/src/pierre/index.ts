@@ -152,7 +152,7 @@ ${lineCommentStyles}
 
 export function createDefaultOptions<T>(style: FileDiffOptions<T>["diffStyle"]) {
   return {
-    theme: "OpenFork",
+    theme: "OpenFkr",
     themeType: "system",
     disableLineNumbers: false,
     overflow: "wrap",

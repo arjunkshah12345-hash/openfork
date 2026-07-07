@@ -43,9 +43,9 @@ import { migrate } from "./migrate"
 import { cleanupStoreFiles } from "./store-cleanup"
 
 const APP_NAMES: Record<string, string> = {
-  dev: "OpenFork Dev",
-  beta: "OpenFork Beta",
-  prod: "OpenFork",
+  dev: "OpenFkr Dev",
+  beta: "OpenFkr Beta",
+  prod: "OpenFkr",
 }
 const APP_IDS: Record<string, string> = {
   dev: "ai.openfork.desktop.dev",
@@ -129,7 +129,7 @@ const main = Effect.gen(function* () {
     process.env.XDG_STATE_HOME = join(root, "state")
     return root
   })()
-  app.setName(app.isPackaged ? APP_NAMES[CHANNEL] : "OpenFork Dev")
+  app.setName(app.isPackaged ? APP_NAMES[CHANNEL] : "OpenFkr Dev")
   app.setAppUserModelId(appId)
   app.setPath(
     "userData",

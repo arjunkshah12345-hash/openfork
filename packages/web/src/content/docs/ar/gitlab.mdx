@@ -1,33 +1,33 @@
 ---
 title: GitLab
-description: استخدم OpenFork في مشكلات GitLab وطلبات الدمج.
+description: استخدم OpenFkr في مشكلات GitLab وطلبات الدمج.
 ---
 
-يتكامل OpenFork مع سير عمل GitLab لديك عبر خط أنابيب GitLab CI/CD أو عبر GitLab Duo.
+يتكامل OpenFkr مع سير عمل GitLab لديك عبر خط أنابيب GitLab CI/CD أو عبر GitLab Duo.
 
-في كلتا الحالتين، سيعمل OpenFork على مشغّلات GitLab لديك.
+في كلتا الحالتين، سيعمل OpenFkr على مشغّلات GitLab لديك.
 
 ---
 
 ## GitLab CI
 
-يعمل OpenFork ضمن خط أنابيب GitLab عادي. يمكنك دمجه في الخط كمكوّن [CI](https://docs.gitlab.com/ee/ci/components/).
+يعمل OpenFkr ضمن خط أنابيب GitLab عادي. يمكنك دمجه في الخط كمكوّن [CI](https://docs.gitlab.com/ee/ci/components/).
 
-هنا نستخدم مكوّن CI/CD أنشأه المجتمع لـ OpenFork — [nagyv/gitlab-openfork](https://gitlab.com/nagyv/gitlab-openfork).
+هنا نستخدم مكوّن CI/CD أنشأه المجتمع لـ OpenFkr — [nagyv/gitlab-openfork](https://gitlab.com/nagyv/gitlab-openfork).
 
 ---
 
 ### الميزات
 
-- **استخدام إعدادات مخصّصة لكل مهمة**: يمكنك إعداد OpenFork باستخدام دليل إعدادات مخصّص، مثل `./config/#custom-directory`، لتفعيل الوظائف أو تعطيلها في كل تشغيل لـ OpenFork.
-- **إعداد بسيط**: يقوم مكوّن CI بإعداد OpenFork في الخلفية؛ كل ما عليك هو إنشاء إعدادات OpenFork والمطالبة (prompt) الأولية.
+- **استخدام إعدادات مخصّصة لكل مهمة**: يمكنك إعداد OpenFkr باستخدام دليل إعدادات مخصّص، مثل `./config/#custom-directory`، لتفعيل الوظائف أو تعطيلها في كل تشغيل لـ OpenFkr.
+- **إعداد بسيط**: يقوم مكوّن CI بإعداد OpenFkr في الخلفية؛ كل ما عليك هو إنشاء إعدادات OpenFkr والمطالبة (prompt) الأولية.
 - **مرن**: يدعم مكوّن CI عدة مُدخلات لتخصيص سلوكه.
 
 ---
 
 ### الإعداد
 
-1. احفظ JSON مصادقة OpenFork كمتغيرات بيئة CI من نوع File ضمن **Settings** > **CI/CD** > **Variables**. تأكد من تعيينها على "Masked and hidden".
+1. احفظ JSON مصادقة OpenFkr كمتغيرات بيئة CI من نوع File ضمن **Settings** > **CI/CD** > **Variables**. تأكد من تعيينها على "Masked and hidden".
 2. أضف ما يلي إلى ملف `.gitlab-ci.yml`.
 
    ```yaml title=".gitlab-ci.yml"
@@ -35,7 +35,7 @@ description: استخدم OpenFork في مشكلات GitLab وطلبات الد�
      - component: $CI_SERVER_FQDN/nagyv/gitlab-openfork/openfork@2
        inputs:
          config_dir: ${CI_PROJECT_DIR}/openfork-config
-         auth_json: $OPENFORK_AUTH_JSON # The variable name for your OpenFork authentication JSON
+         auth_json: $OPENFORK_AUTH_JSON # The variable name for your OpenFkr authentication JSON
          command: optional-custom-command
          message: "Your prompt here"
    ```
@@ -46,23 +46,23 @@ description: استخدم OpenFork في مشكلات GitLab وطلبات الد�
 
 ## GitLab Duo
 
-يتكامل OpenFork مع سير عمل GitLab لديك.
-اذكر `@openfork` في تعليق، وسينفّذ OpenFork المهام ضمن خط أنابيب GitLab CI لديك.
+يتكامل OpenFkr مع سير عمل GitLab لديك.
+اذكر `@openfork` في تعليق، وسينفّذ OpenFkr المهام ضمن خط أنابيب GitLab CI لديك.
 
 ---
 
 ### الميزات
 
-- **فرز المشكلات**: اطلب من OpenFork النظر في مشكلة وشرحها لك.
-- **الإصلاح والتنفيذ**: اطلب من OpenFork إصلاح مشكلة أو تنفيذ ميزة.
+- **فرز المشكلات**: اطلب من OpenFkr النظر في مشكلة وشرحها لك.
+- **الإصلاح والتنفيذ**: اطلب من OpenFkr إصلاح مشكلة أو تنفيذ ميزة.
   سيُنشئ فرعًا جديدًا ويرفع طلب دمج بالتغييرات.
-- **آمن**: يعمل OpenFork على مشغّلات GitLab لديك.
+- **آمن**: يعمل OpenFkr على مشغّلات GitLab لديك.
 
 ---
 
 ### الإعداد
 
-يعمل OpenFork ضمن خط أنابيب GitLab CI/CD لديك، وإليك ما ستحتاجه لإعداده:
+يعمل OpenFkr ضمن خط أنابيب GitLab CI/CD لديك، وإليك ما ستحتاجه لإعداده:
 
 :::tip
 اطّلع على [**وثائق GitLab**](https://docs.gitlab.com/user/duo_agent_platform/agent_assistant/) للحصول على تعليمات محدّثة.
@@ -91,7 +91,7 @@ description: استخدم OpenFork في مشكلات GitLab وطلبات الد�
       - apt-get install --yes glab
       - echo "Configuring glab"
       - echo $GITLAB_HOST
-      - echo "Creating OpenFork auth configuration"
+      - echo "Creating OpenFkr auth configuration"
       - mkdir --parents ~/.local/share/openfork
       - |
         cat > ~/.local/share/openfork/auth.json << EOF
@@ -104,10 +104,10 @@ description: استخدم OpenFork في مشكلات GitLab وطلبات الد�
         EOF
       - echo "Configuring git"
       - git config --global user.email "openfork@gitlab.com"
-      - git config --global user.name "OpenFork"
+      - git config --global user.name "OpenFkr"
       - echo "Testing glab"
       - glab issue list
-      - echo "Running OpenFork"
+      - echo "Running OpenFkr"
       - |
         openfork run "
         You are an AI assistant helping with GitLab operations.
@@ -158,7 +158,7 @@ description: استخدم OpenFork في مشكلات GitLab وطلبات الد�
 
 ### أمثلة
 
-فيما يلي بعض الأمثلة على كيفية استخدام OpenFork في GitLab.
+فيما يلي بعض الأمثلة على كيفية استخدام OpenFkr في GitLab.
 
 :::tip
 يمكنك ضبطه لاستخدام عبارة تشغيل مختلفة عن `@openfork`.
@@ -172,7 +172,7 @@ description: استخدم OpenFork في مشكلات GitLab وطلبات الد�
   @openfork explain this issue
   ```
 
-  سيقرأ OpenFork المشكلة ويرد بشرح واضح.
+  سيقرأ OpenFkr المشكلة ويرد بشرح واضح.
 
 - **إصلاح مشكلة**
 
@@ -182,7 +182,7 @@ description: استخدم OpenFork في مشكلات GitLab وطلبات الد�
   @openfork fix this
   ```
 
-  سيُنشئ OpenFork فرعًا جديدًا، وينفّذ التغييرات، ويفتح طلب دمج بالتغييرات.
+  سيُنشئ OpenFkr فرعًا جديدًا، وينفّذ التغييرات، ويفتح طلب دمج بالتغييرات.
 
 - **مراجعة طلبات الدمج**
 
@@ -192,4 +192,4 @@ description: استخدم OpenFork في مشكلات GitLab وطلبات الد�
   @openfork review this merge request
   ```
 
-  سيُراجع OpenFork طلب الدمج ويقدّم ملاحظات.
+  سيُراجع OpenFkr طلب الدمج ويقدّم ملاحظات.

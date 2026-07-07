@@ -17,8 +17,8 @@
 [span] https://
 [span] openfork.ai/install
 [span] | bash
-[h3] What is OpenFork?
-[p] OpenFork is an open source agent that helps you write code in your terminal, IDE, or desktop.
+[h3] What is OpenFkr?
+[p] OpenFkr is an open source agent that helps you write code in your terminal, IDE, or desktop.
 [span] [*]
 [strong] LSP enabled
 [div] Automatically loads the right LSPs for the LLM
@@ -49,7 +49,7 @@
 [strong] 900
 [p] contributors, and over
 [strong] 13,000
-[p] commits, OpenFork is used and trusted by over
+[p] commits, OpenFkr is used and trusted by over
 [strong] 7.5M
 [p] developers every month.
 [figure] Fig 1.
@@ -63,19 +63,19 @@
 [span] Monthly Devs
 [h3] Built for privacy first
 [span] [*]
-[p] OpenFork does not store any of your code or context data, so that it can operate in privacy sensitive environments.
+[p] OpenFkr does not store any of your code or context data, so that it can operate in privacy sensitive environments.
 [p] Learn more about
 [h3] FAQ
-[div] What is OpenFork?
-[div] How do I use OpenFork?
-[div] Do I need extra AI subscriptions to use OpenFork?
-[div] Can I use my existing AI subscriptions with OpenFork?
-[div] Can I only use OpenFork in the terminal?
-[div] How much does OpenFork cost?
+[div] What is OpenFkr?
+[div] How do I use OpenFkr?
+[div] Do I need extra AI subscriptions to use OpenFkr?
+[div] Can I use my existing AI subscriptions with OpenFkr?
+[div] Can I only use OpenFkr in the terminal?
+[div] How much does OpenFkr cost?
 [div] What about data and privacy?
-[div] Is OpenFork open source?
+[div] Is OpenFkr open source?
 [strong] Access reliable optimized models for coding agents
-[p] Zen gives you access to a handpicked set of AI models that OpenFork has tested and benchmarked specifically for coding agents. No need to worry about inconsistent performance and quality across providers, use validated models that work.
+[p] Zen gives you access to a handpicked set of AI models that OpenFkr has tested and benchmarked specifically for coding agents. No need to worry about inconsistent performance and quality across providers, use validated models that work.
 [span] Learn about Zen
 [h3] Be the first to know when we release new products
 [p] Join the waitlist for early access.

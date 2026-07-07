@@ -1,14 +1,14 @@
 ---
 title: Windows (WSL)
-description: Kjør OpenFork på Windows med WSL for best opplevelse.
+description: Kjør OpenFkr på Windows med WSL for best opplevelse.
 ---
 
 import { Steps } from "@astrojs/starlight/components"
 
-Selv om OpenFork kan kjøre direkte på Windows, anbefaler vi å bruke [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/en-us/windows/wsl/install) for best mulig opplevelse. WSL gir et Linux-miljø som fungerer godt med funksjonene i OpenFork.
+Selv om OpenFkr kan kjøre direkte på Windows, anbefaler vi å bruke [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/en-us/windows/wsl/install) for best mulig opplevelse. WSL gir et Linux-miljø som fungerer godt med funksjonene i OpenFkr.
 
 :::tip[Hvorfor WSL?]
-WSL gir bedre filsystemytelse, full terminalstøtte og kompatibilitet med utviklingsverktøyene OpenFork er avhengig av.
+WSL gir bedre filsystemytelse, full terminalstøtte og kompatibilitet med utviklingsverktøyene OpenFkr er avhengig av.
 :::
 
 ---
@@ -21,17 +21,17 @@ WSL gir bedre filsystemytelse, full terminalstøtte og kompatibilitet med utvikl
 
    Hvis du ikke har gjort det ennå, [installer WSL](https://learn.microsoft.com/en-us/windows/wsl/install) med den offisielle guiden fra Microsoft.
 
-2. **Installer OpenFork i WSL**
+2. **Installer OpenFkr i WSL**
 
-   Når WSL er satt opp, åpner du WSL-terminalen og installerer OpenFork med en av [installasjonsmetodene](/docs/).
+   Når WSL er satt opp, åpner du WSL-terminalen og installerer OpenFkr med en av [installasjonsmetodene](/docs/).
 
    ```bash
    curl -fsSL https://open-fork.vercel.app/install | bash
    ```
 
-3. **Bruk OpenFork fra WSL**
+3. **Bruk OpenFkr fra WSL**
 
-   Gå til prosjektmappen din (Windows-filer er tilgjengelige via `/mnt/c/`, `/mnt/d/` osv.) og kjør OpenFork.
+   Gå til prosjektmappen din (Windows-filer er tilgjengelige via `/mnt/c/`, `/mnt/d/` osv.) og kjør OpenFkr.
 
    ```bash
    cd /mnt/c/Users/YourName/project
@@ -44,7 +44,7 @@ WSL gir bedre filsystemytelse, full terminalstøtte og kompatibilitet med utvikl
 
 ## Skrivebordsapp + WSL-server
 
-Hvis du foretrekker OpenFork-skrivebordsappen, men vil kjøre serveren i WSL:
+Hvis du foretrekker OpenFkr-skrivebordsappen, men vil kjøre serveren i WSL:
 
 1. **Start serveren i WSL** med `--hostname 0.0.0.0` for å tillate eksterne tilkoblinger:
 
@@ -79,7 +79,7 @@ For best web-opplevelse på Windows:
    openfork web --hostname 0.0.0.0
    ```
 
-2. **Åpne i Windows-nettleseren** på `http://localhost:<port>` (OpenFork skriver ut URL-en)
+2. **Åpne i Windows-nettleseren** på `http://localhost:<port>` (OpenFkr skriver ut URL-en)
 
 Når du kjører `openfork web` fra WSL, får du riktig filsystemtilgang og terminalintegrasjon, samtidig som det er tilgjengelig fra Windows-nettleseren din.
 
@@ -101,13 +101,13 @@ openfork
 ```
 
 :::tip
-For en jevnere opplevelse kan du klone/kopiere repoet ditt inn i WSL-filsystemet (for eksempel under `~/code/`) og kjøre OpenFork der.
+For en jevnere opplevelse kan du klone/kopiere repoet ditt inn i WSL-filsystemet (for eksempel under `~/code/`) og kjøre OpenFkr der.
 :::
 
 ---
 
 ## Tips
 
-- Kjør OpenFork i WSL for prosjekter lagret på Windows-stasjoner: filtilgang fungerer smidig
-- Bruk [WSL-utvidelsen i VS Code](https://code.visualstudio.com/docs/remote/wsl) sammen med OpenFork for en integrert utviklingsflyt
-- OpenFork-konfigurasjon og sesjoner lagres i WSL-miljøet på `~/.local/share/openfork/`
+- Kjør OpenFkr i WSL for prosjekter lagret på Windows-stasjoner: filtilgang fungerer smidig
+- Bruk [WSL-utvidelsen i VS Code](https://code.visualstudio.com/docs/remote/wsl) sammen med OpenFkr for en integrert utviklingsflyt
+- OpenFkr-konfigurasjon og sesjoner lagres i WSL-miljøet på `~/.local/share/openfork/`

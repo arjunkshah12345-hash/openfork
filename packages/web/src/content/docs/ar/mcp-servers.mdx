@@ -3,7 +3,7 @@ title: خوادم MCP
 description: أضف أدوات MCP محلية وبعيدة.
 ---
 
-يمكنك إضافة أدوات خارجية إلى OpenFork باستخدام _Model Context Protocol_، أو MCP. يدعم OpenFork خوادم محلية وبعيدة.
+يمكنك إضافة أدوات خارجية إلى OpenFkr باستخدام _Model Context Protocol_، أو MCP. يدعم OpenFkr خوادم محلية وبعيدة.
 
 بعد إضافتها، تصبح أدوات MCP متاحة تلقائيا للـ LLM إلى جانب الأدوات المضمنة.
 
@@ -23,7 +23,7 @@ description: أضف أدوات MCP محلية وبعيدة.
 
 ## التمكين
 
-يمكنك تعريف خوادم MCP في [إعدادات OpenFork](https://open-fork.vercel.app/docs/config/) ضمن `mcp`. أضف كل خادم MCP باسم فريد. ويمكنك الإشارة إلى ذلك الخادم بالاسم عند توجيه الطلب إلى الـ LLM.
+يمكنك تعريف خوادم MCP في [إعدادات OpenFkr](https://open-fork.vercel.app/docs/config/) ضمن `mcp`. أضف كل خادم MCP باسم فريد. ويمكنك الإشارة إلى ذلك الخادم بالاسم عند توجيه الطلب إلى الـ LLM.
 
 ```jsonc title="openfork.jsonc" {6}
 {
@@ -165,7 +165,7 @@ use the mcp_everything tool to add the number 3 and 4
 
 ## OAuth
 
-يتولى OpenFork تلقائيا معالجة مصادقة OAuth لخوادم MCP البعيدة. عندما يتطلب خادم ما المصادقة، سيقوم OpenFork بما يلي:
+يتولى OpenFkr تلقائيا معالجة مصادقة OAuth لخوادم MCP البعيدة. عندما يتطلب خادم ما المصادقة، سيقوم OpenFkr بما يلي:
 
 1. اكتشاف استجابة 401 وبدء تدفق OAuth
 2. استخدام **Dynamic Client Registration (RFC 7591)** إذا كان الخادم يدعمه
@@ -189,7 +189,7 @@ use the mcp_everything tool to add the number 3 and 4
 }
 ```
 
-إذا كان الخادم يتطلب المصادقة، فسيطلب منك OpenFork المصادقة عند أول محاولة لاستخدامه. وإذا لم يحدث ذلك، يمكنك [تشغيل التدفق يدويا](#authenticating) باستخدام `openfork mcp auth <server-name>`.
+إذا كان الخادم يتطلب المصادقة، فسيطلب منك OpenFkr المصادقة عند أول محاولة لاستخدامه. وإذا لم يحدث ذلك، يمكنك [تشغيل التدفق يدويا](#authenticating) باستخدام `openfork mcp auth <server-name>`.
 
 ---
 
@@ -238,7 +238,7 @@ openfork mcp list
 openfork mcp logout my-oauth-server
 ```
 
-سيفتح أمر `mcp auth` متصفحك للتفويض. بعد إكمال التفويض، سيخزّن OpenFork الرموز بشكل آمن في `~/.local/share/openfork/mcp-auth.json`.
+سيفتح أمر `mcp auth` متصفحك للتفويض. بعد إكمال التفويض، سيخزّن OpenFkr الرموز بشكل آمن في `~/.local/share/openfork/mcp-auth.json`.
 
 ---
 
@@ -291,7 +291,7 @@ openfork mcp debug my-oauth-server
 
 ## الإدارة
 
-تتوفر خوادم MCP لديك كأدوات داخل OpenFork إلى جانب الأدوات المضمنة. لذا يمكنك إدارتها عبر إعدادات OpenFork مثل أي أداة أخرى.
+تتوفر خوادم MCP لديك كأدوات داخل OpenFkr إلى جانب الأدوات المضمنة. لذا يمكنك إدارتها عبر إعدادات OpenFkr مثل أي أداة أخرى.
 
 ---
 
@@ -423,7 +423,7 @@ openfork mcp debug my-oauth-server
 openfork mcp auth sentry
 ```
 
-سيؤدي ذلك إلى فتح نافذة متصفح لإكمال تدفق OAuth وربط OpenFork بحساب Sentry الخاص بك.
+سيؤدي ذلك إلى فتح نافذة متصفح لإكمال تدفق OAuth وربط OpenFkr بحساب Sentry الخاص بك.
 
 بعد المصادقة، يمكنك استخدام أدوات Sentry في طلباتك للاستعلام عن القضايا والمشاريع وبيانات الأخطاء.
 

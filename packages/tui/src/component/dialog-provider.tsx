@@ -379,7 +379,7 @@ function ApiMethod(props: ApiMethodProps) {
           openfork: (
             <box gap={1}>
               <text fg={theme.textMuted}>
-                OpenFork Zen gives you access to all the best coding models at the cheapest prices with a single API
+                OpenFkr Zen gives you access to all the best coding models at the cheapest prices with a single API
                 key.
               </text>
               <text fg={theme.text}>
@@ -390,11 +390,11 @@ function ApiMethod(props: ApiMethodProps) {
           "openfork-go": (
             <box gap={1}>
               <text fg={theme.textMuted}>
-                OpenFork Go is a $10 per month subscription that provides reliable access to popular open coding models
+                OpenFkr Go is a $10 per month subscription that provides reliable access to popular open coding models
                 with generous usage limits.
               </text>
               <text fg={theme.text}>
-                Go to <span style={{ fg: theme.primary }}>https://open-fork.vercel.app/go</span> and enable OpenFork Go
+                Go to <span style={{ fg: theme.primary }}>https://open-fork.vercel.app/go</span> and enable OpenFkr Go
               </text>
             </box>
           ),

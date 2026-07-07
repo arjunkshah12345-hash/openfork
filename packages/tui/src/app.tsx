@@ -473,14 +473,14 @@ function App(props: { onSnapshot?: () => Promise<string[]>; pluginHost: TuiPlugi
     if (!terminalTitleEnabled() || Flag.OPENFORK_DISABLE_TERMINAL_TITLE) return
 
     if (route.data.type === "home") {
-      renderer.setTerminalTitle("OpenFork")
+      renderer.setTerminalTitle("OpenFkr")
       return
     }
 
     if (route.data.type === "session") {
       const session = sync.session.get(route.data.sessionID)
       if (!session || isDefaultTitle(session.title)) {
-        renderer.setTerminalTitle("OpenFork")
+        renderer.setTerminalTitle("OpenFkr")
         return
       }
 
@@ -843,7 +843,7 @@ function App(props: { onSnapshot?: () => Promise<string[]>; pluginHost: TuiPlugi
           toast.show({
             variant: "info",
             title: "Attach Remote",
-            message: "Run: openfork attach <url>\n\nConnect to a remote OpenFork server.",
+            message: "Run: openfork attach <url>\n\nConnect to a remote OpenFkr server.",
             duration: 6000,
           })
           dialog.clear()
@@ -947,7 +947,7 @@ function App(props: { onSnapshot?: () => Promise<string[]>; pluginHost: TuiPlugi
       },
       {
         name: "uninstall.app",
-        title: "Uninstall OpenFork",
+        title: "Uninstall OpenFkr",
         category: "System",
         slashName: "uninstall",
         slashAliases: ["remove", "delete"],
@@ -955,7 +955,7 @@ function App(props: { onSnapshot?: () => Promise<string[]>; pluginHost: TuiPlugi
           toast.show({
             variant: "warning",
             title: "Uninstall",
-            message: "Run: openfork uninstall\n\nThis will remove OpenFork from your system.",
+            message: "Run: openfork uninstall\n\nThis will remove OpenFkr from your system.",
             duration: 6000,
           })
           dialog.clear()
@@ -971,7 +971,7 @@ function App(props: { onSnapshot?: () => Promise<string[]>; pluginHost: TuiPlugi
           toast.show({
             variant: "info",
             title: "Console Account",
-            message: "Run: openfork console login | logout | switch | orgs | open\nManage your OpenFork console account.",
+            message: "Run: openfork console login | logout | switch | orgs | open\nManage your OpenFkr console account.",
             duration: 6000,
           })
           dialog.clear()
@@ -1434,7 +1434,7 @@ function App(props: { onSnapshot?: () => Promise<string[]>; pluginHost: TuiPlugi
     await DialogAlert.show(
       dialog,
       "Update Complete",
-      `Successfully updated to OpenFork v${result.data.version}. Please restart the application.`,
+      `Successfully updated to OpenFkr v${result.data.version}. Please restart the application.`,
     )
 
     void exit()

@@ -18,7 +18,7 @@ export async function spawnWslSidecar(
   opts: { onLine?: (line: WslCommandLine) => void; healthTimeoutMs?: number } = {},
 ): Promise<WslSidecar> {
   const openfork = await resolveWslOpencode(distro)
-  if (!openfork) throw new Error(`OpenFork is not installed in ${distro}`)
+  if (!openfork) throw new Error(`OpenFkr is not installed in ${distro}`)
 
   const port = await allocatePort()
   const password = randomUUID()

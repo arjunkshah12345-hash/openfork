@@ -1,33 +1,33 @@
 ---
 title: GitLab
-description: GitLab の問題とマージリクエストで OpenFork を使用します。
+description: GitLab の問題とマージリクエストで OpenFkr を使用します。
 ---
 
-OpenFork は、GitLab CI/CD パイプラインまたは GitLab Duo を通じて GitLab ワークフローと統合します。
+OpenFkr は、GitLab CI/CD パイプラインまたは GitLab Duo を通じて GitLab ワークフローと統合します。
 
-どちらの場合も、OpenFork は GitLab ランナー上で実行されます。
+どちらの場合も、OpenFkr は GitLab ランナー上で実行されます。
 
 ---
 
 ## GitLab CI
 
-OpenFork は通常の GitLab パイプラインで動作します。 [CI コンポーネント](https://docs.gitlab.com/ee/ci/components/) としてパイプラインに組み込むことができます。
+OpenFkr は通常の GitLab パイプラインで動作します。 [CI コンポーネント](https://docs.gitlab.com/ee/ci/components/) としてパイプラインに組み込むことができます。
 
-ここでは、コミュニティが作成した OpenFork 用の CI/CD コンポーネント — [nagyv/gitlab-openfork](https://gitlab.com/nagyv/gitlab-openfork).
+ここでは、コミュニティが作成した OpenFkr 用の CI/CD コンポーネント — [nagyv/gitlab-openfork](https://gitlab.com/nagyv/gitlab-openfork).
 
 ---
 
 ### 機能
 
-- **ジョブごとにカスタム設定を使用する**: カスタム設定ディレクトリ (`./config/#custom-directory` など) を使用して OpenFork を構成し、OpenFork の呼び出しごとに機能を有効または無効にします。
-- **最小限のセットアップ**: CI コンポーネントはバックグラウンドで OpenFork をセットアップします。必要なのは、OpenFork 設定と初期プロンプトを作成することだけです。
+- **ジョブごとにカスタム設定を使用する**: カスタム設定ディレクトリ (`./config/#custom-directory` など) を使用して OpenFkr を構成し、OpenFkr の呼び出しごとに機能を有効または無効にします。
+- **最小限のセットアップ**: CI コンポーネントはバックグラウンドで OpenFkr をセットアップします。必要なのは、OpenFkr 設定と初期プロンプトを作成することだけです。
 - **柔軟性**: CI コンポーネントは、動作をカスタマイズするための複数の入力をサポートしています。
 
 ---
 
 ### 設定
 
-1. OpenFork 認証 JSON をファイルタイプ CI 環境変数として [**設定**] > [**CI/CD**] > [**変数**] に保存します。必ず「マスクして非表示」としてマークしてください。
+1. OpenFkr 認証 JSON をファイルタイプ CI 環境変数として [**設定**] > [**CI/CD**] > [**変数**] に保存します。必ず「マスクして非表示」としてマークしてください。
 2. 以下を `.gitlab-ci.yml` ファイルに追加します。
 
    ```yaml title=".gitlab-ci.yml"
@@ -35,7 +35,7 @@ OpenFork は通常の GitLab パイプラインで動作します。 [CI コン�
      - component: $CI_SERVER_FQDN/nagyv/gitlab-openfork/openfork@2
        inputs:
          config_dir: ${CI_PROJECT_DIR}/openfork-config
-         auth_json: $OPENFORK_AUTH_JSON # The variable name for your OpenFork authentication JSON
+         auth_json: $OPENFORK_AUTH_JSON # The variable name for your OpenFkr authentication JSON
          command: optional-custom-command
          message: "Your prompt here"
    ```
@@ -46,23 +46,23 @@ OpenFork は通常の GitLab パイプラインで動作します。 [CI コン�
 
 ## GitLab Duo
 
-OpenFork は GitLab ワークフローと統合します。
-コメントで `@openfork` に言及すると、OpenFork が GitLab CI パイプライン内でタスクを実行します。
+OpenFkr は GitLab ワークフローと統合します。
+コメントで `@openfork` に言及すると、OpenFkr が GitLab CI パイプライン内でタスクを実行します。
 
 ---
 
 ### 機能
 
-- **問題のトリアージ**: OpenFork に問題を調べて説明してもらいます。
-- **修正と実装**: OpenFork に問題の修正または機能の実装を依頼します。
+- **問題のトリアージ**: OpenFkr に問題を調べて説明してもらいます。
+- **修正と実装**: OpenFkr に問題の修正または機能の実装を依頼します。
   新しいブランチを作成し、変更を加えたマージリクエストを発行します。
-- **安全**: OpenFork は GitLab ランナー上で実行されます。
+- **安全**: OpenFkr は GitLab ランナー上で実行されます。
 
 ---
 
 ### 設定
 
-OpenFork は GitLab CI/CD パイプラインで実行されます。セットアップするには次のものが必要です。
+OpenFkr は GitLab CI/CD パイプラインで実行されます。セットアップするには次のものが必要です。
 
 :::tip
 最新の手順については、[**GitLab ドキュメント**](https://docs.gitlab.com/user/duo_agent_platform/agent_assistant/) を参照してください。
@@ -91,7 +91,7 @@ OpenFork は GitLab CI/CD パイプラインで実行されます。セットア
       - apt-get install --yes glab
       - echo "Configuring glab"
       - echo $GITLAB_HOST
-      - echo "Creating OpenFork auth configuration"
+      - echo "Creating OpenFkr auth configuration"
       - mkdir --parents ~/.local/share/openfork
       - |
         cat > ~/.local/share/openfork/auth.json << EOF
@@ -104,10 +104,10 @@ OpenFork は GitLab CI/CD パイプラインで実行されます。セットア
         EOF
       - echo "Configuring git"
       - git config --global user.email "openfork@gitlab.com"
-      - git config --global user.name "OpenFork"
+      - git config --global user.name "OpenFkr"
       - echo "Testing glab"
       - glab issue list
-      - echo "Running OpenFork"
+      - echo "Running OpenFkr"
       - |
         openfork run "
         You are an AI assistant helping with GitLab operations.
@@ -158,7 +158,7 @@ OpenFork は GitLab CI/CD パイプラインで実行されます。セットア
 
 ### 例
 
-GitLab で OpenFork を使用する方法の例をいくつか示します。
+GitLab で OpenFkr を使用する方法の例をいくつか示します。
 
 :::tip
 `@openfork` とは異なるトリガーフレーズを使用するように設定できます。
@@ -172,7 +172,7 @@ GitLab で OpenFork を使用する方法の例をいくつか示します。
   @openfork explain this issue
 ```
 
-OpenFork は問題を読み、明確な説明を返信します。
+OpenFkr は問題を読み、明確な説明を返信します。
 
 - **問題を修正**
 
@@ -182,7 +182,7 @@ GitLab の問題では、次のように言います。
   @openfork fix this
 ```
 
-OpenFork は新しいブランチを作成し、変更を実装し、変更を含むマージリクエストを開きます。
+OpenFkr は新しいブランチを作成し、変更を実装し、変更を含むマージリクエストを開きます。
 
 - **マージリクエストを確認する**
 
@@ -192,4 +192,4 @@ GitLab マージリクエストに次のコメントを残してください。
   @openfork review this merge request
 ```
 
-OpenFork はマージリクエストをレビューし、フィードバックを提供します。
+OpenFkr はマージリクエストをレビューし、フィードバックを提供します。

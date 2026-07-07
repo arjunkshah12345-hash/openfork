@@ -1,15 +1,15 @@
 ---
 title: Formateri
-description: OpenFork koristi formatere specifične za jezik.
+description: OpenFkr koristi formatere specifične za jezik.
 ---
 
-OpenFork automatski formatira datoteke nakon što su napisane ili uređene pomoću formatera specifičnih za jezik. Ovo osigurava da kod koji se generira prati stilove koda vašeg projekta.
+OpenFkr automatski formatira datoteke nakon što su napisane ili uređene pomoću formatera specifičnih za jezik. Ovo osigurava da kod koji se generira prati stilove koda vašeg projekta.
 
 ---
 
 ## Ugrađeni
 
-OpenFork dolazi sa nekoliko ugrađenih formatera za popularne jezike i okvire. Ispod je lista formatera, podržanih ekstenzija datoteka i naredbi ili opcija konfiguracije koje su mu potrebne.
+OpenFkr dolazi sa nekoliko ugrađenih formatera za popularne jezike i okvire. Ispod je lista formatera, podržanih ekstenzija datoteka i naredbi ili opcija konfiguracije koje su mu potrebne.
 | Formatter | Ekstenzije | Zahtjevi
 |-------------------- | -------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
 | gofmt | .go | `gofmt` komanda dostupna |
@@ -35,13 +35,13 @@ OpenFork dolazi sa nekoliko ugrađenih formatera za popularne jezike i okvire. I
 | shfmt | .sh, .bash | `shfmt` komanda dostupna |
 | pint | .php | `laravel/pint` zavisnost u `composer.json` || oxfmt (Eksperimentalno) | .js, .jsx, .ts, .tsx | `oxfmt` zavisnost u `package.json` i [eksperimentalna env varijabla flag](/docs/cli/#experimental) |
 | ormolu | .hs | `ormolu` komanda dostupna |
-Dakle, ako vaš projekat ima `prettier` u vašem `package.json`, OpenFork će ga automatski koristiti.
+Dakle, ako vaš projekat ima `prettier` u vašem `package.json`, OpenFkr će ga automatski koristiti.
 
 ---
 
 ## Kako radi
 
-Kada OpenFork piše ili uređuje datoteku, on:
+Kada OpenFkr piše ili uređuje datoteku, on:
 
 1. Provjerava ekstenziju datoteke prema svim omogućenim formaterima.
 2. Pokreće odgovarajuću naredbu za formatiranje na datoteci.
@@ -52,7 +52,7 @@ Kada OpenFork piše ili uređuje datoteku, on:
 
 ## Konfiguracija
 
-Možete prilagoditi formatere kroz `formatter` odjeljak u vašoj OpenFork konfiguraciji.
+Možete prilagoditi formatere kroz `formatter` odjeljak u vašoj OpenFkr konfiguraciji.
 
 ```json title="openfork.jsonc"
 {

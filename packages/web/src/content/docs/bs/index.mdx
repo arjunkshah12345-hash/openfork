@@ -1,21 +1,21 @@
 ---
 title: Uvod
-description: Započnite sa OpenFork.
+description: Započnite sa OpenFkr.
 ---
 
 import { Tabs, TabItem } from "@astrojs/starlight/components"
 import config from "../../../../config.mjs"
 export const console = config.console
 
-[**OpenFork**](/) je AI agent za kodiranje otvorenog koda. Dostupan je kao interfejs baziran na terminalu, desktop aplikacija ili IDE ekstenzija.
-![OpenFork TUI sa openfork temom](../../../assets/lander/screenshot.png)
+[**OpenFkr**](/) je AI agent za kodiranje otvorenog koda. Dostupan je kao interfejs baziran na terminalu, desktop aplikacija ili IDE ekstenzija.
+![OpenFkr TUI sa openfork temom](../../../assets/lander/screenshot.png)
 Hajde da počnemo.
 
 ---
 
 #### Preduvjeti
 
-Da biste koristili OpenFork u svom terminalu, trebat će vam:
+Da biste koristili OpenFkr u svom terminalu, trebat će vam:
 
 1. Moderan emulator terminala kao što su:
    - [WezTerm](https://wezterm.org), više platformi
@@ -28,7 +28,7 @@ Da biste koristili OpenFork u svom terminalu, trebat će vam:
 
 ## Instalacija
 
-Najlakši način za instaliranje OpenFork je putem instalacijske skripte.
+Najlakši način za instaliranje OpenFkr je putem instalacijske skripte.
 
 ```bash
 curl -fsSL https://open-fork.vercel.app/install | bash
@@ -76,7 +76,7 @@ Također ga možete instalirati pomoću sljedećih naredbi:
   brew install anomalyco/tap/openfork
 ```
 
-> Preporučujemo korištenje OpenFork tap za najnovija izdanja. Službenu formulu `brew install openfork` održava Homebrew tim i ažurira se rjeđe.
+> Preporučujemo korištenje OpenFkr tap za najnovija izdanja. Službenu formulu `brew install openfork` održava Homebrew tim i ažurira se rjeđe.
 
 - **Korištenje Parua na Arch Linuxu**
 
@@ -88,7 +88,7 @@ Također ga možete instalirati pomoću sljedećih naredbi:
 #### Windows
 
 :::tip[Preporučeno: Koristite WSL]
-Za najbolje iskustvo na Windows-u preporučujemo korištenje [Windows Subsystem for Linux (WSL)](/docs/windows-wsl). Pruža bolje performanse i potpunu kompatibilnost sa OpenFork funkcijama.
+Za najbolje iskustvo na Windows-u preporučujemo korištenje [Windows Subsystem for Linux (WSL)](/docs/windows-wsl). Pruža bolje performanse i potpunu kompatibilnost sa OpenFkr funkcijama.
 :::
 
 - **Korištenje Chocolatey-a**
@@ -121,16 +121,16 @@ Za najbolje iskustvo na Windows-u preporučujemo korištenje [Windows Subsystem 
   docker run -it --rm registry.gitlab.com/arjunkshah/openfork-fork/openfork
 ```
 
-Podrška za instaliranje OpenFork na Windows koristeći Bun je trenutno u toku.
+Podrška za instaliranje OpenFkr na Windows koristeći Bun je trenutno u toku.
 Također možete preuzeti binarnu datoteku iz [Releases](https://gitlab.com/arjunkshah/openfork-fork/-/releases).
 
 ---
 
 ## Konfiguracija
 
-Uz OpenFork možete koristiti bilo kojeg LLM provajdera tako što ćete konfigurirati njihove API ključeve.
-Ako ste tek počeli koristiti LLM provajdere, preporučujemo korištenje [OpenFork Zen](/docs/zen).
-To je kurirana lista modela koji su testirani i verifikovani od strane OpenFork tima.
+Uz OpenFkr možete koristiti bilo kojeg LLM provajdera tako što ćete konfigurirati njihove API ključeve.
+Ako ste tek počeli koristiti LLM provajdere, preporučujemo korištenje [OpenFkr Zen](/docs/zen).
+To je kurirana lista modela koji su testirani i verifikovani od strane OpenFkr tima.
 
 1. Pokrenite naredbu `/connect` u TUI-u, odaberite openfork i idite na [open-fork.vercel.app/auth](https://open-fork.vercel.app/auth).
 
@@ -160,36 +160,36 @@ Sada kada ste konfigurisali provajdera, možete se kretati do projekta na kojem 
 cd /path/to/project
 ```
 
-I pokrenite OpenFork.
+I pokrenite OpenFkr.
 
 ```bash
 openfork
 ```
 
-Zatim inicijalizirajte OpenFork za projekat pokretanjem sljedeće naredbe.
+Zatim inicijalizirajte OpenFkr za projekat pokretanjem sljedeće naredbe.
 
 ```bash frame="none"
 /init
 ```
 
-Ovo će omogućiti OpenFork da analizira vaš projekat i kreira `AGENTS.md` fajl u korijenu projekta.
+Ovo će omogućiti OpenFkr da analizira vaš projekat i kreira `AGENTS.md` fajl u korijenu projekta.
 :::tip
 Trebali biste komitovati datoteku `AGENTS.md` vašeg projekta u Git.
 :::
-Ovo pomaže OpenFork da razumije strukturu projekta i obrasce kodiranja koji se koriste.
+Ovo pomaže OpenFkr da razumije strukturu projekta i obrasce kodiranja koji se koriste.
 
 ---
 
 ## Korištenje
 
-Sada ste spremni da koristite OpenFork za rad na svom projektu. Slobodno pitajte bilo šta!
+Sada ste spremni da koristite OpenFkr za rad na svom projektu. Slobodno pitajte bilo šta!
 Ako ste novi u korištenju agenta za AI kodiranje, evo nekoliko primjera koji bi mogli pomoći.
 
 ---
 
 ### Postavljanje pitanja
 
-Možete zamoliti OpenFork da vam objasni kodnu bazu.
+Možete zamoliti OpenFkr da vam objasni kodnu bazu.
 :::tip
 Koristite tipku `@` za nejasnu pretragu datoteka u projektu.
 :::
@@ -204,10 +204,10 @@ Ovo je korisno ako postoji dio kodne baze na kojem niste radili.
 
 ### Dodavanje funkcija
 
-Možete zamoliti OpenFork da vašem projektu doda nove funkcije. Iako preporučujemo da ga prvo zamolite da napravi plan.
+Možete zamoliti OpenFkr da vašem projektu doda nove funkcije. Iako preporučujemo da ga prvo zamolite da napravi plan.
 
 1. **Kreirajte plan**
-   OpenFork ima _Plan mod_ koji onemogućuje njegovu sposobnost da pravi promjene i umjesto toga predlaže _kako_ će implementirati ovu funkciju.
+   OpenFkr ima _Plan mod_ koji onemogućuje njegovu sposobnost da pravi promjene i umjesto toga predlaže _kako_ će implementirati ovu funkciju.
    Prebacite se na njega pomoću tipke **Tab**. Vidjet ćete indikator za ovo u donjem desnom uglu.
 
 ```bash frame="none" title="Switch to Plan mode"
@@ -222,9 +222,9 @@ Hajde sada da opišemo šta želimo da uradi.
     From this screen, the user can undelete a note or permanently delete it.
 ```
 
-Želite da date OpenFork dovoljno detalja da razumije šta želite. Pomaže da razgovarate s njim kao da razgovarate sa mlađim programerom u svom timu.
+Želite da date OpenFkr dovoljno detalja da razumije šta želite. Pomaže da razgovarate s njim kao da razgovarate sa mlađim programerom u svom timu.
 :::tip
-Dajte OpenFork dosta konteksta i primjera koji će mu pomoći da razumije šta vi želite.
+Dajte OpenFkr dosta konteksta i primjera koji će mu pomoći da razumije šta vi želite.
 :::
 
 2. **Ponovite plan**
@@ -238,7 +238,7 @@ Dajte OpenFork dosta konteksta i primjera koji će mu pomoći da razumije šta v
 :::tip
 Prevucite i ispustite slike u terminal da biste ih dodali u prompt.
 :::
-OpenFork može skenirati sve slike koje mu date i dodati ih u prompt. Možete to učiniti povlačenjem i ispuštanjem slike u terminal.
+OpenFkr može skenirati sve slike koje mu date i dodati ih u prompt. Možete to učiniti povlačenjem i ispuštanjem slike u terminal.
 
 3. **Izgradite funkciju**
    Kada se osjećate ugodno s planom, vratite se na _Build mode_ ponovnim pritiskom na taster **Tab**.
@@ -257,7 +257,7 @@ I tražeći od njega da napravi promjene.
 
 ### Pravljenje izmjena
 
-Za jednostavnije promjene, možete zamoliti OpenFork da ga direktno izgradi bez potrebe da prvo pregledate plan.
+Za jednostavnije promjene, možete zamoliti OpenFkr da ga direktno izgradi bez potrebe da prvo pregledate plan.
 
 ```txt frame="none" "@packages/functions/src/settings.ts" "@packages/functions/src/notes.ts"
 We need to add authentication to the /settings route. Take a look at how this is
@@ -265,13 +265,13 @@ handled in the /notes route in @packages/functions/src/notes.ts and implement
 the same logic in @packages/functions/src/settings.ts
 ```
 
-Želite da budete sigurni da ste pružili dobru količinu detalja kako bi OpenFork napravio ispravne promjene.
+Želite da budete sigurni da ste pružili dobru količinu detalja kako bi OpenFkr napravio ispravne promjene.
 
 ---
 
 ### Poništavanje izmjena
 
-Recimo da tražite od OpenFork da izvrši neke promjene.
+Recimo da tražite od OpenFkr da izvrši neke promjene.
 
 ```txt frame="none" "@packages/functions/src/api/index.ts"
 Can you refactor the function in @packages/functions/src/api/index.ts?
@@ -283,13 +283,13 @@ Ali shvatate da to nije ono što ste željeli. Možete **poništiti** promjene k
 /undo
 ```
 
-OpenFork će sada poništiti promjene koje ste napravili i ponovo prikazati vašu originalnu poruku.
+OpenFkr će sada poništiti promjene koje ste napravili i ponovo prikazati vašu originalnu poruku.
 
 ```txt frame="none" "@packages/functions/src/api/index.ts"
 Can you refactor the function in @packages/functions/src/api/index.ts?
 ```
 
-Odavde možete podesiti prompt i zamoliti OpenFork da pokuša ponovo.
+Odavde možete podesiti prompt i zamoliti OpenFkr da pokuša ponovo.
 :::tip
 Možete pokrenuti `/undo` više puta da poništite više promjena.
 :::
@@ -303,7 +303,7 @@ Ili **možete ponoviti** promjene koristeći naredbu `/redo`.
 
 ## Dijeljenje
 
-Razgovore koje imate sa OpenFork možete [dijeliti sa vašim timom](/docs/share).
+Razgovore koje imate sa OpenFkr možete [dijeliti sa vašim timom](/docs/share).
 
 ```bash frame="none"
 /share
@@ -313,11 +313,11 @@ Ovo će kreirati vezu do trenutnog razgovora i kopirati je u međuspremnik.
 :::note
 Razgovori se ne dijele prema zadanim postavkama.
 :::
-Evo [primjer razgovora](https://open-fork.vercel.app/s/4XP1fce5) sa OpenFork.
+Evo [primjer razgovora](https://open-fork.vercel.app/s/4XP1fce5) sa OpenFkr.
 
 ---
 
 ## Prilagođavanje
 
-I to je to! Sada ste profesionalac u korištenju OpenFork.
-Da biste to učinili svojim, preporučujemo [odabir teme](/docs/themes), [prilagođavanje povezivanja tipki](/docs/keybinds), [konfiguriranje formatera koda](/docs/formatters), [kreiranje prilagođenih komandi](/docs/commands), ili igranje sa [OpenFork config](/docs/config).
+I to je to! Sada ste profesionalac u korištenju OpenFkr.
+Da biste to učinili svojim, preporučujemo [odabir teme](/docs/themes), [prilagođavanje povezivanja tipki](/docs/keybinds), [konfiguriranje formatera koda](/docs/formatters), [kreiranje prilagođenih komandi](/docs/commands), ili igranje sa [OpenFkr config](/docs/config).

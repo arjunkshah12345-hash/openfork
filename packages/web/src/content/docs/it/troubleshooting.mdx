@@ -3,7 +3,7 @@ title: Risoluzione dei problemi
 description: Problemi comuni e come risolverli.
 ---
 
-Per diagnosticare problemi con OpenFork, inizia controllando i log e i dati locali che salva su disco.
+Per diagnosticare problemi con OpenFkr, inizia controllando i log e i dati locali che salva su disco.
 
 ---
 
@@ -39,13 +39,13 @@ Questa directory contiene:
 
 ## App desktop
 
-OpenFork Desktop esegue in background un server locale di OpenFork (il sidecar `openfork-cli`). La maggior parte dei problemi e causata da un plugin che si comporta male, da una cache corrotta o da un'impostazione del server errata.
+OpenFkr Desktop esegue in background un server locale di OpenFkr (il sidecar `openfork-cli`). La maggior parte dei problemi e causata da un plugin che si comporta male, da una cache corrotta o da un'impostazione del server errata.
 
 ### Controlli rapidi
 
 - Chiudi completamente l'app e riaprila.
 - Se l'app mostra una schermata di errore, fai clic su **Restart** e copia i dettagli dell'errore.
-- Solo macOS: menu `OpenFork` -> **Reload Webview** (utile se l'interfaccia e vuota o bloccata).
+- Solo macOS: menu `OpenFkr` -> **Reload Webview** (utile se l'interfaccia e vuota o bloccata).
 
 ---
 
@@ -72,7 +72,7 @@ Se hai plugin configurati, disabilitali temporaneamente rimuovendo la chiave o i
 
 #### Controlla le directory dei plugin
 
-OpenFork puo anche caricare plugin locali dal disco. Spostali temporaneamente altrove (o rinomina la cartella) e riavvia l'app desktop:
+OpenFkr puo anche caricare plugin locali dal disco. Spostali temporaneamente altrove (o rinomina la cartella) e riavvia l'app desktop:
 
 - **Plugin globali**
   - **macOS/Linux**: `~/.config/openfork/plugins/`
@@ -86,22 +86,22 @@ Se l'app ricomincia a funzionare, riabilita i plugin uno alla volta per capire q
 
 ### Svuota la cache
 
-Se disabilitare i plugin non aiuta (o l'installazione di un plugin e bloccata), svuota la cache in modo che OpenFork possa ricostruirla.
+Se disabilitare i plugin non aiuta (o l'installazione di un plugin e bloccata), svuota la cache in modo che OpenFkr possa ricostruirla.
 
-1. Chiudi completamente OpenFork Desktop.
+1. Chiudi completamente OpenFkr Desktop.
 2. Elimina la directory della cache:
 
 - **macOS**: Finder -> `Cmd+Shift+G` -> paste `~/.cache/openfork`
 - **Linux**: elimina `~/.cache/openfork` (oppure esegui `rm -rf ~/.cache/openfork`)
 - **Windows**: premi `WIN+R` e incolla `%USERPROFILE%\.cache\openfork`
 
-3. Riavvia OpenFork Desktop.
+3. Riavvia OpenFkr Desktop.
 
 ---
 
 ### Risolvi problemi di connessione al server
 
-OpenFork Desktop puo avviare il proprio server locale (predefinito) oppure connettersi a un URL server che hai configurato.
+OpenFkr Desktop puo avviare il proprio server locale (predefinito) oppure connettersi a un URL server che hai configurato.
 
 Se vedi una finestra **"Connection Failed"** (o l'app non supera mai la schermata di avvio), controlla se hai impostato un URL server personalizzato.
 
@@ -132,21 +132,21 @@ Su Linux, alcune configurazioni Wayland possono causare finestre vuote o errori 
 
 ### Windows: runtime WebView2
 
-Su Windows, OpenFork Desktop richiede **WebView2 Runtime** di Microsoft Edge. Se l'app si apre su una finestra vuota o non parte, installa/aggiorna WebView2 e riprova.
+Su Windows, OpenFkr Desktop richiede **WebView2 Runtime** di Microsoft Edge. Se l'app si apre su una finestra vuota o non parte, installa/aggiorna WebView2 e riprova.
 
 ---
 
 ### Windows: problemi generali di prestazioni
 
-Se riscontri prestazioni lente, problemi di accesso ai file o problemi del terminale su Windows, prova a usare [WSL (Windows Subsystem for Linux)](/docs/windows-wsl). WSL fornisce un ambiente Linux che funziona in modo piu fluido con le funzionalita di OpenFork.
+Se riscontri prestazioni lente, problemi di accesso ai file o problemi del terminale su Windows, prova a usare [WSL (Windows Subsystem for Linux)](/docs/windows-wsl). WSL fornisce un ambiente Linux che funziona in modo piu fluido con le funzionalita di OpenFkr.
 
 ---
 
 ### Notifiche non visualizzate
 
-OpenFork Desktop mostra le notifiche di sistema solo quando:
+OpenFkr Desktop mostra le notifiche di sistema solo quando:
 
-- le notifiche sono abilitate per OpenFork nelle impostazioni del sistema operativo, e
+- le notifiche sono abilitate per OpenFkr nelle impostazioni del sistema operativo, e
 - la finestra dell'app non e in primo piano.
 
 ---
@@ -155,8 +155,8 @@ OpenFork Desktop mostra le notifiche di sistema solo quando:
 
 Se l'app non si avvia e non riesci a ripulire le impostazioni dall'interfaccia, reimposta lo stato salvato dell'app desktop.
 
-1. Chiudi OpenFork Desktop.
-2. Trova ed elimina questi file (si trovano nella directory dati dell'app OpenFork Desktop):
+1. Chiudi OpenFkr Desktop.
+2. Trova ed elimina questi file (si trovano nella directory dati dell'app OpenFkr Desktop):
 
 - `openfork.settings.dat` (desktop default server URL)
 - `openfork.global.dat` e `openfork.workspace.*.dat` (stato dell'interfaccia come server/progetti recenti)
@@ -171,7 +171,7 @@ Per trovare rapidamente la directory:
 
 ## Ottenere aiuto
 
-Se riscontri problemi con OpenFork:
+Se riscontri problemi con OpenFkr:
 
 1. **Segnala i problemi su GitHub**
 
@@ -195,7 +195,7 @@ Ecco alcuni problemi comuni e come risolverli.
 
 ---
 
-### OpenFork non si avvia
+### OpenFkr non si avvia
 
 1. Controlla i log per eventuali messaggi di errore
 2. Prova a eseguire con `--print-logs` per vedere l'output nel terminale

@@ -1,17 +1,17 @@
 ---
 title: CLI
-description: OpenFork CLI のオプションとコマンド。
+description: OpenFkr CLI のオプションとコマンド。
 ---
 
 import { Tabs, TabItem } from "@astrojs/starlight/components"
 
-OpenFork CLI は、引数なしで実行すると、デフォルトで [TUI](/docs/tui) を開始します。
+OpenFkr CLI は、引数なしで実行すると、デフォルトで [TUI](/docs/tui) を開始します。
 
 ```bash
 openfork
 ```
 
-ただし、このページに記載されているようにコマンドも受け入れます。これにより、OpenFork をプログラム的に操作できるようになります。
+ただし、このページに記載されているようにコマンドも受け入れます。これにより、OpenFkr をプログラム的に操作できるようになります。
 
 ```bash
 openfork run "Explain how closures work in JavaScript"
@@ -21,7 +21,7 @@ openfork run "Explain how closures work in JavaScript"
 
 ### tui
 
-OpenFork ターミナルユーザーインターフェイスを開始します。
+OpenFkr ターミナルユーザーインターフェイスを開始します。
 
 ```bash
 openfork [project]
@@ -44,13 +44,13 @@ openfork [project]
 
 ## コマンド
 
-OpenFork CLI には次のコマンドもあります。
+OpenFkr CLI には次のコマンドもあります。
 
 ---
 
 ### agent
 
-OpenFork のエージェントを管理します。
+OpenFkr のエージェントを管理します。
 
 ```bash
 openfork agent [command]
@@ -60,13 +60,13 @@ openfork agent [command]
 
 ### attach
 
-`serve` または `web` コマンドを使用して起動された、すでに実行中の OpenFork バックエンドサーバーにターミナルを接続します。
+`serve` または `web` コマンドを使用して起動された、すでに実行中の OpenFkr バックエンドサーバーにターミナルを接続します。
 
 ```bash
 openfork attach [url]
 ```
 
-これにより、リモート OpenFork バックエンドで TUI を使用できるようになります。例えば：
+これにより、リモート OpenFkr バックエンドで TUI を使用できるようになります。例えば：
 
 ```bash
 # Start the backend server for web/mobile access
@@ -123,13 +123,13 @@ openfork auth [command]
 
 #### login
 
-OpenFork は [Models.dev](https://models.dev) のプロバイダーリストを利用しているため、`openfork auth login` を使用して、使用したいプロバイダーの API キーを構成できます。これは `~/.local/share/openfork/auth.json` に保存されます。
+OpenFkr は [Models.dev](https://models.dev) のプロバイダーリストを利用しているため、`openfork auth login` を使用して、使用したいプロバイダーの API キーを構成できます。これは `~/.local/share/openfork/auth.json` に保存されます。
 
 ```bash
 openfork auth login
 ```
 
-OpenFork が起動すると、認証情報ファイルからプロバイダーがロードされます。また、環境またはプロジェクト内の `.env` ファイルで定義されたキーがあるかどうかも確認します。
+OpenFkr が起動すると、認証情報ファイルからプロバイダーがロードされます。また、環境またはプロジェクト内の `.env` ファイルで定義されたキーがあるかどうかも確認します。
 
 ---
 
@@ -305,7 +305,7 @@ openfork models anthropic
 | <nobr><code>{"--refresh"}</code></nobr> | models.dev からモデルキャッシュを更新します。                   |
 | <nobr><code>{"--verbose"}</code></nobr> | より詳細なモデル出力を使用します (コストなどのメタデータを含む) |
 
-`--refresh` フラグを使用して、キャッシュされたモデルリストを更新します。これは、新しいモデルがプロバイダーに追加され、それを OpenFork で確認したい場合に便利です。
+`--refresh` フラグを使用して、キャッシュされたモデルリストを更新します。これは、新しいモデルがプロバイダーに追加され、それを OpenFkr で確認したい場合に便利です。
 
 ```bash
 openfork models --refresh
@@ -363,7 +363,7 @@ openfork run --attach http://localhost:4096 "Explain async/await in JavaScript"
 
 ### serve
 
-API アクセスのためにヘッドレス OpenFork サーバーを起動します。完全な HTTP インターフェイスについては、[サーバーのドキュメント](/docs/server) を確認してください。
+API アクセスのためにヘッドレス OpenFkr サーバーを起動します。完全な HTTP インターフェイスについては、[サーバーのドキュメント](/docs/server) を確認してください。
 
 ```bash
 openfork serve
@@ -384,7 +384,7 @@ openfork serve
 
 ### session
 
-OpenFork セッションを管理します。
+OpenFkr セッションを管理します。
 
 ```bash
 openfork session [command]
@@ -394,7 +394,7 @@ openfork session [command]
 
 #### list
 
-すべての OpenFork セッションをリストします。
+すべての OpenFkr セッションをリストします。
 
 ```bash
 openfork session list
@@ -411,7 +411,7 @@ openfork session list
 
 ### stats
 
-OpenFork セッションのトークンの使用状況とコストの統計を表示します。
+OpenFkr セッションのトークンの使用状況とコストの統計を表示します。
 
 ```bash
 openfork stats
@@ -442,13 +442,13 @@ openfork export [sessionID]
 
 ### import
 
-JSON ファイルまたは OpenFork 共有 URL からセッションデータをインポートします。
+JSON ファイルまたは OpenFkr 共有 URL からセッションデータをインポートします。
 
 ```bash
 openfork import <file>
 ```
 
-ローカルファイルまたは OpenFork 共有 URL からインポートできます。
+ローカルファイルまたは OpenFkr 共有 URL からインポートできます。
 
 ```bash
 openfork import session.json
@@ -459,13 +459,13 @@ openfork import https://opncd.ai/s/abc123
 
 ### web
 
-Web インターフェイスを使用してヘッドレス OpenFork サーバーを起動します。
+Web インターフェイスを使用してヘッドレス OpenFkr サーバーを起動します。
 
 ```bash
 openfork web
 ```
 
-これにより、HTTP サーバーが起動し、Web ブラウザが開き、Web インターフェイスを通じて OpenFork にアクセスします。 `OPENFORK_SERVER_PASSWORD` を設定して HTTP 基本認証を有効にします (ユーザー名のデフォルトは `openfork`)。
+これにより、HTTP サーバーが起動し、Web ブラウザが開き、Web インターフェイスを通じて OpenFkr にアクセスします。 `OPENFORK_SERVER_PASSWORD` を設定して HTTP 基本認証を有効にします (ユーザー名のデフォルトは `openfork`)。
 
 #### フラグ
 
@@ -500,7 +500,7 @@ openfork acp
 
 ### uninstall
 
-OpenFork をアンインストールし、関連ファイルをすべて削除します。
+OpenFkr をアンインストールし、関連ファイルをすべて削除します。
 
 ```bash
 openfork uninstall
@@ -560,7 +560,7 @@ openfork CLI は次のグローバルフラグを受け取ります。
 
 ## 環境変数
 
-OpenFork は環境変数を使用して構成できます。
+OpenFkr は環境変数を使用して構成できます。
 
 | 変数                                  | タイプ   | 説明                                                                |
 | ------------------------------------- | -------- | ------------------------------------------------------------------- |

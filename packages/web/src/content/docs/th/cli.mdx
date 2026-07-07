@@ -1,17 +1,17 @@
 ---
 title: CLI
-description: สัญญาณและคำสั่งของ OpenFork CLI
+description: สัญญาณและคำสั่งของ OpenFkr CLI
 ---
 
 import { Tabs, TabItem } from "@astrojs/starlight/components"
 
-OpenFork CLI จะเริ่มต้น [TUI](/docs/tui) เป็นค่าเริ่มต้นเมื่อเรียกใช้โดยไม่มีอาร์กิวเมนต์
+OpenFkr CLI จะเริ่มต้น [TUI](/docs/tui) เป็นค่าเริ่มต้นเมื่อเรียกใช้โดยไม่มีอาร์กิวเมนต์
 
 ```bash
 openfork
 ```
 
-นอกจากนี้ยังรับคำสั่งและแฟล็ก ซึ่งช่วยให้คุณใช้ OpenFork ผ่านโปรแกรมได้
+นอกจากนี้ยังรับคำสั่งและแฟล็ก ซึ่งช่วยให้คุณใช้ OpenFkr ผ่านโปรแกรมได้
 
 ```bash
 openfork run "Explain how closures work in JavaScript"
@@ -21,7 +21,7 @@ openfork run "Explain how closures work in JavaScript"
 
 ### tui
 
-เริ่ม TUI เพื่อใช้ OpenFork แบบโต้ตอบ
+เริ่ม TUI เพื่อใช้ OpenFkr แบบโต้ตอบ
 
 ```bash
 openfork [project]
@@ -44,13 +44,13 @@ openfork [project]
 
 ## คำสั่ง
 
-OpenFork CLI ยังมีคำสั่งย่อยอีกมากมาย
+OpenFkr CLI ยังมีคำสั่งย่อยอีกมากมาย
 
 ---
 
 ### agent
 
-จัดการเอเจนต์สำหรับ OpenFork
+จัดการเอเจนต์สำหรับ OpenFkr
 
 ```bash
 openfork agent [command]
@@ -60,13 +60,13 @@ openfork agent [command]
 
 ### attach
 
-เชื่อมต่อกับเซิร์ฟเวอร์แบ็กเอนด์ OpenFork ที่กำลังทำงานอยู่ ซึ่งเริ่มต้นผ่านคำสั่ง `serve` หรือ `web`
+เชื่อมต่อกับเซิร์ฟเวอร์แบ็กเอนด์ OpenFkr ที่กำลังทำงานอยู่ ซึ่งเริ่มต้นผ่านคำสั่ง `serve` หรือ `web`
 
 ```bash
 openfork attach [url]
 ```
 
-วิธีนี้ช่วยให้คุณใช้ TUI กับแบ็กเอนด์ OpenFork ระยะไกลได้ ตัวอย่าง:
+วิธีนี้ช่วยให้คุณใช้ TUI กับแบ็กเอนด์ OpenFkr ระยะไกลได้ ตัวอย่าง:
 
 ```bash
 # Start the backend server for web/mobile access
@@ -123,13 +123,13 @@ openfork auth [command]
 
 #### login
 
-OpenFork ได้รับการกำหนดค่าไว้ล่วงหน้าด้วยรายชื่อผู้ให้บริการทั่วไปที่ [Models.dev](https://models.dev) ดังนั้นคุณเพียงแค่ต้องใส่คีย์ API สำหรับผู้ให้บริการที่คุณต้องการใช้ ข้อมูลนี้จะถูกเก็บไว้ที่ `~/.local/share/openfork/auth.json`
+OpenFkr ได้รับการกำหนดค่าไว้ล่วงหน้าด้วยรายชื่อผู้ให้บริการทั่วไปที่ [Models.dev](https://models.dev) ดังนั้นคุณเพียงแค่ต้องใส่คีย์ API สำหรับผู้ให้บริการที่คุณต้องการใช้ ข้อมูลนี้จะถูกเก็บไว้ที่ `~/.local/share/openfork/auth.json`
 
 ```bash
 openfork auth login
 ```
 
-เมื่อ OpenFork เริ่มต้น ระบบจะโหลดข้อมูลรับรองจากไฟล์นี้ ดังนั้นคุณจึงไม่ต้องกังวลกับการตั้งค่าตัวแปรสภาพแวดล้อมหรือไฟล์ `.env` ในโปรเจ็กต์ของคุณ
+เมื่อ OpenFkr เริ่มต้น ระบบจะโหลดข้อมูลรับรองจากไฟล์นี้ ดังนั้นคุณจึงไม่ต้องกังวลกับการตั้งค่าตัวแปรสภาพแวดล้อมหรือไฟล์ `.env` ในโปรเจ็กต์ของคุณ
 
 ---
 
@@ -306,7 +306,7 @@ openfork models anthropic
 | <nobr><code>{"--verbose"}</code></nobr> | แสดงรายละเอียดโมเดลเพิ่มเติม (รวมข้อมูลเมตาเช่นต้นทุน) |
 | <nobr><code>{"--json"}</code></nobr>    | แสดงผลลัพธ์เป็น JSON                                   |
 
-ใช้แฟล็ก `--refresh` เพื่ออัปเดตรายการโมเดลที่แคชไว้ มีประโยชน์เมื่อมีการเพิ่มโมเดลใหม่ให้กับผู้ให้บริการและคุณต้องการเห็นใน OpenFork
+ใช้แฟล็ก `--refresh` เพื่ออัปเดตรายการโมเดลที่แคชไว้ มีประโยชน์เมื่อมีการเพิ่มโมเดลใหม่ให้กับผู้ให้บริการและคุณต้องการเห็นใน OpenFkr
 
 ```bash
 openfork models --refresh
@@ -316,7 +316,7 @@ openfork models --refresh
 
 ### run
 
-รัน OpenFork โดยไม่ต้องใช้ TUI โดยส่งพรอมต์โดยตรง
+รัน OpenFkr โดยไม่ต้องใช้ TUI โดยส่งพรอมต์โดยตรง
 
 ```bash
 openfork run [message..]
@@ -364,13 +364,13 @@ openfork run --attach http://localhost:4096 "Explain async/await in JavaScript"
 
 ### serve
 
-เริ่มต้นเซิร์ฟเวอร์ OpenFork headless ที่ให้บริการ API HTTP ดู [เอกสารเซิร์ฟเวอร์](/docs/server) สำหรับรายละเอียด API เต็มรูปแบบ
+เริ่มต้นเซิร์ฟเวอร์ OpenFkr headless ที่ให้บริการ API HTTP ดู [เอกสารเซิร์ฟเวอร์](/docs/server) สำหรับรายละเอียด API เต็มรูปแบบ
 
 ```bash
 openfork serve
 ```
 
-คำสั่งนี้จะเริ่มต้นเซิร์ฟเวอร์ HTTP ให้ API เข้าถึงฟังก์ชันการทำงานของ OpenFork ได้โดยไม่ต้องมี TUI นอกจากนี้ยังรองรับการตรวจสอบสิทธิ์พื้นฐาน HTTP (ชื่อผู้ใช้เริ่มต้นคือ `openfork` และรหัสผ่านระบุโดย `OPENFORK_SERVER_PASSWORD`)
+คำสั่งนี้จะเริ่มต้นเซิร์ฟเวอร์ HTTP ให้ API เข้าถึงฟังก์ชันการทำงานของ OpenFkr ได้โดยไม่ต้องมี TUI นอกจากนี้ยังรองรับการตรวจสอบสิทธิ์พื้นฐาน HTTP (ชื่อผู้ใช้เริ่มต้นคือ `openfork` และรหัสผ่านระบุโดย `OPENFORK_SERVER_PASSWORD`)
 
 #### แฟล็ก
 
@@ -385,7 +385,7 @@ openfork serve
 
 ### session
 
-จัดการเซสชัน OpenFork
+จัดการเซสชัน OpenFkr
 
 ```bash
 openfork session [command]
@@ -395,7 +395,7 @@ openfork session [command]
 
 #### list
 
-แสดงรายการเซสชัน OpenFork ทั้งหมด
+แสดงรายการเซสชัน OpenFkr ทั้งหมด
 
 ```bash
 openfork session list
@@ -412,7 +412,7 @@ openfork session list
 
 ### stats
 
-แสดงสถิติการใช้งานและค่าใช้จ่ายสำหรับ OpenFork ของคุณ
+แสดงสถิติการใช้งานและค่าใช้จ่ายสำหรับ OpenFkr ของคุณ
 
 ```bash
 openfork stats
@@ -443,7 +443,7 @@ openfork export [sessionID]
 
 ### import
 
-นำเข้าเซสชันจากไฟล์ JSON หรือ URL ที่แชร์ของ OpenFork
+นำเข้าเซสชันจากไฟล์ JSON หรือ URL ที่แชร์ของ OpenFkr
 
 ```bash
 openfork import <file>
@@ -460,13 +460,13 @@ openfork import https://opncd.ai/s/abc123
 
 ### web
 
-เริ่ม OpenFork ในโหมดเซิร์ฟเวอร์พร้อมเว็บอินเตอร์เฟส
+เริ่ม OpenFkr ในโหมดเซิร์ฟเวอร์พร้อมเว็บอินเตอร์เฟส
 
 ```bash
 openfork web
 ```
 
-คำสั่งนี้จะเริ่มต้นเซิร์ฟเวอร์ HTTP และเปิดเว็บเบราว์เซอร์เพื่อเข้าถึง OpenFork ผ่านทางเว็บอินเตอร์เฟส รองรับการตรวจสอบสิทธิ์พื้นฐาน HTTP (ชื่อผู้ใช้เริ่มต้นคือ `openfork` และรหัสผ่านระบุโดย `OPENFORK_SERVER_PASSWORD`)
+คำสั่งนี้จะเริ่มต้นเซิร์ฟเวอร์ HTTP และเปิดเว็บเบราว์เซอร์เพื่อเข้าถึง OpenFkr ผ่านทางเว็บอินเตอร์เฟส รองรับการตรวจสอบสิทธิ์พื้นฐาน HTTP (ชื่อผู้ใช้เริ่มต้นคือ `openfork` และรหัสผ่านระบุโดย `OPENFORK_SERVER_PASSWORD`)
 
 #### แฟล็ก
 
@@ -501,7 +501,7 @@ openfork acp
 
 ### uninstall
 
-ถอนการติดตั้ง OpenFork และลบข้อมูลการกำหนดค่าทั้งหมด
+ถอนการติดตั้ง OpenFkr และลบข้อมูลการกำหนดค่าทั้งหมด
 
 ```bash
 openfork uninstall
@@ -520,7 +520,7 @@ openfork uninstall
 
 ### upgrade
 
-อัปเกรด OpenFork เป็นเวอร์ชันล่าสุดหรือเวอร์ชันที่ระบุ
+อัปเกรด OpenFkr เป็นเวอร์ชันล่าสุดหรือเวอร์ชันที่ระบุ
 
 ```bash
 openfork upgrade [target]
@@ -548,7 +548,7 @@ openfork upgrade v0.1.48
 
 ## แฟล็กระดับโลก
 
-OpenFork CLI ยอมรับแฟล็กสากลต่อไปนี้สำหรับทุกคำสั่ง
+OpenFkr CLI ยอมรับแฟล็กสากลต่อไปนี้สำหรับทุกคำสั่ง
 
 | แฟล็ก                                      | สั้น | คำอธิบาย                                  |
 | ------------------------------------------ | ---- | ----------------------------------------- |
@@ -561,7 +561,7 @@ OpenFork CLI ยอมรับแฟล็กสากลต่อไปนี�
 
 ## ตัวแปรสภาพแวดล้อม
 
-OpenFork สามารถกำหนดค่าโดยใช้ตัวแปรสภาพแวดล้อม
+OpenFkr สามารถกำหนดค่าโดยใช้ตัวแปรสภาพแวดล้อม
 
 | ตัวแปร                                | ชนิด    | คำอธิบาย                                                         |
 | ------------------------------------- | ------- | ---------------------------------------------------------------- |

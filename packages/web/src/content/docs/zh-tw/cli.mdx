@@ -1,17 +1,17 @@
 ---
 title: CLI
-description: OpenFork CLI 選項和指令。
+description: OpenFkr CLI 選項和指令。
 ---
 
 import { Tabs, TabItem } from "@astrojs/starlight/components"
 
-OpenFork CLI 在不帶任何參數執行時，預設啟動 [TUI](/docs/tui)。
+OpenFkr CLI 在不帶任何參數執行時，預設啟動 [TUI](/docs/tui)。
 
 ```bash
 openfork
 ```
 
-但它也接受本頁面中記錄的指令，使您可以透過程式方式與 OpenFork 進行互動。
+但它也接受本頁面中記錄的指令，使您可以透過程式方式與 OpenFkr 進行互動。
 
 ```bash
 openfork run "Explain how closures work in JavaScript"
@@ -21,7 +21,7 @@ openfork run "Explain how closures work in JavaScript"
 
 ### tui
 
-啟動 OpenFork 終端機使用者介面。
+啟動 OpenFkr 終端機使用者介面。
 
 ```bash
 openfork [project]
@@ -44,13 +44,13 @@ openfork [project]
 
 ## 指令
 
-OpenFork CLI 還提供以下指令。
+OpenFkr CLI 還提供以下指令。
 
 ---
 
 ### agent
 
-管理 OpenFork 的代理。
+管理 OpenFkr 的代理。
 
 ```bash
 openfork agent [command]
@@ -60,13 +60,13 @@ openfork agent [command]
 
 ### attach
 
-將終端機連接到已透過 `serve` 或 `web` 指令啟動的 OpenFork 後端伺服器。
+將終端機連接到已透過 `serve` 或 `web` 指令啟動的 OpenFkr 後端伺服器。
 
 ```bash
 openfork attach [url]
 ```
 
-這允許將 TUI 與遠端 OpenFork 後端搭配使用。例如：
+這允許將 TUI 與遠端 OpenFkr 後端搭配使用。例如：
 
 ```bash
 # Start the backend server for web/mobile access
@@ -123,13 +123,13 @@ openfork auth [command]
 
 #### login
 
-OpenFork 基於 [Models.dev](https://models.dev) 的供應商列表運作，因此您可以使用 `openfork auth login` 為任何想要使用的供應商設定 API 金鑰。金鑰儲存在 `~/.local/share/openfork/auth.json` 中。
+OpenFkr 基於 [Models.dev](https://models.dev) 的供應商列表運作，因此您可以使用 `openfork auth login` 為任何想要使用的供應商設定 API 金鑰。金鑰儲存在 `~/.local/share/openfork/auth.json` 中。
 
 ```bash
 openfork auth login
 ```
 
-OpenFork 啟動時會從憑證檔案載入供應商資訊，同時也會載入環境變數或專案中 `.env` 檔案中定義的金鑰。
+OpenFkr 啟動時會從憑證檔案載入供應商資訊，同時也會載入環境變數或專案中 `.env` 檔案中定義的金鑰。
 
 ---
 
@@ -305,7 +305,7 @@ openfork models anthropic
 | <nobr><code>{"--refresh"}</code></nobr> | 從 models.dev 重新整理模型快取             |
 | <nobr><code>{"--verbose"}</code></nobr> | 使用更詳細的模型輸出（包含費用等中繼資料） |
 
-使用 `--refresh` 旗標可以更新快取的模型列表。當供應商新增了模型並且您希望在 OpenFork 中看到它們時，此功能非常有用。
+使用 `--refresh` 旗標可以更新快取的模型列表。當供應商新增了模型並且您希望在 OpenFkr 中看到它們時，此功能非常有用。
 
 ```bash
 openfork models --refresh
@@ -315,7 +315,7 @@ openfork models --refresh
 
 ### run
 
-以非互動模式執行 OpenFork，直接傳入提示詞。
+以非互動模式執行 OpenFkr，直接傳入提示詞。
 
 ```bash
 openfork run [message..]
@@ -363,13 +363,13 @@ openfork run --attach http://localhost:4096 "Explain async/await in JavaScript"
 
 ### serve
 
-啟動無介面的 OpenFork 伺服器以提供 API 存取。查看[伺服器文件](/docs/server)了解完整的 HTTP 介面。
+啟動無介面的 OpenFkr 伺服器以提供 API 存取。查看[伺服器文件](/docs/server)了解完整的 HTTP 介面。
 
 ```bash
 openfork serve
 ```
 
-此指令啟動一個 HTTP 伺服器，提供對 OpenFork 功能的 API 存取，無需 TUI 介面。設定 `OPENFORK_SERVER_PASSWORD` 可啟用 HTTP 基本認證（使用者名稱預設為 `openfork`）。
+此指令啟動一個 HTTP 伺服器，提供對 OpenFkr 功能的 API 存取，無需 TUI 介面。設定 `OPENFORK_SERVER_PASSWORD` 可啟用 HTTP 基本認證（使用者名稱預設為 `openfork`）。
 
 #### 旗標
 
@@ -384,7 +384,7 @@ openfork serve
 
 ### session
 
-管理 OpenFork 工作階段。
+管理 OpenFkr 工作階段。
 
 ```bash
 openfork session [command]
@@ -394,7 +394,7 @@ openfork session [command]
 
 #### list
 
-列出所有 OpenFork 工作階段。
+列出所有 OpenFkr 工作階段。
 
 ```bash
 openfork session list
@@ -411,7 +411,7 @@ openfork session list
 
 ### stats
 
-顯示 OpenFork 工作階段的 Token 用量和費用統計資訊。
+顯示 OpenFkr 工作階段的 Token 用量和費用統計資訊。
 
 ```bash
 openfork stats
@@ -442,13 +442,13 @@ openfork export [sessionID]
 
 ### import
 
-從 JSON 檔案或 OpenFork 分享連結匯入工作階段資料。
+從 JSON 檔案或 OpenFkr 分享連結匯入工作階段資料。
 
 ```bash
 openfork import <file>
 ```
 
-您可以從本地檔案或 OpenFork 分享連結匯入。
+您可以從本地檔案或 OpenFkr 分享連結匯入。
 
 ```bash
 openfork import session.json
@@ -459,13 +459,13 @@ openfork import https://opncd.ai/s/abc123
 
 ### web
 
-啟動帶有 Web 介面的無介面 OpenFork 伺服器。
+啟動帶有 Web 介面的無介面 OpenFkr 伺服器。
 
 ```bash
 openfork web
 ```
 
-此指令啟動一個 HTTP 伺服器並開啟瀏覽器，透過 Web 介面存取 OpenFork。設定 `OPENFORK_SERVER_PASSWORD` 可啟用 HTTP 基本認證（使用者名稱預設為 `openfork`）。
+此指令啟動一個 HTTP 伺服器並開啟瀏覽器，透過 Web 介面存取 OpenFkr。設定 `OPENFORK_SERVER_PASSWORD` 可啟用 HTTP 基本認證（使用者名稱預設為 `openfork`）。
 
 #### 旗標
 
@@ -500,7 +500,7 @@ openfork acp
 
 ### uninstall
 
-解除安裝 OpenFork 並刪除所有相關檔案。
+解除安裝 OpenFkr 並刪除所有相關檔案。
 
 ```bash
 openfork uninstall
@@ -519,7 +519,7 @@ openfork uninstall
 
 ### upgrade
 
-將 OpenFork 更新到最新版本或指定版本。
+將 OpenFkr 更新到最新版本或指定版本。
 
 ```bash
 openfork upgrade [target]
@@ -547,7 +547,7 @@ openfork upgrade v0.1.48
 
 ## 全域旗標
 
-OpenFork CLI 接受以下全域旗標。
+OpenFkr CLI 接受以下全域旗標。
 
 | 旗標                                       | 簡寫 | 說明                                 |
 | ------------------------------------------ | ---- | ------------------------------------ |
@@ -560,7 +560,7 @@ OpenFork CLI 接受以下全域旗標。
 
 ## 環境變數
 
-OpenFork 可以透過環境變數進行設定。
+OpenFkr 可以透過環境變數進行設定。
 
 | 變數                                  | 類型    | 說明                                        |
 | ------------------------------------- | ------- | ------------------------------------------- |

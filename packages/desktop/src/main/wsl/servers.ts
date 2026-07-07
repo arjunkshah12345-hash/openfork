@@ -362,7 +362,7 @@ export function createWslServersController(
       await runJob({ kind: "install-openfork", distro: name, startedAt: Date.now() }, async (abort) => {
         const result = await installWslOpencode(appVersion, name, { signal: abort.signal })
         if (result.code !== 0) {
-          throw new Error(summarize(result.stderr || result.stdout) || "OpenFork installation failed")
+          throw new Error(summarize(result.stderr || result.stdout) || "OpenFkr installation failed")
         }
         await refreshOpencodeCheck(name, { signal: abort.signal })
         expectOpencodeVersion(state.openforkChecks[name]?.version ?? null, appVersion, name)

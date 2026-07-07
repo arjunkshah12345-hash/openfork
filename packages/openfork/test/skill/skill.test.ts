@@ -513,7 +513,7 @@ name: openfork-skill
 description: A skill in the .opencode/skill directory.
 ---
 
-# OpenCode Skill
+# OpenFkr Skill
 `,
               ),
             ]),
@@ -560,7 +560,7 @@ name: openfork-skill
 description: A skill in the .opencode/skill directory.
 ---
 
-# OpenCode Skill
+# OpenFkr Skill
 `,
               ),
               Bun.write(
@@ -570,7 +570,7 @@ name: openfork-skill
 description: A skill in the .opencode/skills directory.
 ---
 
-# OpenCode Skill
+# OpenFkr Skill
 `,
               ),
             ]),

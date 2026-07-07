@@ -1,6 +1,6 @@
 {
-  "name": "OpenFork",
-  "short_name": "OpenFork",
+  "name": "OpenFkr",
+  "short_name": "OpenFkr",
   "description": "The open source AI coding agent",
   "start_url": "/",
   "display": "standalone",

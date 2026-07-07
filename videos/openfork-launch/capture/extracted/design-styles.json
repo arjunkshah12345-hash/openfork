@@ -18,7 +18,7 @@
       "lineHeight": "24px",
       "letterSpacing": "normal",
       "color": "#201D1D",
-      "sampleText": "What is OpenFork?"
+      "sampleText": "What is OpenFkr?"
     },
     {
       "role": "body",
@@ -80,7 +80,7 @@
       "height": "24px"
     },
     {
-      "label": "What is OpenFork?",
+      "label": "What is OpenFkr?",
       "background": "transparent",
       "backgroundImage": "",
       "backdropFilter": "",

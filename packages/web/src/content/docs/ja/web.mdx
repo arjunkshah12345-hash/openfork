@@ -1,11 +1,11 @@
 ---
 title: ウェブ
-description: ブラウザで OpenFork を使用する。
+description: ブラウザで OpenFkr を使用する。
 ---
 
-OpenFork はブラウザで Web アプリケーションとして実行でき、ターミナルを必要とせずに同じ強力な AI コーディングエクスペリエンスを提供します。
+OpenFkr はブラウザで Web アプリケーションとして実行でき、ターミナルを必要とせずに同じ強力な AI コーディングエクスペリエンスを提供します。
 
-![OpenFork Web - 新しいセッション](../../../assets/web/web-homepage-new-session.png)
+![OpenFkr Web - 新しいセッション](../../../assets/web/web-homepage-new-session.png)
 
 ---
 
@@ -17,7 +17,7 @@ OpenFork はブラウザで Web アプリケーションとして実行でき、
 openfork web
 ```
 
-これにより、利用可能なランダムなポートを使用して `127.0.0.1` でローカルサーバーが起動され、デフォルトのブラウザで OpenFork が自動的に開きます。
+これにより、利用可能なランダムなポートを使用して `127.0.0.1` でローカルサーバーが起動され、デフォルトのブラウザで OpenFkr が自動的に開きます。
 
 :::caution
 `OPENFORK_SERVER_PASSWORD` が設定されていない場合、サーバーは保護されません。これはローカルで使用する場合には問題ありませんが、ネットワークアクセス用に設定する必要があります。
@@ -34,7 +34,7 @@ openfork web
 
 ### ポート
 
-デフォルトでは、OpenFork は使用可能なポートを選択します。ポートを指定できます。
+デフォルトでは、OpenFkr は使用可能なポートを選択します。ポートを指定できます。
 
 ```bash
 openfork web --port 4096
@@ -42,13 +42,13 @@ openfork web --port 4096
 
 ### ホスト名
 
-デフォルトでは、サーバーは `127.0.0.1` (localhost のみ) にバインドされます。ネットワーク上で OpenFork にアクセスできるようにするには:
+デフォルトでは、サーバーは `127.0.0.1` (localhost のみ) にバインドされます。ネットワーク上で OpenFkr にアクセスできるようにするには:
 
 ```bash
 openfork web --hostname 0.0.0.0
 ```
 
-`0.0.0.0` を使用すると、OpenFork はローカルアドレスとネットワークアドレスの両方を表示します。
+`0.0.0.0` を使用すると、OpenFkr はローカルアドレスとネットワークアドレスの両方を表示します。
 
 ```
   Local access:       http://localhost:4096
@@ -93,19 +93,19 @@ OPENFORK_SERVER_PASSWORD=secret openfork web
 
 ## Web インターフェースの使用
 
-開始すると、Web インターフェイスから OpenFork セッションにアクセスできるようになります。
+開始すると、Web インターフェイスから OpenFkr セッションにアクセスできるようになります。
 
 ### セッション
 
 ホームページからセッションを表示および管理します。アクティブなセッションを確認したり、新しいセッションを開始したりできます。
 
-![OpenFork Web - アクティブなセッション](../../../assets/web/web-homepage-active-session.png)
+![OpenFkr Web - アクティブなセッション](../../../assets/web/web-homepage-active-session.png)
 
 ### サーバーステータス
 
 「サーバーを表示」をクリックすると、接続されているサーバーとそのステータスが表示されます。
 
-![OpenFork Web - サーバー](../../../assets/web/web-homepage-see-servers.png)
+![OpenFkr Web - サーバー](../../../assets/web/web-homepage-see-servers.png)
 
 ---
 

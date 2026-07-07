@@ -1,6 +1,6 @@
-# OpenCode Desktop
+# OpenFkr Desktop
 
-The OpenCode Desktop app, built with Electron.
+The OpenFkr Desktop app, built with Electron.
 
 ## Development
 

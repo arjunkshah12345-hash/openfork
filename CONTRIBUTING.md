@@ -1,6 +1,6 @@
-# Contributing to OpenFork
+# Contributing to OpenFkr
 
-We want to make it easy for you to contribute to OpenFork. Here are the most common type of changes that get merged:
+We want to make it easy for you to contribute to OpenFkr. Here are the most common type of changes that get merged:
 
 - Bug fixes
 - Additional LSPs / Formatters
@@ -10,7 +10,7 @@ We want to make it easy for you to contribute to OpenFork. Here are the most com
 - Missing standard behavior
 - Documentation improvements
 
-## Developing OpenFork
+## Developing OpenFkr
 
 - Requirements: Bun 1.3+
 - Install dependencies and start the dev server from the repo root:
@@ -22,13 +22,13 @@ We want to make it easy for you to contribute to OpenFork. Here are the most com
 
 ### Running against a different directory
 
-By default, `bun dev` runs OpenFork in the `packages/openfork` directory. To run it against a different directory or repository:
+By default, `bun dev` runs OpenFkr in the `packages/openfork` directory. To run it against a different directory or repository:
 
 ```bash
 bun dev <directory>
 ```
 
-To run OpenFork in the root of the repo itself:
+To run OpenFkr in the root of the repo itself:
 
 ```bash
 bun dev .
@@ -70,7 +70,7 @@ bun dev serve --port 8080
 
 To test UI changes during development:
 
-1. **First, start the OpenFork server** (see [Running the API Server](#running-the-api-server) section above)
+1. **First, start the OpenFkr server** (see [Running the API Server](#running-the-api-server) section above)
 2. **Then run the web app:**
 
 ```bash
@@ -98,7 +98,7 @@ bun run --cwd packages/desktop package
 
 ### Core packages
 
-- `packages/openfork`: OpenFork core business logic & server.
+- `packages/openfork`: OpenFkr core business logic & server.
 - `packages/tui`: The TUI code, written in SolidJS with [opentui](https://github.com/sst/opentui)
 - `packages/app`: The shared web UI components, written in SolidJS
 - `packages/desktop`: The native desktop app, built with Electron (wraps `packages/app`)

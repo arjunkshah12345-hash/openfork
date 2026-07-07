@@ -1,33 +1,33 @@
 ---
 title: GitLab
-description: Utilisez OpenFork dans les issues GitLab et les merge requests.
+description: Utilisez OpenFkr dans les issues GitLab et les merge requests.
 ---
 
-OpenFork s'intègre à votre flux de travail GitLab via votre pipeline CI/CD GitLab ou avec GitLab Duo.
+OpenFkr s'intègre à votre flux de travail GitLab via votre pipeline CI/CD GitLab ou avec GitLab Duo.
 
-Dans les deux cas, OpenFork fonctionnera sur vos runners GitLab.
+Dans les deux cas, OpenFkr fonctionnera sur vos runners GitLab.
 
 ---
 
 ## GitLab CI
 
-OpenFork fonctionne dans un pipeline GitLab régulier. Vous pouvez l'intégrer dans un pipeline en tant que [composant CI](https://docs.gitlab.com/ee/ci/components/)
+OpenFkr fonctionne dans un pipeline GitLab régulier. Vous pouvez l'intégrer dans un pipeline en tant que [composant CI](https://docs.gitlab.com/ee/ci/components/)
 
-Ici, nous utilisons un composant CI/CD créé par la communauté pour OpenFork — [nagyv/gitlab-openfork](https://gitlab.com/nagyv/gitlab-openfork).
+Ici, nous utilisons un composant CI/CD créé par la communauté pour OpenFkr — [nagyv/gitlab-openfork](https://gitlab.com/nagyv/gitlab-openfork).
 
 ---
 
 ### Fonctionnalités
 
-- **Utiliser une configuration personnalisée par tâche** : configurez OpenFork avec un répertoire de configuration personnalisé, par exemple `./config/#custom-directory` pour activer ou désactiver la fonctionnalité pour chaque appel d'OpenFork.
-- **Configuration minimale** : le composant CI configure OpenFork en arrière-plan, il vous suffit de créer la configuration OpenFork et le prompt initial.
+- **Utiliser une configuration personnalisée par tâche** : configurez OpenFkr avec un répertoire de configuration personnalisé, par exemple `./config/#custom-directory` pour activer ou désactiver la fonctionnalité pour chaque appel d'OpenFkr.
+- **Configuration minimale** : le composant CI configure OpenFkr en arrière-plan, il vous suffit de créer la configuration OpenFkr et le prompt initial.
 - **Flexible** : le composant CI prend en charge plusieurs entrées pour personnaliser son comportement
 
 ---
 
 ### Installation
 
-1. Stockez votre authentification OpenFork JSON en tant que variables d'environnement CI de type fichier sous **Paramètres** > **CI/CD** > **Variables**. Assurez-vous de les marquer comme « Masquées et protégées ».
+1. Stockez votre authentification OpenFkr JSON en tant que variables d'environnement CI de type fichier sous **Paramètres** > **CI/CD** > **Variables**. Assurez-vous de les marquer comme « Masquées et protégées ».
 2. Ajoutez ce qui suit à votre fichier `.gitlab-ci.yml`.
 
    ```yaml title=".gitlab-ci.yml"
@@ -35,7 +35,7 @@ Ici, nous utilisons un composant CI/CD créé par la communauté pour OpenFork �
      - component: $CI_SERVER_FQDN/nagyv/gitlab-openfork/openfork@2
        inputs:
          config_dir: ${CI_PROJECT_DIR}/openfork-config
-         auth_json: $OPENFORK_AUTH_JSON # The variable name for your OpenFork authentication JSON
+         auth_json: $OPENFORK_AUTH_JSON # The variable name for your OpenFkr authentication JSON
          command: optional-custom-command
          message: "Your prompt here"
    ```
@@ -46,23 +46,23 @@ Pour plus d'entrées et de cas d'utilisation [consultez la doc](https://gitlab.c
 
 ## GitLab Duo
 
-OpenFork s'intègre à votre flux de travail GitLab.
-Mentionnez `@openfork` dans un commentaire et OpenFork exécutera les tâches au sein de votre pipeline CI GitLab.
+OpenFkr s'intègre à votre flux de travail GitLab.
+Mentionnez `@openfork` dans un commentaire et OpenFkr exécutera les tâches au sein de votre pipeline CI GitLab.
 
 ---
 
 ### Fonctionnalités
 
-- **Triage d'issues** : demandez à OpenFork d'examiner une issue et de vous l'expliquer.
-- **Correction et implémentation** : demandez à OpenFork de résoudre une issue ou d'implémenter une fonctionnalité.
+- **Triage d'issues** : demandez à OpenFkr d'examiner une issue et de vous l'expliquer.
+- **Correction et implémentation** : demandez à OpenFkr de résoudre une issue ou d'implémenter une fonctionnalité.
   Cela créera une nouvelle branche et déclenchera une merge request avec les modifications.
-- **Sécurisé** : OpenFork fonctionne sur vos runners GitLab.
+- **Sécurisé** : OpenFkr fonctionne sur vos runners GitLab.
 
 ---
 
 ### Installation
 
-OpenFork s'exécute dans votre pipeline CI/CD GitLab. Voici ce dont vous aurez besoin pour le configurer :
+OpenFkr s'exécute dans votre pipeline CI/CD GitLab. Voici ce dont vous aurez besoin pour le configurer :
 
 :::tip
 Consultez la [**documentation GitLab**](https://docs.gitlab.com/user/duo_agent_platform/agent_assistant/) pour obtenir des instructions à jour.
@@ -91,7 +91,7 @@ Consultez la [**documentation GitLab**](https://docs.gitlab.com/user/duo_agent_p
       - apt-get install --yes glab
       - echo "Configuring glab"
       - echo $GITLAB_HOST
-      - echo "Creating OpenFork auth configuration"
+      - echo "Creating OpenFkr auth configuration"
       - mkdir --parents ~/.local/share/openfork
       - |
         cat > ~/.local/share/openfork/auth.json << EOF
@@ -104,10 +104,10 @@ Consultez la [**documentation GitLab**](https://docs.gitlab.com/user/duo_agent_p
         EOF
       - echo "Configuring git"
       - git config --global user.email "openfork@gitlab.com"
-      - git config --global user.name "OpenFork"
+      - git config --global user.name "OpenFkr"
       - echo "Testing glab"
       - glab issue list
-      - echo "Running OpenFork"
+      - echo "Running OpenFkr"
       - |
         openfork run "
         You are an AI assistant helping with GitLab operations.
@@ -158,7 +158,7 @@ Vous pouvez vous référer aux [GitLab CLI agents docs](https://docs.gitlab.com/
 
 ### Exemples
 
-Voici quelques exemples de la façon dont vous pouvez utiliser OpenFork dans GitLab.
+Voici quelques exemples de la façon dont vous pouvez utiliser OpenFkr dans GitLab.
 
 :::tip
 Vous pouvez configurer pour utiliser une phrase de déclenchement différente de `@openfork`.
@@ -172,7 +172,7 @@ Ajoutez ce commentaire dans une issue GitLab.
   @openfork explain this issue
 ```
 
-OpenFork lira l'issue et répondra avec une explication claire.
+OpenFkr lira l'issue et répondra avec une explication claire.
 
 - **Résoudre une issue**
 
@@ -182,7 +182,7 @@ Dans une issue GitLab, dites :
   @openfork fix this
 ```
 
-OpenFork créera une nouvelle branche, mettra en œuvre les modifications et ouvrira une merge request avec les modifications.
+OpenFkr créera une nouvelle branche, mettra en œuvre les modifications et ouvrira une merge request avec les modifications.
 
 - **Revue de merge request**
 
@@ -192,4 +192,4 @@ Laissez le commentaire suivant sur une merge request GitLab.
   @openfork review this merge request
 ```
 
-OpenFork examinera la merge request et fournira des commentaires.
+OpenFkr examinera la merge request et fournira des commentaires.

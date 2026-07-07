@@ -752,7 +752,7 @@ const Favicon = () => {
     href: "/site.webmanifest"
   }), createComponent(Meta, {
     name: "apple-mobile-web-app-title",
-    content: "OpenFork"
+    content: "OpenFkr"
   })];
 };
 const Font = () => null;

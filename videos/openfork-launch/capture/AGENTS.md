@@ -1,4 +1,4 @@
-# OpenFork | The open source AI coding agent
+# OpenFkr | The open source AI coding agent
 
 Source: https://open-fork.vercel.app
 

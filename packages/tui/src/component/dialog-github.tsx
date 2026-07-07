@@ -37,7 +37,7 @@ export function DialogGithub() {
         message: [
           "Run: openfork github run",
           "",
-          "Execute an OpenFork task triggered via GitHub Actions.",
+          "Execute an OpenFkr task triggered via GitHub Actions.",
         ].join("\n"),
         duration: 6000,
       })

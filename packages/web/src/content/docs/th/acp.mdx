@@ -1,9 +1,9 @@
 ---
 title: การรองรับ ACP
-description: ใช้ OpenFork ในโปรแกรมแก้ไขที่รองรับ ACP
+description: ใช้ OpenFkr ในโปรแกรมแก้ไขที่รองรับ ACP
 ---
 
-OpenFork รองรับ [Agent Client Protocol](https://agentclientprotocol.com) (ACP) ซึ่งช่วยให้สามารถทำงานร่วมกับ editor และ IDE ต่างๆ ได้โดยตรง
+OpenFkr รองรับ [Agent Client Protocol](https://agentclientprotocol.com) (ACP) ซึ่งช่วยให้สามารถทำงานร่วมกับ editor และ IDE ต่างๆ ได้โดยตรง
 
 :::tip
 สำหรับรายชื่อเครื่องมือที่รองรับ ACP สามารถดูได้ที่ [ACP progress report](https://zed.dev/blog/acp-progress-report#available-now)
@@ -15,9 +15,9 @@ ACP เป็นมาตรฐานเปิดสำหรับการส�
 
 ## การกำหนดค่า
 
-ในการใช้ OpenFork ผ่าน ACP ให้กำหนดค่าโปรแกรมแก้ไขของคุณให้รันคำสั่ง `openfork acp`
+ในการใช้ OpenFkr ผ่าน ACP ให้กำหนดค่าโปรแกรมแก้ไขของคุณให้รันคำสั่ง `openfork acp`
 
-คำสั่งนี้จะเริ่ม OpenFork เป็น process ย่อยที่รองรับ ACP ซึ่งสื่อสารกับโปรแกรมแก้ไขของคุณผ่าน JSON-RPC ทาง stdio
+คำสั่งนี้จะเริ่ม OpenFkr เป็น process ย่อยที่รองรับ ACP ซึ่งสื่อสารกับโปรแกรมแก้ไขของคุณผ่าน JSON-RPC ทาง stdio
 
 นี่คือตัวอย่างสำหรับโปรแกรมแก้ไขยอดนิยมที่รองรับ ACP
 
@@ -30,7 +30,7 @@ ACP เป็นมาตรฐานเปิดสำหรับการส�
 ```json title="~/.config/zed/settings.json"
 {
   "agent_servers": {
-    "OpenFork": {
+    "OpenFkr": {
       "command": "openfork",
       "args": ["acp"]
     }
@@ -51,7 +51,7 @@ ACP เป็นมาตรฐานเปิดสำหรับการส�
         {
           "agent": {
             "custom": {
-              "name": "OpenFork",
+              "name": "OpenFkr",
               "command": {
                 "command": "openfork",
                 "args": ["acp"]
@@ -74,7 +74,7 @@ ACP เป็นมาตรฐานเปิดสำหรับการส�
 ```json title="acp.json"
 {
   "agent_servers": {
-    "OpenFork": {
+    "OpenFkr": {
       "command": "/absolute/path/bin/openfork",
       "args": ["acp"]
     }
@@ -82,7 +82,7 @@ ACP เป็นมาตรฐานเปิดสำหรับการส�
 }
 ```
 
-นี่เป็นการเปิดให้ตัวแทน 'OpenFork' ในเนื้อหาของตัวแทน AI Chat
+นี่เป็นการเปิดให้ตัวแทน 'OpenFkr' ในเนื้อหาของตัวแทน AI Chat
 
 ---
 
@@ -121,7 +121,7 @@ ACP เป็นมาตรฐานเปิดสำหรับการส�
 
 ### CodeCompanion.nvim
 
-ลองใช้ OpenFork ACP ใน [CodeCompanion.nvim](https://github.com/olimorris/codecompanion.nvim) ให้เพิ่มสิ่งต่อไปนี้ใน Neovim ของคุณ:
+ลองใช้ OpenFkr ACP ใน [CodeCompanion.nvim](https://github.com/olimorris/codecompanion.nvim) ให้เพิ่มสิ่งต่อไปนี้ใน Neovim ของคุณ:
 
 ```lua
 require("codecompanion").setup({
@@ -150,7 +150,7 @@ openfork ทำงานผ่าน ACP เหมือนกับใน termi
 
 - เครื่องมือใน (ไฟล์ไฟล์คำสั่งอื่นๆ)
 - คำอธิบายและคำสั่งสแลช
-- MCP แขกที่นี่คือข้อมูลเพิ่มเติมของ OpenFork ของคุณ
+- MCP แขกที่นี่คือข้อมูลเพิ่มเติมของ OpenFkr ของคุณ
 - กฎเฉพาะโครงการจาก `AGENTS.md`
 - คนจัดรูปแบบและ linters เวียนนา
 - ระบบตัวแทนและระบบ

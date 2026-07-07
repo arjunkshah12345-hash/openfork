@@ -31,7 +31,7 @@ export default defineConfig({
     configSchema(),
     solidJs(),
     starlight({
-      title: "OpenFork",
+      title: "OpenFkr",
       defaultLocale: "root",
       locales: {
         root: {

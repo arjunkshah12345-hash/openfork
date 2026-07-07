@@ -1,31 +1,31 @@
 ---
 title: GitLab
-description: Koristite OpenFork u GitLab problemima i zahtjevima za spajanje.
+description: Koristite OpenFkr u GitLab problemima i zahtjevima za spajanje.
 ---
 
-OpenFork se integriše sa vašim GitLab radnim tokom kroz vaš GitLab CI/CD cevovod ili sa GitLab Duo.
-U oba slučaja, OpenFork će se pokrenuti na vašim GitLab pokretačima.
+OpenFkr se integriše sa vašim GitLab radnim tokom kroz vaš GitLab CI/CD cevovod ili sa GitLab Duo.
+U oba slučaja, OpenFkr će se pokrenuti na vašim GitLab pokretačima.
 
 ---
 
 ## GitLab CI
 
-OpenFork radi u redovnom GitLab cevovodu. Možete ga ugraditi u cjevovod kao [CI komponenta](https://docs.gitlab.com/ee/ci/components/)
-Ovdje koristimo CI/CD komponentu kreiranu u zajednici za OpenFork — [nagyv/gitlab-openfork](https://gitlab.com/nagyv/gitlab-openfork).
+OpenFkr radi u redovnom GitLab cevovodu. Možete ga ugraditi u cjevovod kao [CI komponenta](https://docs.gitlab.com/ee/ci/components/)
+Ovdje koristimo CI/CD komponentu kreiranu u zajednici za OpenFkr — [nagyv/gitlab-openfork](https://gitlab.com/nagyv/gitlab-openfork).
 
 ---
 
 ### Funkcije
 
-- **Koristite prilagođenu konfiguraciju po poslu**: Konfigurirajte OpenFork s prilagođenim konfiguracijskim direktorijem, na primjer `./config/#custom-directory` da omogućite ili onemogućite funkcionalnost po OpenFork pozivanju.
-- **Minimalno podešavanje**: CI komponenta postavlja OpenFork u pozadini, samo trebate kreirati OpenFork konfiguraciju i početnu prompt.
+- **Koristite prilagođenu konfiguraciju po poslu**: Konfigurirajte OpenFkr s prilagođenim konfiguracijskim direktorijem, na primjer `./config/#custom-directory` da omogućite ili onemogućite funkcionalnost po OpenFkr pozivanju.
+- **Minimalno podešavanje**: CI komponenta postavlja OpenFkr u pozadini, samo trebate kreirati OpenFkr konfiguraciju i početnu prompt.
 - **Fleksibilno**: CI komponenta podržava nekoliko ulaza za prilagođavanje njenog ponašanja
 
 ---
 
 ### Podešavanje
 
-1. Sačuvajte JSON za autentifikaciju OpenFork kao CI varijable okruženja tipa datoteke pod **Postavke** > **CI/CD** > **Varijable**. Obavezno ih označite kao "Maskirane i skrivene".
+1. Sačuvajte JSON za autentifikaciju OpenFkr kao CI varijable okruženja tipa datoteke pod **Postavke** > **CI/CD** > **Varijable**. Obavezno ih označite kao "Maskirane i skrivene".
 2. Dodajte sljedeće u svoju `.gitlab-ci.yml` datoteku.
 
 ```yaml title=".gitlab-ci.yml"
@@ -33,7 +33,7 @@ include:
   - component: $CI_SERVER_FQDN/nagyv/gitlab-openfork/openfork@2
     inputs:
       config_dir: ${CI_PROJECT_DIR}/openfork-config
-      auth_json: $OPENFORK_AUTH_JSON # The variable name for your OpenFork authentication JSON
+      auth_json: $OPENFORK_AUTH_JSON # The variable name for your OpenFkr authentication JSON
       command: optional-custom-command
       message: "Your prompt here"
 ```
@@ -44,23 +44,23 @@ Za više unosa i slučajeva upotrebe [pogledajte dokumente docs](https://gitlab.
 
 ## GitLab Duo
 
-OpenFork se integriše sa vašim GitLab tokovom rada.
-Spomenite `@openfork` u komentaru i OpenFork će izvršiti zadatke unutar vašeg GitLab CI cevovoda.
+OpenFkr se integriše sa vašim GitLab tokovom rada.
+Spomenite `@openfork` u komentaru i OpenFkr će izvršiti zadatke unutar vašeg GitLab CI cevovoda.
 
 ---
 
 ### Funkcije
 
-- **Problemi trijaže**: Zamolite OpenFork da ispita problem i objasni vam ga.
-- **Popravi i implementiraj**: Zamolite OpenFork da popravi problem ili implementira funkciju.
+- **Problemi trijaže**: Zamolite OpenFkr da ispita problem i objasni vam ga.
+- **Popravi i implementiraj**: Zamolite OpenFkr da popravi problem ili implementira funkciju.
   To će kreirati novu granu i pokrenuti zahtjev za spajanje s promjenama.
-- **Secure**: OpenFork radi na vašim GitLab pokretačima.
+- **Secure**: OpenFkr radi na vašim GitLab pokretačima.
 
 ---
 
 ### Podešavanje
 
-OpenFork radi u vašem GitLab CI/CD cevovodu, evo šta će vam trebati da ga postavite:
+OpenFkr radi u vašem GitLab CI/CD cevovodu, evo šta će vam trebati da ga postavite:
 :::tip
 Pogledajte [**GitLab dokumente**](https://docs.gitlab.com/user/duo_agent_platform/agent_assistant/) za ažurirane upute.
 :::
@@ -88,7 +88,7 @@ Pogledajte [**GitLab dokumente**](https://docs.gitlab.com/user/duo_agent_platfor
       - apt-get install --yes glab
       - echo "Configuring glab"
       - echo $GITLAB_HOST
-      - echo "Creating OpenFork auth configuration"
+      - echo "Creating OpenFkr auth configuration"
       - mkdir --parents ~/.local/share/openfork
       - |
         cat > ~/.local/share/openfork/auth.json << EOF
@@ -101,10 +101,10 @@ Pogledajte [**GitLab dokumente**](https://docs.gitlab.com/user/duo_agent_platfor
         EOF
       - echo "Configuring git"
       - git config --global user.email "openfork@gitlab.com"
-      - git config --global user.name "OpenFork"
+      - git config --global user.name "OpenFkr"
       - echo "Testing glab"
       - glab issue list
-      - echo "Running OpenFork"
+      - echo "Running OpenFkr"
       - |
         openfork run "
         You are an AI assistant helping with GitLab operations.
@@ -155,7 +155,7 @@ Možete vidjeti [GitLab CLI agenti docs](https://docs.gitlab.com/user/duo_agent_
 
 ### Primjeri
 
-Evo nekoliko primjera kako možete koristiti OpenFork u GitLab.
+Evo nekoliko primjera kako možete koristiti OpenFkr u GitLab.
 :::tip
 Možete konfigurirati da koristite drugu frazu okidača od `@openfork`.
 :::
@@ -167,7 +167,7 @@ Možete konfigurirati da koristite drugu frazu okidača od `@openfork`.
   @openfork explain this issue
 ```
 
-OpenFork će pročitati problem i odgovoriti jasnim objašnjenjem.
+OpenFkr će pročitati problem i odgovoriti jasnim objašnjenjem.
 
 - **Reši problem**
   U izdanju GitLaba recite:
@@ -176,7 +176,7 @@ OpenFork će pročitati problem i odgovoriti jasnim objašnjenjem.
   @openfork fix this
 ```
 
-OpenFork će kreirati novu granu, implementirati promjene i otvoriti zahtjev za spajanje s promjenama.
+OpenFkr će kreirati novu granu, implementirati promjene i otvoriti zahtjev za spajanje s promjenama.
 
 - **Pregledajte zahtjeve za pridruživanje**
   Ostavite sljedeći komentar na zahtjev za spajanje GitLab-a.
@@ -185,4 +185,4 @@ OpenFork će kreirati novu granu, implementirati promjene i otvoriti zahtjev za 
   @openfork review this merge request
 ```
 
-OpenFork će pregledati zahtjev za spajanje i dati povratne informacije.
+OpenFkr će pregledati zahtjev za spajanje i dati povratne informacije.

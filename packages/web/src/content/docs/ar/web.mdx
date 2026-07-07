@@ -1,11 +1,11 @@
 ---
 title: الويب
-description: استخدام OpenFork في متصفحك.
+description: استخدام OpenFkr في متصفحك.
 ---
 
-يمكن تشغيل OpenFork كتطبيق ويب داخل متصفحك، ليمنحك تجربة البرمجة القوية بالذكاء الاصطناعي نفسها دون الحاجة إلى terminal.
+يمكن تشغيل OpenFkr كتطبيق ويب داخل متصفحك، ليمنحك تجربة البرمجة القوية بالذكاء الاصطناعي نفسها دون الحاجة إلى terminal.
 
-![OpenFork Web - جلسة جديدة](../../../assets/web/web-homepage-new-session.png)
+![OpenFkr Web - جلسة جديدة](../../../assets/web/web-homepage-new-session.png)
 
 ## البدء
 
@@ -15,7 +15,7 @@ description: استخدام OpenFork في متصفحك.
 openfork web
 ```
 
-يؤدي ذلك إلى تشغيل خادم محلي على `127.0.0.1` بمنفذ عشوائي متاح، ويفتح OpenFork تلقائيا في المتصفح الافتراضي لديك.
+يؤدي ذلك إلى تشغيل خادم محلي على `127.0.0.1` بمنفذ عشوائي متاح، ويفتح OpenFkr تلقائيا في المتصفح الافتراضي لديك.
 
 :::caution
 إذا لم يتم تعيين `OPENFORK_SERVER_PASSWORD` فسيكون الخادم دون حماية. هذا مناسب للاستخدام المحلي، لكنه يجب أن يكون مُعينا عند إتاحة الوصول عبر الشبكة.
@@ -33,7 +33,7 @@ openfork web
 
 ### المنفذ
 
-افتراضيا، يختار OpenFork منفذا متاحا. يمكنك تحديد منفذ:
+افتراضيا، يختار OpenFkr منفذا متاحا. يمكنك تحديد منفذ:
 
 ```bash
 openfork web --port 4096
@@ -41,13 +41,13 @@ openfork web --port 4096
 
 ### اسم المضيف
 
-افتراضيا، يرتبط الخادم بـ `127.0.0.1` (للاستخدام المحلي فقط). لجعل OpenFork متاحا على شبكتك:
+افتراضيا، يرتبط الخادم بـ `127.0.0.1` (للاستخدام المحلي فقط). لجعل OpenFkr متاحا على شبكتك:
 
 ```bash
 openfork web --hostname 0.0.0.0
 ```
 
-عند استخدام `0.0.0.0` سيعرض OpenFork كلا من عناوين الوصول المحلي وعناوين الشبكة:
+عند استخدام `0.0.0.0` سيعرض OpenFkr كلا من عناوين الوصول المحلي وعناوين الشبكة:
 
 ```
   Local access:       http://localhost:4096
@@ -92,19 +92,19 @@ OPENFORK_SERVER_PASSWORD=secret openfork web
 
 ## استخدام واجهة الويب
 
-بعد التشغيل، تتيح لك واجهة الويب الوصول إلى جلسات OpenFork الخاصة بك.
+بعد التشغيل، تتيح لك واجهة الويب الوصول إلى جلسات OpenFkr الخاصة بك.
 
 ### الجلسات
 
 اعرض جلساتك وأدرها من الصفحة الرئيسية. يمكنك رؤية الجلسات النشطة وبدء جلسات جديدة.
 
-![OpenFork Web - جلسة نشطة](../../../assets/web/web-homepage-active-session.png)
+![OpenFkr Web - جلسة نشطة](../../../assets/web/web-homepage-active-session.png)
 
 ### حالة الخادم
 
 انقر على "See Servers" لعرض الخوادم المتصلة وحالتها.
 
-![OpenFork Web - See Servers (عرض الخوادم)](../../../assets/web/web-homepage-see-servers.png)
+![OpenFkr Web - See Servers (عرض الخوادم)](../../../assets/web/web-homepage-see-servers.png)
 
 ---
 

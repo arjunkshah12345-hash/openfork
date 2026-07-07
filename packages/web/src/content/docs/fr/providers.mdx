@@ -1,17 +1,17 @@
 ---
 title: Fournisseurs
-description: Utiliser n’importe quel fournisseur LLM en OpenFork.
+description: Utiliser n’importe quel fournisseur LLM en OpenFkr.
 ---
 
 import config from "../../../../config.mjs"
 export const console = config.console
 
-OpenFork utilise [AI SDK](https://ai-sdk.dev/) et [Models.dev](https://models.dev) pour prendre en charge **75+ fournisseurs LLM** et prend en charge l'exécution de modèles locaux.
+OpenFkr utilise [AI SDK](https://ai-sdk.dev/) et [Models.dev](https://models.dev) pour prendre en charge **75+ fournisseurs LLM** et prend en charge l'exécution de modèles locaux.
 
 Pour ajouter un fournisseur, vous devez :
 
 1. Ajoutez les clés API pour le fournisseur à l'aide de la commande `/connect`.
-2. Configurez le fournisseur dans votre configuration OpenFork.
+2. Configurez le fournisseur dans votre configuration OpenFkr.
 
 ---
 
@@ -24,7 +24,7 @@ en `~/.local/share/openfork/auth.json`.
 
 ### Configuration
 
-Vous pouvez personnaliser les fournisseurs via la section `provider` de votre OpenFork
+Vous pouvez personnaliser les fournisseurs via la section `provider` de votre OpenFkr
 configuration.
 
 ---
@@ -48,13 +48,13 @@ Vous pouvez personnaliser la base URL pour n'importe quel fournisseur en défini
 
 ---
 
-## OpenFork Zen
+## OpenFkr Zen
 
-OpenFork Zen est une liste de modèles fournis par l'équipe OpenFork qui ont été
-testé et vérifié pour fonctionner correctement avec OpenFork. [En savoir plus](/docs/zen).
+OpenFkr Zen est une liste de modèles fournis par l'équipe OpenFkr qui ont été
+testé et vérifié pour fonctionner correctement avec OpenFkr. [En savoir plus](/docs/zen).
 
 :::tip
-Si vous êtes nouveau, nous vous recommandons de commencer par OpenFork Zen.
+Si vous êtes nouveau, nous vous recommandons de commencer par OpenFkr Zen.
 :::
 
 1. Exécutez la commande `/connect` dans le TUI, sélectionnez openfork et dirigez-vous vers [open-fork.vercel.app/auth](https://open-fork.vercel.app/auth).
@@ -80,16 +80,16 @@ Si vous êtes nouveau, nous vous recommandons de commencer par OpenFork Zen.
    /models
    ```
 
-Il fonctionne comme n’importe quel autre fournisseur dans OpenFork et son utilisation est totalement facultative.
+Il fonctionne comme n’importe quel autre fournisseur dans OpenFkr et son utilisation est totalement facultative.
 
 ---
 
-## OpenFork Go
+## OpenFkr Go
 
-OpenFork Go est un plan d'abonnement à faible coût qui offre un accès fiable aux modèles de codage ouverts populaires fournis par l'équipe OpenFork qui ont été
-testé et vérifié pour fonctionner correctement avec OpenFork.
+OpenFkr Go est un plan d'abonnement à faible coût qui offre un accès fiable aux modèles de codage ouverts populaires fournis par l'équipe OpenFkr qui ont été
+testé et vérifié pour fonctionner correctement avec OpenFkr.
 
-1. Exécutez la commande `/connect` dans le TUI, sélectionnez `OpenFork Go` et rendez-vous sur [open-fork.vercel.app/auth](https://open-fork.vercel.app/zen).
+1. Exécutez la commande `/connect` dans le TUI, sélectionnez `OpenFkr Go` et rendez-vous sur [open-fork.vercel.app/auth](https://open-fork.vercel.app/zen).
 
    ```txt
    /connect
@@ -112,7 +112,7 @@ testé et vérifié pour fonctionner correctement avec OpenFork.
    /models
    ```
 
-Il fonctionne comme n’importe quel autre fournisseur dans OpenFork et son utilisation est totalement facultative.
+Il fonctionne comme n’importe quel autre fournisseur dans OpenFkr et son utilisation est totalement facultative.
 
 ---
 
@@ -156,7 +156,7 @@ Vous ne voyez pas de fournisseur ici ? Soumettez un PR.
 
 ### Amazon Bedrock
 
-Pour utiliser Amazon Bedrock avec OpenFork :
+Pour utiliser Amazon Bedrock avec OpenFkr :
 
 1. Rendez-vous sur le **Catalogue de modèles** dans la console Amazon Bedrock et demandez
    accédez aux modèles que vous souhaitez.
@@ -314,7 +314,7 @@ Pour les profils d'inférence personnalisés, utilisez le nom du modèle et du f
    ```
 
 :::info
-L'utilisation de votre abonnement Claude Pro/Max dans OpenFork n'est pas officiellement prise en charge par [Anthropic](https://anthropic.com).
+L'utilisation de votre abonnement Claude Pro/Max dans OpenFkr n'est pas officiellement prise en charge par [Anthropic](https://anthropic.com).
 :::
 
 ##### Utilisation des clés API
@@ -736,7 +736,7 @@ Sélectionnez **OAuth** et votre navigateur s'ouvrira pour autorisation.
 
 1.  Accédez à [GitLab Paramètres utilisateur > Jetons d'accès](https://gitlab.com/-/user_settings/personal_access_tokens)
 2.  Cliquez sur **Ajouter un nouveau jeton**
-3.  Nom : `OpenFork`, Portées : `api`
+3.  Nom : `OpenFkr`, Portées : `api`
 4.  Copiez le jeton (commence par `glpat-`)
 5.  Entrez-le dans le terminal
 
@@ -762,8 +762,8 @@ pour stocker le jeton dans le stockage d'authentification openfork.
 ##### GitLab auto-hébergé
 
 :::note[note de conformité]
-OpenFork utilise un petit modèle pour certaines tâches d'IA telles que la génération du titre de la session.
-Il est configuré pour utiliser gpt-5-nano par défaut, hébergé par Zen. Pour verrouiller OpenFork
+OpenFkr utilise un petit modèle pour certaines tâches d'IA telles que la génération du titre de la session.
+Il est configuré pour utiliser gpt-5-nano par défaut, hébergé par Zen. Pour verrouiller OpenFkr
 pour utiliser uniquement votre propre instance hébergée par GitLab, ajoutez ce qui suit à votre
 Fichier `openfork.jsonc`. Il est également recommandé de désactiver le partage de session.
 
@@ -896,7 +896,7 @@ Certains modèles doivent être activés manuellement dans vos [GitHub Copilot p
 
 ### Google Vertex AI
 
-Pour utiliser Google Vertex AI avec OpenFork :
+Pour utiliser Google Vertex AI avec OpenFkr :
 
 1. Rendez-vous sur **Model Garden** dans Google Cloud Console et vérifiez les
    modèles disponibles dans votre région.
@@ -1078,7 +1078,7 @@ Helicone prend en charge les en-têtes personnalisés pour des fonctionnalités 
 
 ##### Suivi des sessions
 
-La fonctionnalité [Sessions](https://docs.helicone.ai/features/sessions) d'Helicone vous permet de regrouper les requêtes LLM associées. Utilisez le plugin [openfork-helicone-session](https://github.com/H2Shami/openfork-helicone-session) pour enregistrer automatiquement chaque conversation OpenFork en tant que session dans Helicone.
+La fonctionnalité [Sessions](https://docs.helicone.ai/features/sessions) d'Helicone vous permet de regrouper les requêtes LLM associées. Utilisez le plugin [openfork-helicone-session](https://github.com/H2Shami/openfork-helicone-session) pour enregistrer automatiquement chaque conversation OpenFkr en tant que session dans Helicone.
 
 ```bash
 npm install -g openfork-helicone-session
@@ -1092,7 +1092,7 @@ Ajoutez-le à votre configuration.
 }
 ```
 
-Le plugin injecte les en-têtes `Helicone-Session-Id` et `Helicone-Session-Name` dans vos requêtes. Sur la page Sessions d'Helicone, vous verrez chaque conversation OpenFork répertoriée comme une session distincte.
+Le plugin injecte les en-têtes `Helicone-Session-Id` et `Helicone-Session-Name` dans vos requêtes. Sur la page Sessions d'Helicone, vous verrez chaque conversation OpenFkr répertoriée comme une session distincte.
 
 ##### En-têtes Helicone communs
 
@@ -1296,7 +1296,7 @@ Pour utiliser Kimi K2 de Moonshot AI :
 Vous pouvez configurer openfork pour utiliser des modèles locaux via Ollama.
 
 :::tip
-Ollama peut se configurer automatiquement pour OpenFork. Voir les [documents d'intégration Ollama](https://docs.ollama.com/integrations/openfork) pour plus de détails.
+Ollama peut se configurer automatiquement pour OpenFkr. Voir les [documents d'intégration Ollama](https://docs.ollama.com/integrations/openfork) pour plus de détails.
 :::
 
 ```json title="openfork.jsonc" "ollama" {5, 6, 8, 10-14}
@@ -1335,13 +1335,13 @@ Si les appels d'outils ne fonctionnent pas, essayez d'augmenter `num_ctx` dans O
 
 ### Ollama Cloud
 
-Pour utiliser Ollama Cloud avec OpenFork :
+Pour utiliser Ollama Cloud avec OpenFkr :
 
 1. Rendez-vous sur [https://ollama.com/](https://ollama.com/) et connectez-vous ou créez un compte.
 
 2. Accédez à **Paramètres** > **Clés** et cliquez sur **Ajouter une clé API** pour générer une nouvelle clé API.
 
-3. Copiez la clé API à utiliser dans OpenFork.
+3. Copiez la clé API à utiliser dans OpenFkr.
 
 4. Exécutez la commande `/connect` et recherchez **Ollama Cloud**.
 
@@ -1358,7 +1358,7 @@ Pour utiliser Ollama Cloud avec OpenFork :
    └ enter
    ```
 
-6. **Important** : Avant d'utiliser des modèles cloud dans OpenFork, vous devez extraire les informations du modèle localement :
+6. **Important** : Avant d'utiliser des modèles cloud dans OpenFkr, vous devez extraire les informations du modèle localement :
 
    ```bash
    ollama pull gpt-oss:20b-cloud
@@ -1405,19 +1405,19 @@ Si vous disposez déjà d'une clé API, vous pouvez sélectionner **Entrer manue
 
 ---
 
-### OpenFork Zen
+### OpenFkr Zen
 
-OpenFork Zen est une liste de modèles testés et vérifiés fournie par l'équipe OpenFork. [En savoir plus](/docs/zen).
+OpenFkr Zen est une liste de modèles testés et vérifiés fournie par l'équipe OpenFkr. [En savoir plus](/docs/zen).
 
-1. Connectez-vous à **<a href={console}>OpenFork Zen</a>** et cliquez sur **Créer une clé API**.
+1. Connectez-vous à **<a href={console}>OpenFkr Zen</a>** et cliquez sur **Créer une clé API**.
 
-2. Exécutez la commande `/connect` et recherchez **OpenFork Zen**.
+2. Exécutez la commande `/connect` et recherchez **OpenFkr Zen**.
 
    ```txt
    /connect
    ```
 
-3. Entrez votre clé OpenFork API.
+3. Entrez votre clé OpenFkr API.
 
    ```txt
    ┌ API key
@@ -1977,7 +1977,7 @@ Détails de configuration :
 - **limit.context** : nombre maximal de jetons d'entrée acceptés par le modèle.
 - **limit.output** : nombre maximal de jetons que le modèle peut générer.
 
-Les champs `limit` permettent à OpenFork de comprendre la quantité de contexte qu'il vous reste. Les fournisseurs standard les extraient automatiquement de models.dev.
+Les champs `limit` permettent à OpenFkr de comprendre la quantité de contexte qu'il vous reste. Les fournisseurs standard les extraient automatiquement de models.dev.
 
 ---
 

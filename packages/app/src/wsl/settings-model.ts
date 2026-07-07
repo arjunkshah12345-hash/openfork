@@ -53,8 +53,8 @@ export const wslRuntimeRetryable = (runtime: WslServerRuntime) =>
 
 export function wslOpenforkAction(check?: WslOpenforkCheck) {
   if (!check) return
-  if (!check.resolvedPath) return "Install OpenFork"
-  if (check.matchesDesktop === false) return "Update OpenFork"
+  if (!check.resolvedPath) return "Install OpenFkr"
+  if (check.matchesDesktop === false) return "Update OpenFkr"
 }
 
 export function wslDistroReady(state: WslServersState | undefined, name: string) {

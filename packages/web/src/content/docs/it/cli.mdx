@@ -1,17 +1,17 @@
 ---
 title: CLI
-description: Opzioni e comandi della CLI di OpenFork.
+description: Opzioni e comandi della CLI di OpenFkr.
 ---
 
 import { Tabs, TabItem } from "@astrojs/starlight/components"
 
-La CLI di OpenFork, per impostazione predefinita, avvia la [TUI](/docs/tui) quando viene eseguita senza argomenti.
+La CLI di OpenFkr, per impostazione predefinita, avvia la [TUI](/docs/tui) quando viene eseguita senza argomenti.
 
 ```bash
 openfork
 ```
 
-Ma accetta anche i comandi documentati in questa pagina. Questo ti permette di interagire con OpenFork in modo programmatico.
+Ma accetta anche i comandi documentati in questa pagina. Questo ti permette di interagire con OpenFkr in modo programmatico.
 
 ```bash
 openfork run "Explain how closures work in JavaScript"
@@ -21,7 +21,7 @@ openfork run "Explain how closures work in JavaScript"
 
 ### tui
 
-Avvia l'interfaccia testuale di OpenFork (interfaccia utente da terminale).
+Avvia l'interfaccia testuale di OpenFkr (interfaccia utente da terminale).
 
 ```bash
 openfork [project]
@@ -44,13 +44,13 @@ openfork [project]
 
 ## Comandi
 
-La CLI di OpenFork include anche i seguenti comandi.
+La CLI di OpenFkr include anche i seguenti comandi.
 
 ---
 
 ### agent
 
-Gestisci gli agenti per OpenFork.
+Gestisci gli agenti per OpenFkr.
 
 ```bash
 openfork agent [command]
@@ -60,13 +60,13 @@ openfork agent [command]
 
 ### attach
 
-Collega un terminale a un backend server di OpenFork già in esecuzione avviato tramite i comandi `serve` o `web`.
+Collega un terminale a un backend server di OpenFkr già in esecuzione avviato tramite i comandi `serve` o `web`.
 
 ```bash
 openfork attach [url]
 ```
 
-Questo consente di usare la TUI con un backend OpenFork remoto. Per esempio:
+Questo consente di usare la TUI con un backend OpenFkr remoto. Per esempio:
 
 ```bash
 # Start the backend server for web/mobile access
@@ -123,13 +123,13 @@ openfork auth [command]
 
 #### login
 
-OpenFork si basa sull'elenco provider di [Models.dev](https://models.dev), quindi puoi usare `openfork auth login` per configurare le API key per qualunque provider tu voglia usare. Le credenziali vengono salvate in `~/.local/share/openfork/auth.json`.
+OpenFkr si basa sull'elenco provider di [Models.dev](https://models.dev), quindi puoi usare `openfork auth login` per configurare le API key per qualunque provider tu voglia usare. Le credenziali vengono salvate in `~/.local/share/openfork/auth.json`.
 
 ```bash
 openfork auth login
 ```
 
-Quando OpenFork si avvia, carica i provider dal file delle credenziali e, se presenti, anche eventuali key definite nell'ambiente o in un file `.env` nel progetto.
+Quando OpenFkr si avvia, carica i provider dal file delle credenziali e, se presenti, anche eventuali key definite nell'ambiente o in un file `.env` nel progetto.
 
 ---
 
@@ -305,7 +305,7 @@ openfork models anthropic
 | <nobr><code>{"--refresh"}</code></nobr> | Aggiorna la cache modelli da models.dev            |
 | <nobr><code>{"--verbose"}</code></nobr> | Output più verboso (include metadati come i costi) |
 
-Usa `--refresh` per aggiornare l'elenco modelli in cache. È utile quando nuovi modelli vengono aggiunti a un provider e vuoi vederli in OpenFork.
+Usa `--refresh` per aggiornare l'elenco modelli in cache. È utile quando nuovi modelli vengono aggiunti a un provider e vuoi vederli in OpenFkr.
 
 ```bash
 openfork models --refresh
@@ -363,7 +363,7 @@ openfork run --attach http://localhost:4096 "Explain async/await in JavaScript"
 
 ### serve
 
-Avvia un server OpenFork headless per accesso via API. Vedi le [server docs](/docs/server) per l'interfaccia HTTP completa.
+Avvia un server OpenFkr headless per accesso via API. Vedi le [server docs](/docs/server) per l'interfaccia HTTP completa.
 
 ```bash
 openfork serve
@@ -384,7 +384,7 @@ Avvia un server HTTP che espone accesso API alle funzionalità di openfork senza
 
 ### session
 
-Gestisci le sessioni OpenFork.
+Gestisci le sessioni OpenFkr.
 
 ```bash
 openfork session [command]
@@ -394,7 +394,7 @@ openfork session [command]
 
 #### list
 
-Elenca tutte le sessioni OpenFork.
+Elenca tutte le sessioni OpenFkr.
 
 ```bash
 openfork session list
@@ -411,7 +411,7 @@ openfork session list
 
 ### stats
 
-Mostra statistiche di utilizzo token e costo per le sessioni OpenFork.
+Mostra statistiche di utilizzo token e costo per le sessioni OpenFkr.
 
 ```bash
 openfork stats
@@ -442,13 +442,13 @@ Se non fornisci un ID sessione, ti verrà chiesto di selezionare tra le sessioni
 
 ### import
 
-Importa i dati di sessione da un file JSON o da un URL di condivisione OpenFork.
+Importa i dati di sessione da un file JSON o da un URL di condivisione OpenFkr.
 
 ```bash
 openfork import <file>
 ```
 
-Puoi importare da un file locale o da un URL di condivisione OpenFork.
+Puoi importare da un file locale o da un URL di condivisione OpenFkr.
 
 ```bash
 openfork import session.json
@@ -459,13 +459,13 @@ openfork import https://opncd.ai/s/abc123
 
 ### web
 
-Avvia un server OpenFork headless con interfaccia web.
+Avvia un server OpenFkr headless con interfaccia web.
 
 ```bash
 openfork web
 ```
 
-Avvia un server HTTP e apre un browser per accedere a OpenFork tramite interfaccia web. Imposta `OPENFORK_SERVER_PASSWORD` per abilitare HTTP basic auth (username di default `openfork`).
+Avvia un server HTTP e apre un browser per accedere a OpenFkr tramite interfaccia web. Imposta `OPENFORK_SERVER_PASSWORD` per abilitare HTTP basic auth (username di default `openfork`).
 
 #### Flag
 
@@ -500,7 +500,7 @@ Questo comando avvia un server ACP che comunica via stdin/stdout usando nd-JSON.
 
 ### uninstall
 
-Disinstalla OpenFork e rimuove tutti i file correlati.
+Disinstalla OpenFkr e rimuove tutti i file correlati.
 
 ```bash
 openfork uninstall
@@ -560,7 +560,7 @@ La CLI di openfork accetta i seguenti flag globali.
 
 ## Variabili d'ambiente
 
-OpenFork può essere configurato tramite variabili d'ambiente.
+OpenFkr può essere configurato tramite variabili d'ambiente.
 
 | Variabile                             | Tipo    | Descrizione                                                 |
 | ------------------------------------- | ------- | ----------------------------------------------------------- |

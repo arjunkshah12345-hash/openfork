@@ -32,7 +32,7 @@ export namespace AWS {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          FromEmailAddress: `OpenFork Zen <contact@anoma.ly>`,
+          FromEmailAddress: `OpenFkr Zen <contact@anoma.ly>`,
           Destination: {
             ToAddresses: [input.to],
           },

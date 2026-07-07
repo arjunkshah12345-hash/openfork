@@ -1,4 +1,4 @@
-import type { OpenForkEventEncoded } from "@openfork-ai/protocol/groups/event"
+import type { OpenFkrEventEncoded } from "@openfork-ai/protocol/groups/event"
 
 export type JsonValue =
   | null
@@ -2538,7 +2538,7 @@ export type SkillsListOutput = {
   }>
 }
 
-export type EventsSubscribeOutput = OpenForkEventEncoded
+export type EventsSubscribeOutput = OpenFkrEventEncoded
 
 export type PtysListInput = {
   readonly location?: {

@@ -1,33 +1,33 @@
 ---
 title: GitLab
-description: Utilice OpenFork en problemas GitLab y solicitudes de fusión.
+description: Utilice OpenFkr en problemas GitLab y solicitudes de fusión.
 ---
 
-OpenFork se integra con su flujo de trabajo GitLab a través de su canal de CI/CD GitLab o con GitLab Duo.
+OpenFkr se integra con su flujo de trabajo GitLab a través de su canal de CI/CD GitLab o con GitLab Duo.
 
-En ambos casos, OpenFork se ejecutará en tus corredores GitLab.
+En ambos casos, OpenFkr se ejecutará en tus corredores GitLab.
 
 ---
 
 ## GitLab CI
 
-OpenFork funciona en una tubería GitLab normal. Puede integrarlo en una canalización como un [componente de CI](https://docs.gitlab.com/ee/ci/components/)
+OpenFkr funciona en una tubería GitLab normal. Puede integrarlo en una canalización como un [componente de CI](https://docs.gitlab.com/ee/ci/components/)
 
-Aquí estamos utilizando un componente CI/CD creado por la comunidad para OpenFork — [nagyv/gitlab-openfork](https://gitlab.com/nagyv/gitlab-openfork).
+Aquí estamos utilizando un componente CI/CD creado por la comunidad para OpenFkr — [nagyv/gitlab-openfork](https://gitlab.com/nagyv/gitlab-openfork).
 
 ---
 
 ### Características
 
-- **Usar configuración personalizada por trabajo**: configure OpenFork con un directorio de configuración personalizado, por ejemplo `./config/#custom-directory` para habilitar o deshabilitar la funcionalidad por invocación de OpenFork.
-- **Configuración mínima**: el componente CI configura OpenFork en segundo plano, solo necesita crear la configuración OpenFork y el mensaje inicial.
+- **Usar configuración personalizada por trabajo**: configure OpenFkr con un directorio de configuración personalizado, por ejemplo `./config/#custom-directory` para habilitar o deshabilitar la funcionalidad por invocación de OpenFkr.
+- **Configuración mínima**: el componente CI configura OpenFkr en segundo plano, solo necesita crear la configuración OpenFkr y el mensaje inicial.
 - **Flexible**: el componente CI admite varias entradas para personalizar su comportamiento
 
 ---
 
 ### Configuración
 
-1. Guarde su OpenFork autenticación JSON como variables de entorno de CI de tipo de archivo en **Configuración** > **CI/CD** > **Variables**. Asegúrate de marcarlos como "Enmascarados y ocultos".
+1. Guarde su OpenFkr autenticación JSON como variables de entorno de CI de tipo de archivo en **Configuración** > **CI/CD** > **Variables**. Asegúrate de marcarlos como "Enmascarados y ocultos".
 2. Agregue lo siguiente a su archivo `.gitlab-ci.yml`.
 
    ```yaml title=".gitlab-ci.yml"
@@ -35,7 +35,7 @@ Aquí estamos utilizando un componente CI/CD creado por la comunidad para OpenFo
      - component: $CI_SERVER_FQDN/nagyv/gitlab-openfork/openfork@2
        inputs:
          config_dir: ${CI_PROJECT_DIR}/openfork-config
-         auth_json: $OPENFORK_AUTH_JSON # The variable name for your OpenFork authentication JSON
+         auth_json: $OPENFORK_AUTH_JSON # The variable name for your OpenFkr authentication JSON
          command: optional-custom-command
          message: "Your prompt here"
    ```
@@ -46,23 +46,23 @@ Para obtener más entradas y casos de uso, [consulte los documentos](https://git
 
 ## GitLab Duo
 
-OpenFork se integra con su flujo de trabajo GitLab.
-Mencione `@openfork` en un comentario y OpenFork ejecutará tareas dentro de su canal de CI GitLab.
+OpenFkr se integra con su flujo de trabajo GitLab.
+Mencione `@openfork` en un comentario y OpenFkr ejecutará tareas dentro de su canal de CI GitLab.
 
 ---
 
 ### Características
 
-- **Clasificación de problemas**: Pídele a OpenFork que investigue un problema y te lo explique.
-- **Reparar e implementar**: pídale a OpenFork que solucione un problema o implemente una función.
+- **Clasificación de problemas**: Pídele a OpenFkr que investigue un problema y te lo explique.
+- **Reparar e implementar**: pídale a OpenFkr que solucione un problema o implemente una función.
   Creará una nueva rama y generará una solicitud de fusión con los cambios.
-- **Seguro**: OpenFork se ejecuta en tus corredores GitLab.
+- **Seguro**: OpenFkr se ejecuta en tus corredores GitLab.
 
 ---
 
 ### Configuración
 
-OpenFork se ejecuta en su canalización de CI/CD GitLab. Esto es lo que necesitará para configurarlo:
+OpenFkr se ejecuta en su canalización de CI/CD GitLab. Esto es lo que necesitará para configurarlo:
 
 :::tip
 Consulte los [**GitLab documentos**](https://docs.gitlab.com/user/duo_agent_platform/agent_assistant/) para obtener instrucciones actualizadas.
@@ -91,7 +91,7 @@ Consulte los [**GitLab documentos**](https://docs.gitlab.com/user/duo_agent_plat
       - apt-get install --yes glab
       - echo "Configuring glab"
       - echo $GITLAB_HOST
-      - echo "Creating OpenFork auth configuration"
+      - echo "Creating OpenFkr auth configuration"
       - mkdir --parents ~/.local/share/openfork
       - |
         cat > ~/.local/share/openfork/auth.json << EOF
@@ -104,10 +104,10 @@ Consulte los [**GitLab documentos**](https://docs.gitlab.com/user/duo_agent_plat
         EOF
       - echo "Configuring git"
       - git config --global user.email "openfork@gitlab.com"
-      - git config --global user.name "OpenFork"
+      - git config --global user.name "OpenFkr"
       - echo "Testing glab"
       - glab issue list
-      - echo "Running OpenFork"
+      - echo "Running OpenFkr"
       - |
         openfork run "
         You are an AI assistant helping with GitLab operations.
@@ -158,7 +158,7 @@ Puede consultar los [GitLab CLI documentos de los agentes](https://docs.gitlab.c
 
 ### Ejemplos
 
-A continuación se muestran algunos ejemplos de cómo puede utilizar OpenFork en GitLab.
+A continuación se muestran algunos ejemplos de cómo puede utilizar OpenFkr en GitLab.
 
 :::tip
 Puede configurarlo para utilizar una frase de activación diferente a `@openfork`.
@@ -172,7 +172,7 @@ Puede configurarlo para utilizar una frase de activación diferente a `@openfork
   @openfork explain this issue
   ```
 
-  OpenFork leerá el problema y responderá con una explicación clara.
+  OpenFkr leerá el problema y responderá con una explicación clara.
 
 - **Solucionar un problema**
 
@@ -182,7 +182,7 @@ Puede configurarlo para utilizar una frase de activación diferente a `@openfork
   @openfork fix this
   ```
 
-  OpenFork creará una nueva rama, implementará los cambios y abrirá una solicitud de fusión con los cambios.
+  OpenFkr creará una nueva rama, implementará los cambios y abrirá una solicitud de fusión con los cambios.
 
 - **Revisar solicitudes de fusión**
 
@@ -192,4 +192,4 @@ Puede configurarlo para utilizar una frase de activación diferente a `@openfork
   @openfork review this merge request
   ```
 
-  OpenFork revisará la solicitud de fusión y brindará comentarios.
+  OpenFkr revisará la solicitud de fusión y brindará comentarios.

@@ -1239,7 +1239,7 @@ it.instance(
     expect(providers[ProviderV2.ID.make("nvidia")].options.headers).toEqual({
       "HTTP-Referer": "https://open-fork.vercel.app/",
       "X-Title": "openfork",
-      "X-BILLING-INVOKE-ORIGIN": "OpenFork",
+      "X-BILLING-INVOKE-ORIGIN": "OpenFkr",
     })
   }),
   { config: { provider: { nvidia: { options: { apiKey: "test-api-key" } } } } },
@@ -1252,7 +1252,7 @@ it.instance(
     expect(providers[ProviderV2.ID.make("nvidia")].options.headers).toEqual({
       "HTTP-Referer": "https://open-fork.vercel.app/",
       "X-Title": "openfork",
-      "X-BILLING-INVOKE-ORIGIN": "OpenFork",
+      "X-BILLING-INVOKE-ORIGIN": "OpenFkr",
     })
   }),
   { config: { provider: { nvidia: { options: { apiKey: "test-api-key", baseURL: "http://localhost:8000/v1" } } } } },

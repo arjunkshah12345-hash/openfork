@@ -7,7 +7,7 @@
       <stop offset="100%" stop-color="#6c63ff"/>
     </linearGradient>
   </defs>
-  <text x="600" y="280" font-family="system-ui, sans-serif" font-size="64" fill="#ffffff" text-anchor="middle" font-weight="700">OpenFork</text>
+  <text x="600" y="280" font-family="system-ui, sans-serif" font-size="64" fill="#ffffff" text-anchor="middle" font-weight="700">OpenFkr</text>
   <text x="600" y="350" font-family="system-ui, sans-serif" font-size="28" fill="#8b949e" text-anchor="middle">The open source AI coding agent</text>
   <text x="600" y="420" font-family="monospace" font-size="20" fill="#58a6ff" text-anchor="middle">curl -fsSL https://open-fork.vercel.app/install | bash</text>
 </svg>

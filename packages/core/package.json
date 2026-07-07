@@ -1,6 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
-  "version": "1.17.35",
+  "version": "1.17.36",
   "name": "@openfork-ai/core",
   "type": "module",
   "license": "MIT",

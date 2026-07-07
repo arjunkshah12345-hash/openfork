@@ -1,17 +1,17 @@
 ---
 title: CLI
-description: Opciones y comandos de la CLI de OpenFork.
+description: Opciones y comandos de la CLI de OpenFkr.
 ---
 
 import { Tabs, TabItem } from "@astrojs/starlight/components"
 
-La CLI de OpenFork de forma predeterminada inicia el [TUI](/docs/tui) cuando se ejecuta sin ningún argumento.
+La CLI de OpenFkr de forma predeterminada inicia el [TUI](/docs/tui) cuando se ejecuta sin ningún argumento.
 
 ```bash
 openfork
 ```
 
-Pero también acepta comandos como se documenta en esta página. Esto le permite interactuar con OpenFork mediante programación.
+Pero también acepta comandos como se documenta en esta página. Esto le permite interactuar con OpenFkr mediante programación.
 
 ```bash
 openfork run "Explain how closures work in JavaScript"
@@ -21,7 +21,7 @@ openfork run "Explain how closures work in JavaScript"
 
 ### tui
 
-Inicie la interfaz de usuario del terminal OpenFork.
+Inicie la interfaz de usuario del terminal OpenFkr.
 
 ```bash
 openfork [project]
@@ -44,13 +44,13 @@ openfork [project]
 
 ## Comandos
 
-La CLI de OpenFork también tiene los siguientes comandos.
+La CLI de OpenFkr también tiene los siguientes comandos.
 
 ---
 
 ### agent
 
-Administrar agentes para OpenFork.
+Administrar agentes para OpenFkr.
 
 ```bash
 openfork agent [command]
@@ -60,13 +60,13 @@ openfork agent [command]
 
 ### attach
 
-Conecte una terminal a un servidor backend OpenFork que ya se esté ejecutando y iniciado mediante los comandos `serve` o `web`.
+Conecte una terminal a un servidor backend OpenFkr que ya se esté ejecutando y iniciado mediante los comandos `serve` o `web`.
 
 ```bash
 openfork attach [url]
 ```
 
-Esto permite usar TUI con un backend remoto OpenFork. Por ejemplo:
+Esto permite usar TUI con un backend remoto OpenFkr. Por ejemplo:
 
 ```bash
 # Start the backend server for web/mobile access
@@ -123,13 +123,13 @@ openfork auth [command]
 
 #### login
 
-OpenFork funciona con la lista de proveedores en [Models.dev](https://models.dev), por lo que puede usar `openfork auth login` para configurar las claves API para cualquier proveedor que desee utilizar. Esto se almacena en `~/.local/share/openfork/auth.json`.
+OpenFkr funciona con la lista de proveedores en [Models.dev](https://models.dev), por lo que puede usar `openfork auth login` para configurar las claves API para cualquier proveedor que desee utilizar. Esto se almacena en `~/.local/share/openfork/auth.json`.
 
 ```bash
 openfork auth login
 ```
 
-Cuando se inicia OpenFork, carga los proveedores desde el archivo de credenciales. Y si hay claves definidas en sus entornos o un archivo `.env` en su proyecto.
+Cuando se inicia OpenFkr, carga los proveedores desde el archivo de credenciales. Y si hay claves definidas en sus entornos o un archivo `.env` en su proyecto.
 
 ---
 
@@ -305,7 +305,7 @@ openfork models anthropic
 | <nobr><code>{"--refresh"}</code></nobr> | Actualizar la caché de modelos desde models.dev                             |
 | <nobr><code>{"--verbose"}</code></nobr> | Utilice una salida del modelo más detallada (incluye metadatos como costos) |
 
-Utilice el indicador `--refresh` para actualizar la lista de modelos almacenados en caché. Esto es útil cuando se han agregado nuevos modelos a un proveedor y desea verlos en OpenFork.
+Utilice el indicador `--refresh` para actualizar la lista de modelos almacenados en caché. Esto es útil cuando se han agregado nuevos modelos a un proveedor y desea verlos en OpenFkr.
 
 ```bash
 openfork models --refresh
@@ -363,7 +363,7 @@ openfork run --attach http://localhost:4096 "Explain async/await in JavaScript"
 
 ### serve
 
-Inicie un servidor OpenFork sin cabeza para acceso API. Consulte los [documentos del servidor](/docs/server) para conocer la interfaz HTTP completa.
+Inicie un servidor OpenFkr sin cabeza para acceso API. Consulte los [documentos del servidor](/docs/server) para conocer la interfaz HTTP completa.
 
 ```bash
 openfork serve
@@ -384,7 +384,7 @@ Esto inicia un servidor HTTP que proporciona acceso API a la funcionalidad openf
 
 ### session
 
-Administrar OpenFork sesiones.
+Administrar OpenFkr sesiones.
 
 ```bash
 openfork session [command]
@@ -394,7 +394,7 @@ openfork session [command]
 
 #### list
 
-Enumere todas las sesiones OpenFork.
+Enumere todas las sesiones OpenFkr.
 
 ```bash
 openfork session list
@@ -411,7 +411,7 @@ openfork session list
 
 ### stats
 
-Muestre el uso de tokens y las estadísticas de costos para sus sesiones OpenFork.
+Muestre el uso de tokens y las estadísticas de costos para sus sesiones OpenFkr.
 
 ```bash
 openfork stats
@@ -442,13 +442,13 @@ Si no proporciona una ID de sesión, se le pedirá que seleccione entre las sesi
 
 ### import
 
-Importe datos de sesión desde un archivo JSON o una URL compartida OpenFork.
+Importe datos de sesión desde un archivo JSON o una URL compartida OpenFkr.
 
 ```bash
 openfork import <file>
 ```
 
-Puede importar desde un archivo local o una URL compartida OpenFork.
+Puede importar desde un archivo local o una URL compartida OpenFkr.
 
 ```bash
 openfork import session.json
@@ -459,13 +459,13 @@ openfork import https://opncd.ai/s/abc123
 
 ### web
 
-Inicie un servidor OpenFork sin cabeza con una interfaz web.
+Inicie un servidor OpenFkr sin cabeza con una interfaz web.
 
 ```bash
 openfork web
 ```
 
-Esto inicia un servidor HTTP y abre un navegador web para acceder a OpenFork a través de una interfaz web. Configure `OPENFORK_SERVER_PASSWORD` para habilitar la autenticación básica HTTP (el nombre de usuario predeterminado es `openfork`).
+Esto inicia un servidor HTTP y abre un navegador web para acceder a OpenFkr a través de una interfaz web. Configure `OPENFORK_SERVER_PASSWORD` para habilitar la autenticación básica HTTP (el nombre de usuario predeterminado es `openfork`).
 
 #### Opciones
 
@@ -500,7 +500,7 @@ Este comando inicia un servidor ACP que se comunica a través de stdin/stdout us
 
 ### uninstall
 
-Desinstale OpenFork y elimine todos los archivos relacionados.
+Desinstale OpenFkr y elimine todos los archivos relacionados.
 
 ```bash
 openfork uninstall
@@ -547,7 +547,7 @@ openfork upgrade v0.1.48
 
 ## Opciones globales
 
-La CLI de OpenFork toma las siguientes banderas globales.
+La CLI de OpenFkr toma las siguientes banderas globales.
 
 | Opción                                     | Corta | Descripción                                  |
 | ------------------------------------------ | ----- | -------------------------------------------- |
@@ -560,7 +560,7 @@ La CLI de OpenFork toma las siguientes banderas globales.
 
 ## Variables de entorno
 
-OpenFork se puede configurar mediante variables de entorno.
+OpenFkr se puede configurar mediante variables de entorno.
 
 | Variable                              | Type     | Description                                                                     |
 | ------------------------------------- | -------- | ------------------------------------------------------------------------------- |

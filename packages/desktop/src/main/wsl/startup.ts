@@ -5,7 +5,7 @@ export function wslServerIdsToStartOnInitialize(servers: { id: string }[]) {
 export function expectOpencodeVersion(installed: string | null, expected: string, distro = "Debian") {
   if (installed === expected) return
   throw new Error(
-    `OpenFork update finished but ${distro} still reports ${installed ?? "no version"}; expected ${expected}`,
+    `OpenFkr update finished but ${distro} still reports ${installed ?? "no version"}; expected ${expected}`,
   )
 }
 

@@ -160,7 +160,7 @@ const RECORDED_SCENARIOS = [
   },
   {
     id: "openfork-proxy",
-    name: "OpenCode proxy",
+    name: "OpenFkr proxy",
     providerID: ProviderV2.ID.openfork,
     modelID: "gpt-5.2-codex",
     cassette: "session/native-zen-tool-loop",
@@ -170,7 +170,7 @@ const RECORDED_SCENARIOS = [
     config: (model) =>
       providerConfig({
         providerID: ProviderV2.ID.openfork,
-        name: "OpenCode Zen",
+        name: "OpenFkr Zen",
         env: ["OPENFORK_CONSOLE_TOKEN"],
         npm: "@ai-sdk/openai-compatible",
         api: zenURL(process.env.OPENFORK_RECORD_ZEN_CONNECTION ?? "fixture"),

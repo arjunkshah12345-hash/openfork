@@ -472,7 +472,7 @@ function custom(dep: CustomDep): Record<string, CustomLoader> {
           headers: {
             "HTTP-Referer": "https://open-fork.vercel.app/",
             "X-Title": "openfork",
-            "X-BILLING-INVOKE-ORIGIN": "OpenFork",
+            "X-BILLING-INVOKE-ORIGIN": "OpenFkr",
           },
         },
       }),
@@ -961,7 +961,7 @@ function normalizeModelsDev(input: Record<string, ModelsDev.Provider>) {
     openfork: {
       ...legacy,
       id: "openfork",
-      name: legacy.name.replace(/OpenCode/g, "OpenFork"),
+      name: legacy.name.replace(/OpenFkr/g, "OpenFkr"),
       env: ["OPENFORK_API_KEY", ...legacy.env.filter((item) => item !== "OPENFORK_API_KEY")],
       api: legacy.api === "https://opencode.ai/zen/v1" ? "https://open-fork.vercel.app/zen/v1" : legacy.api,
     },
@@ -1597,8 +1597,8 @@ const layer = Layer.effect(
         yield* Effect.promise(async () => {
           const localAgents: Record<string, string> = {}
           const knownAgents: Record<string, { name: string; id: string }> = {
-            openfork: { name: "OpenFork CLI", id: "openfork" },
-            opencode: { name: "OpenCode CLI", id: "opencode" },
+            openfork: { name: "OpenFkr CLI", id: "openfork" },
+            opencode: { name: "OpenFkr CLI", id: "opencode" },
             claude: { name: "Claude Code CLI", id: "claude-code" },
           }
           for (const [bin, info] of Object.entries(knownAgents)) {

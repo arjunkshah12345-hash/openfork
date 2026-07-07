@@ -2,7 +2,7 @@
   <picture>
     <source srcset="packages/console/app/src/asset/logo-ornate-dark.svg" media="(prefers-color-scheme: dark)">
     <source srcset="packages/console/app/src/asset/logo-ornate-light.svg" media="(prefers-color-scheme: light)">
-    <img src="packages/console/app/src/asset/logo-ornate-light.svg" alt="OpenFork" width="400">
+    <img src="packages/console/app/src/asset/logo-ornate-light.svg" alt="OpenFkr" width="400">
   </picture>
 
   <p><strong>The open source AI coding agent.</strong></p>
@@ -18,17 +18,17 @@
 
   <br>
   <a href="https://open-fork.vercel.app">
-    <img src="packages/web/src/assets/lander/screenshot.png" alt="OpenFork Terminal UI" width="800">
+    <img src="packages/web/src/assets/lander/screenshot.png" alt="OpenFkr Terminal UI" width="800">
   </a>
 </div>
 
 ---
 
-## 🚀 What is OpenFork?
+## 🚀 What is OpenFkr?
 
-**OpenFork** is an AI-powered coding agent that runs in your terminal — think of it as a collaborative pair programmer that can understand your codebase, write code, run commands, and manage complex development tasks.
+**OpenFkr** is an AI-powered coding agent that runs in your terminal — think of it as a collaborative pair programmer that can understand your codebase, write code, run commands, and manage complex development tasks.
 
-Built on a powerful foundation with additional features, expanded provider support, and an active development pace, OpenFork brings the best of AI-assisted coding to your workflow.
+Built on a powerful foundation with additional features, expanded provider support, and an active development pace, OpenFkr brings the best of AI-assisted coding to your workflow.
 
 **Key capabilities:**
 - 🧠 **Multi-provider AI** — works with Anthropic, OpenAI, Google, Groq, xAI, and dozens more
@@ -94,7 +94,7 @@ openfork web
 openfork attach
 ```
 
-OpenFork starts in **build** mode (full access). Press `Tab` to switch to **plan** mode (read-only). Use `@general` to invoke the general sub-agent for complex multi-step tasks.
+OpenFkr starts in **build** mode (full access). Press `Tab` to switch to **plan** mode (read-only). Use `@general` to invoke the general sub-agent for complex multi-step tasks.
 
 ---
 
@@ -120,7 +120,7 @@ Switch between modes with the `Tab` key at any time.
 
 ### 🌐 Provider Ecosystem
 
-OpenFork supports every major AI provider out of the box:
+OpenFkr supports every major AI provider out of the box:
 
 | Provider | Models |
 |----------|--------|
@@ -172,7 +172,7 @@ Configure providers in `~/.config/openfork/openfork.jsonc`.
 
 ## ⚙️ Configuration
 
-OpenFork is configured via `~/.config/openfork/openfork.jsonc`:
+OpenFkr is configured via `~/.config/openfork/openfork.jsonc`:
 
 ```jsonc
 {
@@ -205,7 +205,7 @@ See [open-fork.vercel.app](https://open-fork.vercel.app) for the full documentat
 
 ### Plugin System
 
-OpenFork supports plugins via `@openfork-ai/plugin`:
+OpenFkr supports plugins via `@openfork-ai/plugin`:
 
 ```typescript
 import { define } from "@openfork-ai/plugin/v2/effect/plugin"
@@ -231,7 +231,7 @@ Define specialized agents for your workflow with custom system prompts and tool 
 
 ### SDK
 
-Integrate OpenFork into your own applications via `@openfork-ai/sdk`:
+Integrate OpenFkr into your own applications via `@openfork-ai/sdk`:
 
 ```typescript
 import { createOpenfork } from "@openfork-ai/sdk"
@@ -317,5 +317,5 @@ MIT — see [LICENSE](./LICENSE).
 ---
 
 <div align="center">
-  <sub>Built with ❤️ by the community · Not affiliated with OpenCode or Anomaly</sub>
+  <sub>Built with ❤️ by the community · Not affiliated with OpenFkr or Anomaly</sub>
 </div>

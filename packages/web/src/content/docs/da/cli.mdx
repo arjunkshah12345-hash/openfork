@@ -1,17 +1,17 @@
 ---
 title: CLI
-description: OpenFork CLI muligheder og kommandoer.
+description: OpenFkr CLI muligheder og kommandoer.
 ---
 
 import { Tabs, TabItem } from "@astrojs/starlight/components"
 
-OpenFork CLI starter som standard [TUI](/docs/tui), når den kører uden nogen argumenter.
+OpenFkr CLI starter som standard [TUI](/docs/tui), når den kører uden nogen argumenter.
 
 ```bash
 openfork
 ```
 
-Men den accepterer også kommandoer som dokumenteret på denne side. Dette giver dig mulighed for at interagere med OpenFork programmatisk.
+Men den accepterer også kommandoer som dokumenteret på denne side. Dette giver dig mulighed for at interagere med OpenFkr programmatisk.
 
 ```bash
 openfork run "Explain how closures work in JavaScript"
@@ -21,7 +21,7 @@ openfork run "Explain how closures work in JavaScript"
 
 ### tui
 
-Start OpenFork terminalbrugergrænsefladen.
+Start OpenFkr terminalbrugergrænsefladen.
 
 ```bash
 openfork [project]
@@ -44,13 +44,13 @@ openfork [project]
 
 ## Kommandoer
 
-OpenFork CLI har også følgende kommandoer.
+OpenFkr CLI har også følgende kommandoer.
 
 ---
 
 ### agent
 
-Administrer agenter i OpenFork.
+Administrer agenter i OpenFkr.
 
 ```bash
 openfork agent [command]
@@ -60,13 +60,13 @@ openfork agent [command]
 
 ### attach
 
-Tilslut en terminal til en allerede kørende OpenFork backend-server startet via `serve` eller `web` kommandoer.
+Tilslut en terminal til en allerede kørende OpenFkr backend-server startet via `serve` eller `web` kommandoer.
 
 ```bash
 openfork attach [url]
 ```
 
-Dette gør det muligt at bruge TUI med en ekstern OpenFork backend. For eksempel:
+Dette gør det muligt at bruge TUI med en ekstern OpenFkr backend. For eksempel:
 
 ```bash
 # Start the backend server for web/mobile access
@@ -123,13 +123,13 @@ openfork auth [command]
 
 #### login
 
-OpenFork drives af udbyderlisten på [Models.dev](https://models.dev), så du kan bruge `openfork auth login` til at konfigurere API-nøgler for enhver udbyder, du vil bruge. Dette er gemt i `~/.local/share/openfork/auth.json`.
+OpenFkr drives af udbyderlisten på [Models.dev](https://models.dev), så du kan bruge `openfork auth login` til at konfigurere API-nøgler for enhver udbyder, du vil bruge. Dette er gemt i `~/.local/share/openfork/auth.json`.
 
 ```bash
 openfork auth login
 ```
 
-Når OpenFork starter op, indlæser den udbyderne fra legitimationsfilen. Og hvis der er nogen nøgler defineret i dine miljøer eller en `.env` fil i dit projekt.
+Når OpenFkr starter op, indlæser den udbyderne fra legitimationsfilen. Og hvis der er nogen nøgler defineret i dine miljøer eller en `.env` fil i dit projekt.
 
 ---
 
@@ -305,7 +305,7 @@ openfork models anthropic
 | <nobr><code>{"--refresh"}</code></nobr> | Opdater modelcachen fra models.dev                                      |
 | <nobr><code>{"--verbose"}</code></nobr> | Brug mere detaljeret modeloutput (inkluderer metadata som omkostninger) |
 
-Brug flaget `--refresh` til at opdatere den cachelagrede modelliste. Dette er nyttigt, når nye modeller er blevet tilføjet til en udbyder, og du vil se dem i OpenFork.
+Brug flaget `--refresh` til at opdatere den cachelagrede modelliste. Dette er nyttigt, når nye modeller er blevet tilføjet til en udbyder, og du vil se dem i OpenFkr.
 
 ```bash
 openfork models --refresh
@@ -363,7 +363,7 @@ openfork run --attach http://localhost:4096 "Explain async/await in JavaScript"
 
 ### serve
 
-Start en hovedløs OpenFork-server til API-adgang. Tjek [server docs](/docs/server) for den fulde HTTP-grænseflade.
+Start en hovedløs OpenFkr-server til API-adgang. Tjek [server docs](/docs/server) for den fulde HTTP-grænseflade.
 
 ```bash
 openfork serve
@@ -384,7 +384,7 @@ Dette starter en HTTP-server, der giver API-adgang til openfork-funktionalitet u
 
 ### session
 
-Administrator OpenFork sessionsholder.
+Administrator OpenFkr sessionsholder.
 
 ```bash
 openfork session [command]
@@ -394,7 +394,7 @@ openfork session [command]
 
 #### list
 
-Liste over alle OpenFork sessioner.
+Liste over alle OpenFkr sessioner.
 
 ```bash
 openfork session list
@@ -411,7 +411,7 @@ openfork session list
 
 ### stats
 
-Vis tokenbrug og omkostningsstatistikker for dine OpenFork-sessioner.
+Vis tokenbrug og omkostningsstatistikker for dine OpenFkr-sessioner.
 
 ```bash
 openfork stats
@@ -442,13 +442,13 @@ Hvis du ikke angiver et sessions-id, bliver du bedt om at vælge mellem tilgæng
 
 ### import
 
-Importer sessionsdata fra en JSON fil eller OpenFork del URL.
+Importer sessionsdata fra en JSON fil eller OpenFkr del URL.
 
 ```bash
 openfork import <file>
 ```
 
-Du kan importere fra en lokal fil eller en OpenFork share URL.
+Du kan importere fra en lokal fil eller en OpenFkr share URL.
 
 ```bash
 openfork import session.json
@@ -459,13 +459,13 @@ openfork import https://opncd.ai/s/abc123
 
 ### web
 
-Start en hovedløs OpenFork-server med en webgrænseflade.
+Start en hovedløs OpenFkr-server med en webgrænseflade.
 
 ```bash
 openfork web
 ```
 
-Dette starter en HTTP-server og åbner en webbrowser for at få adgang til OpenFork via en webgrænseflade. Indstil `OPENFORK_SERVER_PASSWORD` for at aktivere HTTP grundlæggende godkendelse (brugernavn er standard til `openfork`).
+Dette starter en HTTP-server og åbner en webbrowser for at få adgang til OpenFkr via en webgrænseflade. Indstil `OPENFORK_SERVER_PASSWORD` for at aktivere HTTP grundlæggende godkendelse (brugernavn er standard til `openfork`).
 
 #### Flag
 
@@ -500,7 +500,7 @@ Denne kommando starter en ACP-server, der kommunikerer via stdin/stdout ved hjæ
 
 ### uninstall
 
-Afinstaller OpenFork og fjern alle relaterede filer.
+Afinstaller OpenFkr og fjern alle relaterede filer.
 
 ```bash
 openfork uninstall
@@ -519,7 +519,7 @@ openfork uninstall
 
 ### upgrade
 
-Opdaterer OpenFork til den nyeste version eller en specifik version.
+Opdaterer OpenFkr til den nyeste version eller en specifik version.
 
 ```bash
 openfork upgrade [target]
@@ -560,7 +560,7 @@ openfork CLI tager følgende globale flag.
 
 ## Miljøvariabler
 
-OpenFork kan konfigureres ved hjælp af miljøvariabler.
+OpenFkr kan konfigureres ved hjælp af miljøvariabler.
 
 | Variabel                              | Skriv   | Beskrivelse                                                           |
 | ------------------------------------- | ------- | --------------------------------------------------------------------- |

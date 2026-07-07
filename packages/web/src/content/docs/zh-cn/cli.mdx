@@ -1,17 +1,17 @@
 ---
 title: CLI
-description: OpenFork CLI 选项和命令。
+description: OpenFkr CLI 选项和命令。
 ---
 
 import { Tabs, TabItem } from "@astrojs/starlight/components"
 
-OpenFork CLI 在不带任何参数运行时，默认启动 [TUI](/docs/tui)。
+OpenFkr CLI 在不带任何参数运行时，默认启动 [TUI](/docs/tui)。
 
 ```bash
 openfork
 ```
 
-但它也接受本页面中记录的命令，使您可以通过编程方式与 OpenFork 进行交互。
+但它也接受本页面中记录的命令，使您可以通过编程方式与 OpenFkr 进行交互。
 
 ```bash
 openfork run "Explain how closures work in JavaScript"
@@ -21,7 +21,7 @@ openfork run "Explain how closures work in JavaScript"
 
 ### tui
 
-启动 OpenFork 终端用户界面。
+启动 OpenFkr 终端用户界面。
 
 ```bash
 openfork [project]
@@ -44,13 +44,13 @@ openfork [project]
 
 ## 命令
 
-OpenFork CLI 还提供以下命令。
+OpenFkr CLI 还提供以下命令。
 
 ---
 
 ### agent
 
-管理 OpenFork 的代理。
+管理 OpenFkr 的代理。
 
 ```bash
 openfork agent [command]
@@ -60,13 +60,13 @@ openfork agent [command]
 
 ### attach
 
-将终端连接到已通过 `serve` 或 `web` 命令启动的 OpenFork 后端服务器。
+将终端连接到已通过 `serve` 或 `web` 命令启动的 OpenFkr 后端服务器。
 
 ```bash
 openfork attach [url]
 ```
 
-这允许将 TUI 与远程 OpenFork 后端配合使用。例如：
+这允许将 TUI 与远程 OpenFkr 后端配合使用。例如：
 
 ```bash
 # Start the backend server for web/mobile access
@@ -123,13 +123,13 @@ openfork auth [command]
 
 #### login
 
-OpenFork 基于 [Models.dev](https://models.dev) 的提供商列表运行，因此您可以使用 `openfork auth login` 为任何想要使用的提供商配置 API 密钥。密钥存储在 `~/.local/share/openfork/auth.json` 中。
+OpenFkr 基于 [Models.dev](https://models.dev) 的提供商列表运行，因此您可以使用 `openfork auth login` 为任何想要使用的提供商配置 API 密钥。密钥存储在 `~/.local/share/openfork/auth.json` 中。
 
 ```bash
 openfork auth login
 ```
 
-OpenFork 启动时会从凭据文件加载提供商信息，同时也会加载环境变量或项目中 `.env` 文件中定义的密钥。
+OpenFkr 启动时会从凭据文件加载提供商信息，同时也会加载环境变量或项目中 `.env` 文件中定义的密钥。
 
 ---
 
@@ -305,7 +305,7 @@ openfork models anthropic
 | <nobr><code>{"--refresh"}</code></nobr> | 从 models.dev 刷新模型缓存               |
 | <nobr><code>{"--verbose"}</code></nobr> | 使用更详细的模型输出（包含费用等元数据） |
 
-使用 `--refresh` 标志可以更新缓存的模型列表。当提供商新增了模型并且您希望在 OpenFork 中看到它们时，此功能非常有用。
+使用 `--refresh` 标志可以更新缓存的模型列表。当提供商新增了模型并且您希望在 OpenFkr 中看到它们时，此功能非常有用。
 
 ```bash
 openfork models --refresh
@@ -315,7 +315,7 @@ openfork models --refresh
 
 ### run
 
-以非交互模式运行 OpenFork，直接传入提示词。
+以非交互模式运行 OpenFkr，直接传入提示词。
 
 ```bash
 openfork run [message..]
@@ -363,13 +363,13 @@ openfork run --attach http://localhost:4096 "Explain async/await in JavaScript"
 
 ### serve
 
-启动无界面的 OpenFork 服务器以提供 API 访问。查看[服务器文档](/docs/server)了解完整的 HTTP 接口。
+启动无界面的 OpenFkr 服务器以提供 API 访问。查看[服务器文档](/docs/server)了解完整的 HTTP 接口。
 
 ```bash
 openfork serve
 ```
 
-此命令启动一个 HTTP 服务器，提供对 OpenFork 功能的 API 访问，无需 TUI 界面。设置 `OPENFORK_SERVER_PASSWORD` 可启用 HTTP 基本认证（用户名默认为 `openfork`）。
+此命令启动一个 HTTP 服务器，提供对 OpenFkr 功能的 API 访问，无需 TUI 界面。设置 `OPENFORK_SERVER_PASSWORD` 可启用 HTTP 基本认证（用户名默认为 `openfork`）。
 
 #### 标志
 
@@ -384,7 +384,7 @@ openfork serve
 
 ### session
 
-管理 OpenFork 会话。
+管理 OpenFkr 会话。
 
 ```bash
 openfork session [command]
@@ -394,7 +394,7 @@ openfork session [command]
 
 #### list
 
-列出所有 OpenFork 会话。
+列出所有 OpenFkr 会话。
 
 ```bash
 openfork session list
@@ -411,7 +411,7 @@ openfork session list
 
 ### stats
 
-显示 OpenFork 会话的 Token 用量和费用统计信息。
+显示 OpenFkr 会话的 Token 用量和费用统计信息。
 
 ```bash
 openfork stats
@@ -442,13 +442,13 @@ openfork export [sessionID]
 
 ### import
 
-从 JSON 文件或 OpenFork 分享链接导入会话数据。
+从 JSON 文件或 OpenFkr 分享链接导入会话数据。
 
 ```bash
 openfork import <file>
 ```
 
-您可以从本地文件或 OpenFork 分享链接导入。
+您可以从本地文件或 OpenFkr 分享链接导入。
 
 ```bash
 openfork import session.json
@@ -459,13 +459,13 @@ openfork import https://opncd.ai/s/abc123
 
 ### web
 
-启动带有 Web 界面的无界面 OpenFork 服务器。
+启动带有 Web 界面的无界面 OpenFkr 服务器。
 
 ```bash
 openfork web
 ```
 
-此命令启动一个 HTTP 服务器并打开浏览器，通过 Web 界面访问 OpenFork。设置 `OPENFORK_SERVER_PASSWORD` 可启用 HTTP 基本认证（用户名默认为 `openfork`）。
+此命令启动一个 HTTP 服务器并打开浏览器，通过 Web 界面访问 OpenFkr。设置 `OPENFORK_SERVER_PASSWORD` 可启用 HTTP 基本认证（用户名默认为 `openfork`）。
 
 #### 标志
 
@@ -500,7 +500,7 @@ openfork acp
 
 ### uninstall
 
-卸载 OpenFork 并删除所有相关文件。
+卸载 OpenFkr 并删除所有相关文件。
 
 ```bash
 openfork uninstall
@@ -519,7 +519,7 @@ openfork uninstall
 
 ### upgrade
 
-将 OpenFork 更新到最新版本或指定版本。
+将 OpenFkr 更新到最新版本或指定版本。
 
 ```bash
 openfork upgrade [target]
@@ -547,7 +547,7 @@ openfork upgrade v0.1.48
 
 ## 全局标志
 
-OpenFork CLI 接受以下全局标志。
+OpenFkr CLI 接受以下全局标志。
 
 | 标志                                       | 简写 | 描述                                 |
 | ------------------------------------------ | ---- | ------------------------------------ |
@@ -560,7 +560,7 @@ OpenFork CLI 接受以下全局标志。
 
 ## 环境变量
 
-OpenFork 可以通过环境变量进行配置。
+OpenFkr 可以通过环境变量进行配置。
 
 | 变量                                  | 类型    | 描述                                    |
 | ------------------------------------- | ------- | --------------------------------------- |

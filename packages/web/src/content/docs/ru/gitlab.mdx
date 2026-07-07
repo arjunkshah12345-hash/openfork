@@ -35,7 +35,7 @@ openfork работает в обычном конвейере GitLab. Вы мо
      - component: $CI_SERVER_FQDN/nagyv/gitlab-openfork/openfork@2
        inputs:
          config_dir: ${CI_PROJECT_DIR}/openfork-config
-         auth_json: $OPENFORK_AUTH_JSON # The variable name for your OpenFork authentication JSON
+         auth_json: $OPENFORK_AUTH_JSON # The variable name for your OpenFkr authentication JSON
          command: optional-custom-command
          message: "Your prompt here"
    ```
@@ -91,7 +91,7 @@ openfork работает в вашем конвейере GitLab CI/CD. Вот 
       - apt-get install --yes glab
       - echo "Configuring glab"
       - echo $GITLAB_HOST
-      - echo "Creating OpenFork auth configuration"
+      - echo "Creating OpenFkr auth configuration"
       - mkdir --parents ~/.local/share/openfork
       - |
         cat > ~/.local/share/openfork/auth.json << EOF
@@ -104,10 +104,10 @@ openfork работает в вашем конвейере GitLab CI/CD. Вот 
         EOF
       - echo "Configuring git"
       - git config --global user.email "openfork@gitlab.com"
-      - git config --global user.name "OpenFork"
+      - git config --global user.name "OpenFkr"
       - echo "Testing glab"
       - glab issue list
-      - echo "Running OpenFork"
+      - echo "Running OpenFkr"
       - |
         openfork run "
         You are an AI assistant helping with GitLab operations.

@@ -40,7 +40,7 @@ function oauth(http: HttpClient.HttpClient) {
     method: {
       id: methodID,
       type: "oauth",
-      label: "OpenFork Console account",
+      label: "OpenFkr Console account",
     },
     authorize: () =>
       Effect.gen(function* () {
@@ -92,7 +92,7 @@ export const OpenforkPlugin = define<HttpClient.HttpClient | EventV2.Service | S
       providers = credential
         ? yield* fetchProviders(http, credential).pipe(
             Effect.catch((cause) =>
-              Effect.logWarning("failed to load OpenFork provider config", { cause }).pipe(Effect.as(undefined)),
+              Effect.logWarning("failed to load OpenFkr provider config", { cause }).pipe(Effect.as(undefined)),
             ),
           )
         : undefined
@@ -100,7 +100,7 @@ export const OpenforkPlugin = define<HttpClient.HttpClient | EventV2.Service | S
 
     yield* ctx.integration.transform((draft) => {
       draft.update("openfork", (integration) => {
-        integration.name = "OpenFork"
+        integration.name = "OpenFkr"
       })
       draft.method.update(oauth(http))
       draft.method.update({ integrationID: "openfork", method: { type: "key", label: "API key (service account)" } })

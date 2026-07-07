@@ -1,17 +1,17 @@
 ---
 title: Zen
-description: Wyselekcjonowana lista modeli dostarczonych przez OpenFork.
+description: Wyselekcjonowana lista modeli dostarczonych przez OpenFkr.
 ---
 
 import config from "../../../../config.mjs"
 export const console = config.console
 export const email = `mailto:${config.email}`
 
-OpenFork Zen to lista przetestowanych i zweryfikowanych modeli udostępniana przez zespół OpenFork.
+OpenFkr Zen to lista przetestowanych i zweryfikowanych modeli udostępniana przez zespół OpenFkr.
 
-Zen działa jak każdy inny dostawca w OpenFork. Logujesz się do OpenFork Zen i otrzymujesz
+Zen działa jak każdy inny dostawca w OpenFkr. Logujesz się do OpenFkr Zen i otrzymujesz
 swój klucz API. To **całkowicie opcjonalne** i nie musisz z tego korzystać, aby używać
-OpenFork.
+OpenFkr.
 
 ---
 
@@ -22,7 +22,7 @@ agenci kodujący. Dodatkowo większość dostawców jest skonfigurowana bardzo r
 więc otrzymujesz bardzo różną wydajność i jakość.
 
 :::tip
-Przetestowaliśmy wybraną grupę modeli i dostawców, którzy dobrze współpracują z OpenFork.
+Przetestowaliśmy wybraną grupę modeli i dostawców, którzy dobrze współpracują z OpenFkr.
 :::
 
 Jeśli więc używasz modelu przez coś takiego jak OpenRouter, nigdy nie masz
@@ -37,17 +37,17 @@ Aby to naprawić, zrobiliśmy kilka rzeczy:
 3. Na końcu porównaliśmy wydajność kombinacji model/dostawca i stworzyliśmy
    listę, którą z przekonaniem polecamy.
 
-OpenFork Zen to brama AI, która daje dostęp do tych modeli.
+OpenFkr Zen to brama AI, która daje dostęp do tych modeli.
 
 ---
 
 ## Jak to działa
 
-OpenFork Zen działa jak każdy inny dostawca w OpenFork.
+OpenFkr Zen działa jak każdy inny dostawca w OpenFkr.
 
-1. Logujesz się do **<a href={console}>OpenFork Zen</a>**, dodajesz dane
+1. Logujesz się do **<a href={console}>OpenFkr Zen</a>**, dodajesz dane
    rozliczeniowe i kopiujesz swój klucz API.
-2. Uruchamiasz polecenie `/connect` w TUI, wybierasz OpenFork Zen i wklejasz swój klucz API.
+2. Uruchamiasz polecenie `/connect` w TUI, wybierasz OpenFkr Zen i wklejasz swój klucz API.
 3. Uruchamiasz `/models` w TUI, aby zobaczyć listę modeli, które rekomendujemy.
 
 Płatność jest naliczana za każde żądanie i możesz doładować swoje konto.
@@ -111,7 +111,7 @@ Możesz też uzyskać dostęp do naszych modeli przez poniższe endpointy API.
 | Nemotron 3 Ultra Free  | nemotron-3-ultra-free  | `https://open-fork.vercel.app/zen/v1/chat/completions`        | `@ai-sdk/openai-compatible` |
 | DeepSeek V4 Flash Free | deepseek-v4-flash-free | `https://open-fork.vercel.app/zen/v1/chat/completions`        | `@ai-sdk/openai-compatible` |
 
-[ID modelu](/docs/config/#models) w Twojej konfiguracji OpenFork używa formatu
+[ID modelu](/docs/config/#models) w Twojej konfiguracji OpenFkr używa formatu
 `openfork/<model-id>`. Na przykład dla GPT 5.5 użyjesz w konfiguracji
 `openfork/gpt-5.5`.
 
@@ -197,11 +197,11 @@ Opłaty za karty kredytowe są przenoszone po kosztach (4.4% + $0.30 per transac
 
 Darmowe modele:
 
-- DeepSeek V4 Flash Free jest dostępny w OpenFork przez ograniczony czas. Zespół wykorzystuje ten czas do zbierania opinii i ulepszania modelu.
-- MiMo-V2.5 Free jest dostępny w OpenFork przez ograniczony czas. Zespół wykorzystuje ten czas do zbierania opinii i ulepszania modelu.
-- North Mini Code Free jest dostępny w OpenFork przez ograniczony czas. Zespół wykorzystuje ten czas do zbierania opinii i ulepszania modelu.
-- Nemotron 3 Ultra Free jest dostępny w OpenFork przez ograniczony czas. Zespół wykorzystuje ten czas do zbierania opinii i ulepszania modelu.
-- Big Pickle to stealth model, który jest darmowy w OpenFork przez ograniczony czas. Zespół wykorzystuje ten czas do zbierania opinii i ulepszania modelu.
+- DeepSeek V4 Flash Free jest dostępny w OpenFkr przez ograniczony czas. Zespół wykorzystuje ten czas do zbierania opinii i ulepszania modelu.
+- MiMo-V2.5 Free jest dostępny w OpenFkr przez ograniczony czas. Zespół wykorzystuje ten czas do zbierania opinii i ulepszania modelu.
+- North Mini Code Free jest dostępny w OpenFkr przez ograniczony czas. Zespół wykorzystuje ten czas do zbierania opinii i ulepszania modelu.
+- Nemotron 3 Ultra Free jest dostępny w OpenFkr przez ograniczony czas. Zespół wykorzystuje ten czas do zbierania opinii i ulepszania modelu.
+- Big Pickle to stealth model, który jest darmowy w OpenFkr przez ograniczony czas. Zespół wykorzystuje ten czas do zbierania opinii i ulepszania modelu.
 
 <a href={email}>Skontaktuj się z nami</a>, jeśli masz pytania.
 
@@ -311,9 +311,9 @@ chcesz używać go zamiast tego, który udostępnia Zen.
 
 ## Cele
 
-Stworzyliśmy OpenFork Zen, aby:
+Stworzyliśmy OpenFkr Zen, aby:
 
 1. **Benchmarkować** najlepsze modele/dostawców dla agentów kodujących.
 2. Mieć dostęp do opcji o **najwyższej jakości** i nie obniżać wydajności ani nie kierować ruchu do tańszych dostawców.
 3. Przekazywać wszelkie **obniżki cen**, sprzedając po kosztach; jedyna marża pokrywa nasze opłaty za przetwarzanie.
-4. Nie tworzyć **lock-in**, pozwalając używać tego z dowolnym innym agentem kodującym. I zawsze pozwalać Ci używać w OpenFork także dowolnego innego dostawcy.
+4. Nie tworzyć **lock-in**, pozwalając używać tego z dowolnym innym agentem kodującym. I zawsze pozwalać Ci używać w OpenFkr także dowolnego innego dostawcy.

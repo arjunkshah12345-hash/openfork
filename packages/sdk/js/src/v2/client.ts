@@ -86,7 +86,7 @@ export function createOpenforkClient(config?: Config & { directory?: string; exp
   client.interceptors.response.use((response) => {
     const contentType = response.headers.get("content-type")
     if (contentType === "text/html")
-      throw new Error("Request is not supported by this version of OpenFork Server (Server responded with text/html)")
+      throw new Error("Request is not supported by this version of OpenFkr Server (Server responded with text/html)")
 
     return response
   })

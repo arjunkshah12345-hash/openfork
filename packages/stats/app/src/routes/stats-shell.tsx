@@ -133,7 +133,7 @@ export function Header(props: { githubStars: string; links?: readonly HeaderLink
             <span>[{props.githubStars}]</span>
           </a>
           <a data-slot="header-button" data-variant="contrast" href="https://open-fork.vercel.app/">
-            <strong>{i18n.t("header.tryOpenFork")}</strong>
+            <strong>{i18n.t("header.tryOpenFkr")}</strong>
           </a>
           <button
             data-slot="menu-button"
@@ -202,7 +202,7 @@ function DataWordmark() {
   )
 }
 
-function OpenForkMark() {
+function OpenFkrMark() {
   return (
     <svg data-slot="openfork-mark" width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true">
       <path d="M40 40H0V0H40V40Z" fill="var(--stats-logo-bg)" />
@@ -247,7 +247,7 @@ export function Footer(props: {
       <SectionBridge label={i18n.t("nav.geoBreakdown").toUpperCase()} href="#geo-breakdown" />
       <div data-slot="footer-grid">
         <a data-slot="footer-mark" href="https://openfork.ai" aria-label={i18n.t("footer.homeAria")}>
-          <OpenForkMark />
+          <OpenFkrMark />
         </a>
         <FooterColumn title={i18n.t("footer.modelData")} links={modelStats} localHref={localHref} />
         <FooterColumn title={i18n.t("footer.legal")} links={legal} localHref={localHref} />
@@ -428,7 +428,7 @@ function SubscribeModal(props: { onClose: () => void }) {
       <div data-slot="modal-scrim" aria-hidden="true" onClick={props.onClose} />
       <div data-slot="modal-panel">
         <div data-slot="modal-brand">
-          <img data-slot="modal-logo" src={openforkWordmarkDark} alt="OpenFork" />
+          <img data-slot="modal-logo" src={openforkWordmarkDark} alt="OpenFkr" />
           <button
             data-slot="modal-close"
             type="button"

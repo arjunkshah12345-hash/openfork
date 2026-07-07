@@ -1,17 +1,17 @@
 ---
 title: Provajderi
-description: Korištenje bilo kojeg LLM provajdera u OpenFork.
+description: Korištenje bilo kojeg LLM provajdera u OpenFkr.
 ---
 
 import config from "../../../../config.mjs"
 export const console = config.console
 
-OpenFork koristi [AI SDK](https://ai-sdk.dev/) i [Models.dev](https://models.dev) za podršku **75+ LLM provajdera** i podržava pokretanje lokalnih modela.
+OpenFkr koristi [AI SDK](https://ai-sdk.dev/) i [Models.dev](https://models.dev) za podršku **75+ LLM provajdera** i podržava pokretanje lokalnih modela.
 
 Za dodavanje provajdera potrebno je:
 
 1. Dodajte API ključeve za provajdera koristeći naredbu `/connect`.
-2. Konfigurirajte dobavljača u vašoj OpenFork konfiguraciji.
+2. Konfigurirajte dobavljača u vašoj OpenFkr konfiguraciji.
 
 ---
 
@@ -24,7 +24,7 @@ u `~/.local/share/openfork/auth.json`.
 
 ### Konfiguracija
 
-Možete prilagoditi dobavljače putem odjeljka `provider` u vašem OpenFork
+Možete prilagoditi dobavljače putem odjeljka `provider` u vašem OpenFkr
 config.
 
 ---
@@ -48,13 +48,13 @@ Možete prilagoditi osnovni URL za bilo kojeg provajdera postavljanjem opcije `b
 
 ---
 
-## OpenFork Zen
+## OpenFkr Zen
 
-OpenFork Zen je lista modela koje je obezbedio OpenFork tim koji su bili
-testirano i potvrđeno da dobro radi sa OpenFork. [Saznajte više](/docs/zen).
+OpenFkr Zen je lista modela koje je obezbedio OpenFkr tim koji su bili
+testirano i potvrđeno da dobro radi sa OpenFkr. [Saznajte više](/docs/zen).
 
 :::tip
-Ako ste novi, preporučujemo da počnete sa OpenFork Zen.
+Ako ste novi, preporučujemo da počnete sa OpenFkr Zen.
 :::
 
 1. Pokrenite naredbu `/connect` u TUI-u, odaberite openfork i idite na [open-fork.vercel.app/auth](https://open-fork.vercel.app/auth).
@@ -80,15 +80,15 @@ Ako ste novi, preporučujemo da počnete sa OpenFork Zen.
    /models
 ```
 
-Radi kao i svaki drugi provajder u OpenFork i potpuno je opcionalan za korištenje.
+Radi kao i svaki drugi provajder u OpenFkr i potpuno je opcionalan za korištenje.
 
 ---
 
-## OpenFork Go
+## OpenFkr Go
 
-OpenFork Go je jeftin plan pretplate koji pruža pouzdan pristup popularnim modelima otvorenog kodiranja koje pruža OpenFork tim i koji su testirani i verificirani da dobro rade s OpenFork-om.
+OpenFkr Go je jeftin plan pretplate koji pruža pouzdan pristup popularnim modelima otvorenog kodiranja koje pruža OpenFkr tim i koji su testirani i verificirani da dobro rade s OpenFkr-om.
 
-1. Pokrenite naredbu `/connect` u TUI-u, odaberite `OpenFork Go` i idite na [open-fork.vercel.app/auth](https://open-fork.vercel.app/zen).
+1. Pokrenite naredbu `/connect` u TUI-u, odaberite `OpenFkr Go` i idite na [open-fork.vercel.app/auth](https://open-fork.vercel.app/zen).
 
    ```txt
    /connect
@@ -111,7 +111,7 @@ OpenFork Go je jeftin plan pretplate koji pruža pouzdan pristup popularnim mode
    /models
    ```
 
-Radi kao i svaki drugi provajder u OpenFork i potpuno je opcionalan za korištenje.
+Radi kao i svaki drugi provajder u OpenFkr i potpuno je opcionalan za korištenje.
 
 ---
 
@@ -155,7 +155,7 @@ Ne vidite provajdera ovdje? Pošaljite PR.
 
 ### Amazon Bedrock
 
-Da biste koristili Amazon Bedrock s OpenFork:
+Da biste koristili Amazon Bedrock s OpenFkr:
 
 1. Idite na **Katalog modela** na Amazon Bedrock konzoli i zatražite
    pristup modelima koje želite.
@@ -313,7 +313,7 @@ Za prilagođene profile zaključivanja, koristite ime modela i dobavljača u klj
 ```
 
 :::info
-[Anthropic] (https://anthropic.com) službeno ne podržava korištenje vaše Claude Pro/Max pretplate u OpenFork.
+[Anthropic] (https://anthropic.com) službeno ne podržava korištenje vaše Claude Pro/Max pretplate u OpenFkr.
 :::
 
 ##### Korištenje API ključeva
@@ -735,7 +735,7 @@ Odaberite **OAuth** i vaš pretraživač će se otvoriti za autorizaciju.
 
 1.  Idite na [GitLab korisničke postavke > Pristupni tokeni](https://gitlab.com/-/user_settings/personal_access_tokens)
 2.  Kliknite **Dodaj novi token**
-3.  Naziv: `OpenFork`, opseg: `api`
+3.  Naziv: `OpenFkr`, opseg: `api`
 4.  Kopirajte token (počinje sa `glpat-`)
 5.  Unesite ga u terminal
 
@@ -759,8 +759,8 @@ da pohrani token u openfork auth memoriju.
 ##### Samostalni GitLab
 
 :::note[Napomena o usklađenosti]
-OpenFork koristi mali model za neke AI zadatke kao što je generiranje naslova sesije.
-Podrazumevano je konfigurisan da koristi gpt-5-nano, a hostuje ga Zen. Da zaključate OpenFork
+OpenFkr koristi mali model za neke AI zadatke kao što je generiranje naslova sesije.
+Podrazumevano je konfigurisan da koristi gpt-5-nano, a hostuje ga Zen. Da zaključate OpenFkr
 da biste koristili samo svoju vlastitu instancu koju hostuje GitLab, dodajte sljedeće u svoju
 `openfork.jsonc` fajl. Također se preporučuje da onemogućite dijeljenje sesije.
 
@@ -893,7 +893,7 @@ Neki modeli moraju biti ručno omogućeni u vašim [postavkama GitHub Copilot](h
 
 ### Google Vertex AI
 
-Za korištenje Google Vertex AI s OpenFork:
+Za korištenje Google Vertex AI s OpenFkr:
 
 1. Idite do **Model Garden** u Google Cloud Console i provjerite
    modeli dostupni u vašoj regiji.
@@ -1075,7 +1075,7 @@ Helicone podržava prilagođena zaglavlja za funkcije kao što su keširanje, pr
 
 ##### Praćenje sesije
 
-Heliconeova funkcija [Sessions](https://docs.helicone.ai/features/sessions) vam omogućava da grupišete povezane LLM zahtjeve zajedno. Koristite dodatak [openfork-helicone-session](https://github.com/H2Shami/openfork-helicone-session) da automatski prijavite svaki OpenFork razgovor kao sesiju u Helicone-u.
+Heliconeova funkcija [Sessions](https://docs.helicone.ai/features/sessions) vam omogućava da grupišete povezane LLM zahtjeve zajedno. Koristite dodatak [openfork-helicone-session](https://github.com/H2Shami/openfork-helicone-session) da automatski prijavite svaki OpenFkr razgovor kao sesiju u Helicone-u.
 
 ```bash
 npm install -g openfork-helicone-session
@@ -1089,7 +1089,7 @@ Dodajte ga u svoju konfiguraciju.
 }
 ```
 
-Dodatak ubacuje zaglavlja `Helicone-Session-Id` i `Helicone-Session-Name` u vaše zahtjeve. Na stranici Helicone Sessions, vidjet ćete svaki OpenFork razgovor naveden kao zasebna sesija.
+Dodatak ubacuje zaglavlja `Helicone-Session-Id` i `Helicone-Session-Name` u vaše zahtjeve. Na stranici Helicone Sessions, vidjet ćete svaki OpenFkr razgovor naveden kao zasebna sesija.
 
 ##### Uobičajena Helicone zaglavlja
 
@@ -1293,7 +1293,7 @@ Da biste koristili Kimi K2 iz Moonshot AI:
 Možete konfigurirati openfork za korištenje lokalnih modela putem Ollame.
 
 :::tip
-Ollama se može automatski konfigurirati za OpenFork. Pogledajte [Ollama integracijske dokumente](https://docs.ollama.com/integrations/openfork) za detalje.
+Ollama se može automatski konfigurirati za OpenFkr. Pogledajte [Ollama integracijske dokumente](https://docs.ollama.com/integrations/openfork) za detalje.
 :::
 
 ```json title="openfork.jsonc" "ollama" {5, 6, 8, 10-14}
@@ -1332,13 +1332,13 @@ Ako pozivi alata ne rade, pokušajte povećati `num_ctx` u Ollama. Počnite oko 
 
 ### Ollama Cloud
 
-Da biste koristili Ollama Cloud s OpenFork:
+Da biste koristili Ollama Cloud s OpenFkr:
 
 1. Idite na [https://ollama.com/](https://ollama.com/) i prijavite se ili kreirajte račun.
 
 2. Idite na **Postavke** > **Ključevi** i kliknite na **Dodaj API ključ** da generišete novi API ključ.
 
-3. Kopirajte API ključ za korištenje u OpenFork.
+3. Kopirajte API ključ za korištenje u OpenFkr.
 
 4. Pokrenite naredbu `/connect` i potražite **Ollama Cloud**.
 
@@ -1355,7 +1355,7 @@ Da biste koristili Ollama Cloud s OpenFork:
    └ enter
 ```
 
-6. **Važno**: Prije upotrebe modela oblaka u OpenFork, morate lokalno povući informacije o modelu:
+6. **Važno**: Prije upotrebe modela oblaka u OpenFkr, morate lokalno povući informacije o modelu:
 
 ```bash
    ollama pull gpt-oss:20b-cloud
@@ -1402,19 +1402,19 @@ Ako već imate API ključ, možete odabrati **Ručno unesite API ključ** i zali
 
 ---
 
-### OpenFork Zen
+### OpenFkr Zen
 
-OpenFork Zen je lista testiranih i verifikovanih modela koju je obezbedio OpenFork tim. [Saznajte više](/docs/zen).
+OpenFkr Zen je lista testiranih i verifikovanih modela koju je obezbedio OpenFkr tim. [Saznajte više](/docs/zen).
 
-1. Prijavite se na **<a href={console}>OpenFork Zen</a>** i kliknite na **Kreiraj API ključ**.
+1. Prijavite se na **<a href={console}>OpenFkr Zen</a>** i kliknite na **Kreiraj API ključ**.
 
-2. Pokrenite naredbu `/connect` i potražite **OpenFork Zen**.
+2. Pokrenite naredbu `/connect` i potražite **OpenFkr Zen**.
 
 ```txt
    /connect
 ```
 
-3. Unesite svoj OpenFork API ključ.
+3. Unesite svoj OpenFkr API ključ.
 
 ```txt
    ┌ API key
@@ -1974,7 +1974,7 @@ Detalji konfiguracije:
 - **limit.context**: Maksimalni ulazni tokeni koje model prihvata.
 - **limit.output**: Maksimalni tokeni koje model može generirati.
 
-Polja `limit` omogućavaju OpenFork da shvati koliko vam je konteksta ostalo. Standardni dobavljači ih automatski preuzimaju sa models.dev.
+Polja `limit` omogućavaju OpenFkr da shvati koliko vam je konteksta ostalo. Standardni dobavljači ih automatski preuzimaju sa models.dev.
 
 ---
 
@@ -1987,7 +1987,7 @@ Ako imate problema s konfiguracijom provajdera, provjerite sljedeće:
 
    Ovo se ne odnosi na dobavljače kao što je Amazon Bedrock, koji se oslanjaju na varijable okruženja za svoju autentifikaciju.
 
-2. Za prilagođene provajdere, provjerite OpenFork konfiguraciju i:
+2. Za prilagođene provajdere, provjerite OpenFkr konfiguraciju i:
    - Uvjerite se da ID provajdera korišten u naredbi `/connect` odgovara ID-u u vašoj openfork konfiguraciji.
    - Za provajdera se koristi pravi npm paket. Na primjer, koristite `@ai-sdk/cerebras` za Cerebras. A za sve ostale OpenAI kompatibilne provajdere, koristite `@ai-sdk/openai-compatible`.
    - Provjerite da li se ispravna krajnja tačka API-ja koristi u polju `options.baseURL`.

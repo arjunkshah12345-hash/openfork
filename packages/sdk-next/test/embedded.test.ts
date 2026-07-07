@@ -4,19 +4,19 @@ import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { Flag } from "@openfork-ai/core/flag/flag"
 import { Deferred, Effect, Latch, Option, Schema, Stream } from "effect"
-import type { OpenCodeEvent } from "../src"
+import type { OpenFkrEvent } from "../src"
 
 test("embedded client uses the real router and handlers", async () => {
   const directory = await mkdtemp(join(tmpdir(), "openfork-embedded-"))
   const database = Flag.OPENFORK_DB
   Flag.OPENFORK_DB = join(directory, "openfork.sqlite")
-  const { AbsolutePath, Agent, Location, Model, OpenCode, Prompt, Provider, Session, Tool } = await import("../src")
+  const { AbsolutePath, Agent, Location, Model, OpenFkr, Prompt, Provider, Session, Tool } = await import("../src")
   const sessionID = Session.ID.make(`ses_embedded_${crypto.randomUUID()}`)
   const model = Model.Ref.make({ id: Model.ID.make("embedded"), providerID: Provider.ID.make("test") })
 
   try {
     const program = Effect.gen(function* () {
-      const openfork = yield* OpenCode.create()
+      const openfork = yield* OpenFkr.create()
       yield* openfork.tools.register({
         embedded_tool: Tool.make({
           description: "Embedded test tool",
@@ -108,14 +108,14 @@ test("Location-owned runner events reach the ready global client", async () => {
   const directory = await mkdtemp(join(tmpdir(), "openfork-embedded-events-"))
   const database = Flag.OPENFORK_DB
   Flag.OPENFORK_DB = join(directory, "openfork.sqlite")
-  const { AbsolutePath, Location, OpenCode, Prompt, Session } = await import("../src")
+  const { AbsolutePath, Location, OpenFkr, Prompt, Session } = await import("../src")
   const sessionID = Session.ID.make(`ses_embedded_${crypto.randomUUID()}`)
 
   try {
     const program = Effect.gen(function* () {
-      const openfork = yield* OpenCode.create()
+      const openfork = yield* OpenFkr.create()
       const connected = yield* Latch.make(false)
-      const prompted = yield* Deferred.make<OpenCodeEvent>()
+      const prompted = yield* Deferred.make<OpenFkrEvent>()
       yield* openfork.events.subscribe().pipe(
         Stream.runForEach((event) =>
           event.type === "server.connected"
@@ -147,19 +147,19 @@ test("independent embedded hosts do not share live notifications", async () => {
   const directory = await mkdtemp(join(tmpdir(), "openfork-embedded-hosts-"))
   const database = Flag.OPENFORK_DB
   Flag.OPENFORK_DB = join(directory, "openfork.sqlite")
-  const { AbsolutePath, Agent, Location, OpenCode, Session } = await import("../src")
+  const { AbsolutePath, Agent, Location, OpenFkr, Session } = await import("../src")
   const sessionID = Session.ID.make(`ses_embedded_${crypto.randomUUID()}`)
 
   try {
     const program = Effect.gen(function* () {
-      const first = yield* OpenCode.create()
-      const second = yield* OpenCode.create()
+      const first = yield* OpenFkr.create()
+      const second = yield* OpenFkr.create()
       const firstReady = yield* Latch.make(false)
       const secondReady = yield* Latch.make(false)
       const firstEvent = yield* Latch.make(false)
       const secondEvent = yield* Latch.make(false)
       const observe = (ready: Latch.Latch, event: Latch.Latch) =>
-        Stream.runForEach((notification: OpenCodeEvent) =>
+        Stream.runForEach((notification: OpenFkrEvent) =>
           notification.type === "server.connected"
             ? ready.open
             : notification.type === "session.next.agent.switched" && notification.data.sessionID === sessionID
@@ -190,18 +190,18 @@ test("embedded client is available as a Layer service", async () => {
   const directory = await mkdtemp(join(tmpdir(), "openfork-embedded-layer-"))
   const database = Flag.OPENFORK_DB
   Flag.OPENFORK_DB = join(directory, "openfork.sqlite")
-  const { AbsolutePath, Location, OpenCode, Session } = await import("../src")
+  const { AbsolutePath, Location, OpenFkr, Session } = await import("../src")
   const sessionID = Session.ID.make(`ses_embedded_${crypto.randomUUID()}`)
 
   try {
     const created = await Effect.runPromise(
       Effect.gen(function* () {
-        const openfork = yield* OpenCode.Service
+        const openfork = yield* OpenFkr.Service
         return yield* openfork.sessions.create({
           id: sessionID,
           location: Location.Ref.make({ directory: AbsolutePath.make(directory) }),
         })
-      }).pipe(Effect.provide(OpenCode.layer), Effect.scoped),
+      }).pipe(Effect.provide(OpenFkr.layer), Effect.scoped),
     )
 
     expect(created.id).toBe(sessionID)

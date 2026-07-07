@@ -5,9 +5,9 @@
   skill's content.
 -->
 
-# Customizing OpenFork
+# Customizing OpenFkr
 
-OpenFork validates its own config strictly and refuses to start when a field
+OpenFkr validates its own config strictly and refuses to start when a field
 is wrong. The shapes below cover the common surface area, but they are a
 **summary, not the source of truth**.
 
@@ -20,7 +20,7 @@ defaults, and descriptions — lives in the published JSON Schema:
 
 If a field is not documented in this skill, or you need to confirm an exact
 shape before writing config, **fetch that URL and read the schema directly**
-rather than guessing. OpenFork hard-fails on invalid config, so the cost of a
+rather than guessing. OpenFkr hard-fails on invalid config, so the cost of a
 wrong shape is a broken startup.
 
 Independently, every `openfork.json` should declare
@@ -29,9 +29,9 @@ mistakes as they type.
 
 ## Applying changes
 
-Config is loaded once when OpenFork starts and is not hot-reloaded. After
+Config is loaded once when OpenFkr starts and is not hot-reloaded. After
 saving changes to `openfork.json`, an agent file, a skill, a plugin, or any
-other config-time file, **tell the user to quit and restart OpenFork** for
+other config-time file, **tell the user to quit and restart OpenFkr** for
 the changes to take effect. The running session will keep using the
 already-loaded config until then.
 
@@ -160,7 +160,7 @@ Shape notes worth being explicit about:
 
 ## Skills
 
-OpenFork's skill loader scans for `**/SKILL.md` inside skill directories. The
+OpenFkr's skill loader scans for `**/SKILL.md` inside skill directories. The
 file is named `SKILL.md` exactly, and lives in its own folder named after the
 skill:
 
@@ -276,13 +276,13 @@ file, `disable: true` in frontmatter.
 
 ### Built-in agents
 
-OpenFork ships with `build`, `plan`, `general`, `explore`. Hidden internal agents:
+OpenFkr ships with `build`, `plan`, `general`, `explore`. Hidden internal agents:
 `compaction`, `title`, `summary`. To override a built-in's fields, define the
 same key in `agent: { <name>: { ... } }`.
 
 ## Commands
 
-OpenFork's command loader scans for `**/*.md` inside command directories. The
+OpenFkr's command loader scans for `**/*.md` inside command directories. The
 file is named after the command, and lives directly inside the `command` folder:
 
 ```
@@ -298,10 +298,10 @@ agent: build
 model: anthropic/claude-sonnet-4-6
 ---
 
-(command body in markdown: the prompt OpenFork runs, with $ARGUMENTS for the user's input)
+(command body in markdown: the prompt OpenFkr runs, with $ARGUMENTS for the user's input)
 ```
 
-- `template` is the command body — everything below the frontmatter — and is required: it is the prompt OpenFork runs when the command is invoked. Do not also put a `template:` key in the frontmatter.
+- `template` is the command body — everything below the frontmatter — and is required: it is the prompt OpenFkr runs when the command is invoked. Do not also put a `template:` key in the frontmatter.
 - `$ARGUMENTS` is replaced with everything the user typed after the command; `$1`, `$2`, … pull individual positional arguments.
 - Optional: `description`, `agent`, `model`, `variant`, `subtask`.
 
@@ -403,7 +403,7 @@ Actions: `"allow"`, `"ask"`, `"deny"`.
 
 Per-tool value forms: `"allow"` shorthand (treated as `{"*": "allow"}`), or an
 object `{ pattern: action }`. Within an object, **insertion order matters**.
-OpenFork evaluates the LAST matching rule, so put broad rules first and narrow
+OpenFkr evaluates the LAST matching rule, so put broad rules first and narrow
 rules last.
 
 `permission: "allow"` (a string at the top level) is shorthand for "allow
@@ -423,10 +423,10 @@ the `plan` agent's permission ruleset (`edit: deny *`).
 
 ## Escape hatches
 
-When a user's config is broken and OpenFork won't start, these env vars help:
+When a user's config is broken and OpenFkr won't start, these env vars help:
 
 - `OPENFORK_DISABLE_PROJECT_CONFIG=1`: skip the project's local `openfork.json`
-  and start from globals only. Run from the project directory, OpenFork loads,
+  and start from globals only. Run from the project directory, OpenFkr loads,
   the user edits the broken file, then they restart without the flag.
 - `OPENFORK_CONFIG=/path/to/file.json`: load an additional explicit config.
 - `OPENFORK_CONFIG_CONTENT='{"$schema":"https://openfork.ai/config.json"}'`:
@@ -446,7 +446,7 @@ When a user's config is broken and OpenFork won't start, these env vars help:
 - For agent, command, skill, and plugin definitions, prefer creating new files
   in the correct location over inlining everything in `openfork.json`.
 - If the user's existing config is malformed, point them at the env-var escape
-  hatches above so they can edit from inside OpenFork without breaking their
+  hatches above so they can edit from inside OpenFkr without breaking their
   session.
-- After saving any config change, remind the user to quit and restart OpenFork
+- After saving any config change, remind the user to quit and restart OpenFkr
   — running sessions keep using the already-loaded config.

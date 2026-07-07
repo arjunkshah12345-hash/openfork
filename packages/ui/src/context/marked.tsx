@@ -5,8 +5,8 @@ import { bundledLanguages, type BundledLanguage } from "shiki"
 import { createSimpleContext } from "./helper"
 import { getSharedHighlighter, registerCustomTheme, ThemeRegistrationResolved } from "@pierre/diffs"
 
-export const OpenForkTheme = {
-  name: "OpenFork",
+export const OpenFkrTheme = {
+  name: "OpenFkr",
   bg: "var(--color-background-stronger)",
   fg: "var(--text-base)",
   colors: {
@@ -376,7 +376,7 @@ export const OpenForkTheme = {
   },
 } as unknown as ThemeRegistrationResolved
 
-registerCustomTheme("OpenFork", () => Promise.resolve(OpenForkTheme))
+registerCustomTheme("OpenFkr", () => Promise.resolve(OpenFkrTheme))
 
 function renderMathInText(text: string): string {
   let result = text
@@ -481,7 +481,7 @@ async function highlightCodeBlocks(html: string): Promise<string> {
   if (matches.length === 0) return html
 
   const highlighter = await getSharedHighlighter({
-    themes: ["OpenFork"],
+    themes: ["OpenFkr"],
     langs: [],
     preferredHighlighter: "shiki-wasm",
   })
@@ -506,7 +506,7 @@ async function highlightCodeBlocks(html: string): Promise<string> {
 
     const highlighted = highlighter.codeToHtml(code, {
       lang: language,
-      theme: "OpenFork",
+      theme: "OpenFkr",
       tabindex: false,
     })
     result = result.replace(fullMatch, () => highlighted)
@@ -533,7 +533,7 @@ export const { use: useMarked, provider: MarkedProvider } = createSimpleContext(
       markedShiki({
         async highlight(code, lang) {
           const highlighter = await getSharedHighlighter({
-            themes: ["OpenFork"],
+            themes: ["OpenFkr"],
             langs: [],
             preferredHighlighter: "shiki-wasm",
           })
@@ -545,7 +545,7 @@ export const { use: useMarked, provider: MarkedProvider } = createSimpleContext(
           }
           return highlighter.codeToHtml(code, {
             lang: lang || "text",
-            theme: "OpenFork",
+            theme: "OpenFkr",
             tabindex: false,
           })
         },

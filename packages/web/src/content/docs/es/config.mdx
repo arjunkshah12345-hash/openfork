@@ -1,15 +1,15 @@
 ---
 title: Configuración
-description: Usando la configuración OpenFork JSON.
+description: Usando la configuración OpenFkr JSON.
 ---
 
-Puede configurar OpenFork usando un archivo de configuración JSON.
+Puede configurar OpenFkr usando un archivo de configuración JSON.
 
 ---
 
 ## Formato
 
-OpenFork admite los formatos **JSON** y **JSONC** (JSON con comentarios).
+OpenFkr admite los formatos **JSON** y **JSONC** (JSON con comentarios).
 
 ```jsonc title="openfork.jsonc"
 {
@@ -95,7 +95,7 @@ Puede habilitar servidores específicos en su configuración local:
 
 ### Global
 
-Coloque su configuración global OpenFork en `~/.config/openfork/openfork.jsonc`. Utilice la configuración global para las preferencias de todo el usuario, como temas, proveedores o combinaciones de teclas.
+Coloque su configuración global OpenFkr en `~/.config/openfork/openfork.jsonc`. Utilice la configuración global para las preferencias de todo el usuario, como temas, proveedores o combinaciones de teclas.
 
 La configuración global anula los valores predeterminados de la organización remota.
 
@@ -109,7 +109,7 @@ Agregue `openfork.jsonc` en la raíz de su proyecto. La configuración del proye
 Coloque la configuración específica del proyecto en la raíz de su proyecto.
 :::
 
-Cuando se inicia OpenFork, busca un archivo de configuración en el directorio actual o recorre hasta el directorio Git más cercano.
+Cuando se inicia OpenFkr, busca un archivo de configuración en el directorio actual o recorre hasta el directorio Git más cercano.
 
 Esto también es seguro para registrarlo en Git y utiliza el mismo esquema que el global.
 
@@ -200,7 +200,7 @@ Opciones disponibles:
 
 - `port` - Puerto para escuchar.
 - `hostname`: nombre de host para escuchar. Cuando `mdns` está habilitado y no se establece ningún nombre de host, el valor predeterminado es `0.0.0.0`.
-- `mdns`: habilita el descubrimiento de servicios mDNS. Esto permite que otros dispositivos en la red descubran su servidor OpenFork.
+- `mdns`: habilita el descubrimiento de servicios mDNS. Esto permite que otros dispositivos en la red descubran su servidor OpenFkr.
 - `mdnsDomain` - Nombre de dominio personalizado para el servicio mDNS. El valor predeterminado es `openfork.local`. Útil para ejecutar múltiples instancias en la misma red.
 - `cors`: orígenes adicionales para permitir CORS cuando se utiliza el servidor HTTP desde un cliente basado en navegador. Los valores deben ser orígenes completos (esquema + host + puerto opcional), por ejemplo, `https://app.example.com`.
 
@@ -228,7 +228,7 @@ Puede administrar las herramientas que un LLM puede usar a través de la opción
 
 ### Modelos
 
-Puede configurar los proveedores y modelos que desea utilizar en su configuración OpenFork a través de las opciones `provider`, `model` y `small_model`.
+Puede configurar los proveedores y modelos que desea utilizar en su configuración OpenFkr a través de las opciones `provider`, `model` y `small_model`.
 
 ```json title="openfork.jsonc"
 {
@@ -239,7 +239,7 @@ Puede configurar los proveedores y modelos que desea utilizar en su configuraci�
 }
 ```
 
-La opción `small_model` configura un modelo separado para tareas livianas como la generación de títulos. De forma predeterminada, OpenFork intenta utilizar un modelo más económico si su proveedor tiene uno disponible; de ​​lo contrario, recurre a su modelo principal.
+La opción `small_model` configura un modelo separado para tareas livianas como la generación de títulos. De forma predeterminada, OpenFkr intenta utilizar un modelo más económico si su proveedor tiene uno disponible; de ​​lo contrario, recurre a su modelo principal.
 
 Las opciones de proveedores pueden incluir `timeout` y `setCacheKey`:
 
@@ -301,7 +301,7 @@ Los tokens de portador (`AWS_BEARER_TOKEN_BEDROCK` o `/connect`) tienen priorida
 
 ### Temas
 
-Puede configurar el tema que desea usar en su configuración OpenFork a través de la opción `theme`.
+Puede configurar el tema que desea usar en su configuración OpenFkr a través de la opción `theme`.
 
 ```json title="openfork.jsonc"
 {
@@ -351,7 +351,7 @@ Puede configurar el agente predeterminado usando la opción `default_agent`. Est
 }
 ```
 
-El agente predeterminado debe ser un agente principal (no un subagente). Puede ser un agente integrado como `"build"` o `"plan"`, o un [agente personalizado](/docs/agents) que haya definido. Si el agente especificado no existe o es un subagente, OpenFork recurrirá a `"build"` con una advertencia.
+El agente predeterminado debe ser un agente principal (no un subagente). Puede ser un agente integrado como `"build"` o `"plan"`, o un [agente personalizado](/docs/agents) que haya definido. Si el agente especificado no existe o es un subagente, OpenFkr recurrirá a `"build"` con una advertencia.
 
 Esta configuración se aplica en todas las interfaces: TUI, CLI (`openfork run`), aplicación de escritorio y GitHub Acción.
 
@@ -421,7 +421,7 @@ Puede personalizar sus combinaciones de teclas a través de la opción `keybinds
 
 ### Actualización automática
 
-OpenFork descargará automáticamente cualquier actualización nueva cuando se inicie. Puede desactivar esto con la opción `autoupdate`.
+OpenFkr descargará automáticamente cualquier actualización nueva cuando se inicie. Puede desactivar esto con la opción `autoupdate`.
 
 ```json title="openfork.jsonc"
 {
@@ -534,7 +534,7 @@ Puede configurar los servidores MCP que desee utilizar a través de la opción `
 
 ### Complementos
 
-Los [complementos](/docs/plugins) amplían OpenFork con herramientas, enlaces e integraciones personalizados.
+Los [complementos](/docs/plugins) amplían OpenFkr con herramientas, enlaces e integraciones personalizados.
 
 Coloque los archivos de complemento en `.openfork/plugins/` o `~/.config/openfork/plugins/`. También puedes cargar complementos desde npm a través de la opción `plugin`.
 
@@ -599,7 +599,7 @@ Puede especificar una lista de proveedores permitidos a través de la opción `e
 }
 ```
 
-Esto es útil cuando desea restringir OpenFork para que utilice únicamente proveedores específicos en lugar de deshabilitarlos uno por uno.
+Esto es útil cuando desea restringir OpenFkr para que utilice únicamente proveedores específicos en lugar de deshabilitarlos uno por uno.
 
 :::note
 El `disabled_providers` tiene prioridad sobre `enabled_providers`.

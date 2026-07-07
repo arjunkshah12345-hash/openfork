@@ -59,12 +59,12 @@ export function DialogAcp() {
       variant: "info",
       title: "ACP — Agent Client Protocol",
       message: [
-        "ACP lets other AI agents connect to OpenFork as a backend.",
+        "ACP lets other AI agents connect to OpenFkr as a backend.",
         "",
         "Start: openfork acp",
         "Connect from: openfork attach http://<host>:<port>",
         "",
-        "Clients implementing the ACP spec can drive OpenFork sessions remotely.",
+        "Clients implementing the ACP spec can drive OpenFkr sessions remotely.",
       ].join("\n"),
       duration: 10000,
     })

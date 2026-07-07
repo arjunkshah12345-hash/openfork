@@ -1,17 +1,17 @@
 ---
 title: GitHub
-description: Brug OpenFork i GitHub-problemer og Pull Requests.
+description: Brug OpenFkr i GitHub-problemer og Pull Requests.
 ---
 
-OpenFork integreres med din GitHub arbejdsgang. Nævn `/openfork` eller `/oc` i din kommentar, og OpenFork vil udføre opgaver i din GitHub Actions-løber.
+OpenFkr integreres med din GitHub arbejdsgang. Nævn `/openfork` eller `/oc` i din kommentar, og OpenFkr vil udføre opgaver i din GitHub Actions-løber.
 
 ---
 
 ## Funktioner
 
-- **Triageproblemer**: Bed OpenFork om at undersøge et problem og forklare dig det.
-- **Ret og implementer**: Bed OpenFork om at løse et problem eller implementere en funktion. Og det vil fungere i en ny branch og indsende en PR med alle ændringerne.
-- **Sikker**: OpenFork løber inde i din GitHubs løbere.
+- **Triageproblemer**: Bed OpenFkr om at undersøge et problem og forklare dig det.
+- **Ret og implementer**: Bed OpenFkr om at løse et problem eller implementere en funktion. Og det vil fungere i en ny branch og indsende en PR med alle ændringerne.
+- **Sikker**: OpenFkr løber inde i din GitHubs løbere.
 
 ---
 
@@ -63,7 +63,7 @@ Eller du kan indstille det manuelt.
               fetch-depth: 1
               persist-credentials: false
 
-          - name: Run OpenFork
+          - name: Run OpenFkr
            uses: arjunkshah/openfork-fork/github@latest
            env:
              ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -81,13 +81,13 @@ Eller du kan indstille det manuelt.
 
 ## Konfiguration
 
-- `model`: Den model, der skal bruges med OpenFork. Antager formatet `provider/model`. Dette er **påkrævet**.
+- `model`: Den model, der skal bruges med OpenFkr. Antager formatet `provider/model`. Dette er **påkrævet**.
 - `agent`: Agenten, der skal bruges. Skal være en primær agent. Falder tilbage til `default_agent` fra config eller `"build"`, hvis den ikke findes.
-- `share`: Om OpenFork-sessionen skal dele. Standard er **true** for offentlige arkiver.
-- `prompt`: Valgfri brugerdefineret prompt for at tilsidesætte standardadfærden. Brug dette til at tilpasse, hvordan OpenFork behandler anmodninger.
-- `token`: Valgfrit GitHub adgangstoken til at udføre operationer såsom oprettelse af kommentarer, begå ændringer og åbning af Pull Requests. Som standard bruger OpenFork installationsadgangstokenet fra OpenFork GitHub-appen, så commits, kommentarer og Pull Requests ser ud til at komme fra appen.
+- `share`: Om OpenFkr-sessionen skal dele. Standard er **true** for offentlige arkiver.
+- `prompt`: Valgfri brugerdefineret prompt for at tilsidesætte standardadfærden. Brug dette til at tilpasse, hvordan OpenFkr behandler anmodninger.
+- `token`: Valgfrit GitHub adgangstoken til at udføre operationer såsom oprettelse af kommentarer, begå ændringer og åbning af Pull Requests. Som standard bruger OpenFkr installationsadgangstokenet fra OpenFkr GitHub-appen, så commits, kommentarer og Pull Requests ser ud til at komme fra appen.
 
-  Alternativt kan du bruge GitHub Action runners [built-in `GITHUB_TOKEN`](OpenFork) uden at installere OpenFork GitHub appen. Bare sørg for at give de nødvendige tilladelser i dit workflow:
+  Alternativt kan du bruge GitHub Action runners [built-in `GITHUB_TOKEN`](OpenFkr) uden at installere OpenFkr GitHub appen. Bare sørg for at give de nødvendige tilladelser i dit workflow:
 
   ```yaml
   permissions:
@@ -103,23 +103,23 @@ Eller du kan indstille det manuelt.
 
 ## Understøttede begivenheder
 
-OpenFork kan udløses af følgende GitHub hændelser:
+OpenFkr kan udløses af følgende GitHub hændelser:
 
 | Begivenhedstype               | Udløst af                               | Detaljer                                                                                                                |
 | ----------------------------- | --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| `issue_comment`               | Kommentarer og problemer eller PR       | Nævn `/openfork` eller `/oc` i din kommentar. OpenFork læser kontekst og kan oprette brancher, åbne PR'er eller svare.  |
-| `pull_request_review_comment` | Kommenter specifikke kodelinjer i en PR | Nævn `/openfork` eller `/oc`, mens du gennemgår koden. OpenFork modtager filsti, linjenumre og diff-kontekst.           |
-| `issues`                      | Udgave åbnet eller redigeret            | Udløs automatisk OpenFork, når problemer oprettes eller ændres. Kræver `prompt` input.                                  |
-| `pull_request`                | PR åbnet eller opdateret                | Udløs automatisk OpenFork, når PR'er åbnes, synkroniseres eller genåbnes. Nyttigt til automatiserede kodegennemgange.   |
-| `schedule`                    | Cron-baseret tidsplan                   | Kør OpenFork efter en tidsplan. Kræver `prompt` input. Output går til logfiler og PR'er (intet problem ved kommentere). |
-| `workflow_dispatch`           | Manuel trigger fra GitHub UI            | Udløs OpenFork efter behov via fanen Handlinger. Kræver `prompt` input. Output går til logfiler og PR'er.               |
+| `issue_comment`               | Kommentarer og problemer eller PR       | Nævn `/openfork` eller `/oc` i din kommentar. OpenFkr læser kontekst og kan oprette brancher, åbne PR'er eller svare.  |
+| `pull_request_review_comment` | Kommenter specifikke kodelinjer i en PR | Nævn `/openfork` eller `/oc`, mens du gennemgår koden. OpenFkr modtager filsti, linjenumre og diff-kontekst.           |
+| `issues`                      | Udgave åbnet eller redigeret            | Udløs automatisk OpenFkr, når problemer oprettes eller ændres. Kræver `prompt` input.                                  |
+| `pull_request`                | PR åbnet eller opdateret                | Udløs automatisk OpenFkr, når PR'er åbnes, synkroniseres eller genåbnes. Nyttigt til automatiserede kodegennemgange.   |
+| `schedule`                    | Cron-baseret tidsplan                   | Kør OpenFkr efter en tidsplan. Kræver `prompt` input. Output går til logfiler og PR'er (intet problem ved kommentere). |
+| `workflow_dispatch`           | Manuel trigger fra GitHub UI            | Udløs OpenFkr efter behov via fanen Handlinger. Kræver `prompt` input. Output går til logfiler og PR'er.               |
 
 ### Tidsplan eksempel
 
-Kør OpenFork efter en tidsplan for at udføre automatiske opgaver:
+Kør OpenFkr efter en tidsplan for at udføre automatiske opgaver:
 
 ```yaml title=".github/workflows/openfork-scheduled.yml"
-name: Scheduled OpenFork Task
+name: Scheduled OpenFkr Task
 
 on:
   schedule:
@@ -139,7 +139,7 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Run OpenFork
+      - name: Run OpenFkr
         uses: arjunkshah/openfork-fork/github@latest
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -150,7 +150,7 @@ jobs:
             If you find issues worth addressing, open an issue to track them.
 ```
 
-For planlagte begivenheder er `prompt` input **påkrævet**, da der ikke er nogen kommentarer at udtrække instruktioner fra. Planlagte arbejdsgange kører uden en brugerkontekst til kontrol af tilladelser, så arbejdsgangen skal give `contents: write` og `pull-requests: write`, hvis du forventer, at OpenFork skal oprette brancher eller PR'er.
+For planlagte begivenheder er `prompt` input **påkrævet**, da der ikke er nogen kommentarer at udtrække instruktioner fra. Planlagte arbejdsgange kører uden en brugerkontekst til kontrol af tilladelser, så arbejdsgangen skal give `contents: write` og `pull-requests: write`, hvis du forventer, at OpenFkr skal oprette brancher eller PR'er.
 
 ---
 
@@ -191,7 +191,7 @@ jobs:
             - Suggest improvements
 ```
 
-For `pull_request` hændelser, hvis der ikke er angivet nogen `prompt`, vil OpenFork som standard gennemgå Pull Requesten.
+For `pull_request` hændelser, hvis der ikke er angivet nogen `prompt`, vil OpenFkr som standard gennemgå Pull Requesten.
 
 ---
 
@@ -252,7 +252,7 @@ For `issues` begivenheder er `prompt` input **påkrævet**, da der ikke er nogen
 
 ## Brugerdefinerede prompter
 
-Tilsidesæt standardprompten for at tilpasse OpenForks adfærd til din arbejdsgang.
+Tilsidesæt standardprompten for at tilpasse OpenFkrs adfærd til din arbejdsgang.
 
 ```yaml title=".github/workflows/openfork.yml"
 - uses: arjunkshah/openfork-fork/github@latest
@@ -271,7 +271,7 @@ Dette er nyttigt til at håndhæve specifikke gennemgangskriterier, kodningsstan
 
 ## Eksempler
 
-Her er nogle eksempler på, hvordan du kan bruge OpenFork i GitHub.
+Her er nogle eksempler på, hvordan du kan bruge OpenFkr i GitHub.
 
 - **Forklar et problem**
 
@@ -281,7 +281,7 @@ Her er nogle eksempler på, hvordan du kan bruge OpenFork i GitHub.
   /openfork explain this issue
   ```
 
-  OpenFork vil læse hele tråden, inklusive alle kommentarer, og svare med en klar forklaring.
+  OpenFkr vil læse hele tråden, inklusive alle kommentarer, og svare med en klar forklaring.
 
 - **Løs et problem**
 
@@ -291,7 +291,7 @@ Her er nogle eksempler på, hvordan du kan bruge OpenFork i GitHub.
   /openfork fix this
   ```
 
-  Og OpenFork vil oprette en ny branch, implementere ændringer og åbne en PR med ændringer.
+  Og OpenFkr vil oprette en ny branch, implementere ændringer og åbne en PR med ændringer.
 
 - **Gennemgå PR'er og foretag ændringer**
 
@@ -301,18 +301,18 @@ Her er nogle eksempler på, hvordan du kan bruge OpenFork i GitHub.
   Delete the attachment from S3 when the note is removed /oc
   ```
 
-  OpenFork vil implementere den ønskede ændring og forpligtelse til den samme PR.
+  OpenFkr vil implementere den ønskede ændring og forpligtelse til den samme PR.
 
 - **Gennemgå specifikke kodelinjer**
 
-  Efterlad en kommentar direkte på kodelinjer i PR's faneblad "Filer". OpenFork detekterer automatisk filer, linjenumrene og diff-konteksten for at give præcise svar.
+  Efterlad en kommentar direkte på kodelinjer i PR's faneblad "Filer". OpenFkr detekterer automatisk filer, linjenumrene og diff-konteksten for at give præcise svar.
 
   ```
   [Comment on specific lines in Files tab]
   /oc add error handling here
   ```
 
-  Når du kommenterer på specifikke linjer, modtager OpenFork:
+  Når du kommenterer på specifikke linjer, modtager OpenFkr:
   - Den nøjagtige fil bliver gennemgået
   - De specifikke kodelinjer
   - Den omgivende forskellig kontekst

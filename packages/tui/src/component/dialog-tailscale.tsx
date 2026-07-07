@@ -152,7 +152,7 @@ export function DialogTailscale() {
     } else if (!i.connected) {
       msg = "Run 'tailscale up' in your terminal to connect to your tailnet, then restart this dialog."
     } else if (url) {
-      msg = `From another machine on your tailnet:\n\n  openfork attach ${url}\n\nOr share this URL with a teammate who also has OpenFork.`
+      msg = `From another machine on your tailnet:\n\n  openfork attach ${url}\n\nOr share this URL with a teammate who also has OpenFkr.`
     } else {
       msg = "Ensure Tailscale is connected, then start the server."
     }
@@ -183,7 +183,7 @@ export function DialogTailscale() {
         opts.push({
           value: "start",
           title: "Start Remote Server",
-          description: "Launch OpenFork server on 0.0.0.0:4096 — instantly available via Tailscale",
+          description: "Launch OpenFkr server on 0.0.0.0:4096 — instantly available via Tailscale",
           category: "Remote Access",
         })
       }

@@ -142,7 +142,7 @@ export namespace User {
         const { InviteEmail } = await import("@openfork-ai/console-mail/InviteEmail.jsx")
         await AWS.sendEmail({
           to: email,
-          subject: `You've been invited to join the ${emailInfo.workspaceName} workspace on OpenFork`,
+          subject: `You've been invited to join the ${emailInfo.workspaceName} workspace on OpenFkr`,
           body: render(
             // @ts-ignore
             InviteEmail({

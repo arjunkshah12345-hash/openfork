@@ -1,33 +1,33 @@
 ---
 title: GitLab
-description: ใช้ OpenFork ในปัญหา GitLab และรวมคำขอ
+description: ใช้ OpenFkr ในปัญหา GitLab และรวมคำขอ
 ---
 
-OpenFork ทำงานร่วมกับเวิร์กโฟลว์ GitLab ของคุณผ่านไปป์ไลน์ GitLab CI/CD หรือกับ GitLab Duo
+OpenFkr ทำงานร่วมกับเวิร์กโฟลว์ GitLab ของคุณผ่านไปป์ไลน์ GitLab CI/CD หรือกับ GitLab Duo
 
-ในทั้งสองกรณี OpenFork จะทำงานบน GitLab runners ของคุณ
+ในทั้งสองกรณี OpenFkr จะทำงานบน GitLab runners ของคุณ
 
 ---
 
 ## GitLab CI
 
-OpenFork ทำงานในไปป์ไลน์ GitLab ปกติ คุณสามารถสร้างมันลงในไปป์ไลน์เป็น [องค์ประกอบ CI](https://docs.gitlab.com/ee/ci/components/)
+OpenFkr ทำงานในไปป์ไลน์ GitLab ปกติ คุณสามารถสร้างมันลงในไปป์ไลน์เป็น [องค์ประกอบ CI](https://docs.gitlab.com/ee/ci/components/)
 
-ที่นี่เรากำลังใช้คอมโพเนนต์ CI/CD ที่สร้างโดยชุมชนสำหรับ OpenFork — [nagyv/gitlab-openfork](https://gitlab.com/nagyv/gitlab-openfork)
+ที่นี่เรากำลังใช้คอมโพเนนต์ CI/CD ที่สร้างโดยชุมชนสำหรับ OpenFkr — [nagyv/gitlab-openfork](https://gitlab.com/nagyv/gitlab-openfork)
 
 ---
 
 ### คุณสมบัติ
 
-- **ใช้การกำหนดค่าแบบกำหนดเองต่องาน**: กำหนดค่า OpenFork ด้วยไดเร็กทอรีการกำหนดค่าแบบกำหนดเอง เช่น `./config/#custom-directory` เพื่อเปิดหรือปิดฟังก์ชันการทำงานต่อการเรียกใช้ OpenFork
-- **การตั้งค่าขั้นต่ำ**: องค์ประกอบ CI จะตั้งค่า OpenFork ในเบื้องหลัง คุณเพียงแค่ต้องสร้างการกำหนดค่า OpenFork และข้อความแจ้งเริ่มต้นเท่านั้น
+- **ใช้การกำหนดค่าแบบกำหนดเองต่องาน**: กำหนดค่า OpenFkr ด้วยไดเร็กทอรีการกำหนดค่าแบบกำหนดเอง เช่น `./config/#custom-directory` เพื่อเปิดหรือปิดฟังก์ชันการทำงานต่อการเรียกใช้ OpenFkr
+- **การตั้งค่าขั้นต่ำ**: องค์ประกอบ CI จะตั้งค่า OpenFkr ในเบื้องหลัง คุณเพียงแค่ต้องสร้างการกำหนดค่า OpenFkr และข้อความแจ้งเริ่มต้นเท่านั้น
 - **ยืดหยุ่น**: ส่วนประกอบ CI รองรับอินพุตหลายอินพุตเพื่อปรับแต่งลักษณะการทำงาน
 
 ---
 
 ### ตั้งค่า
 
-1. จัดเก็บการรับรองความถูกต้อง OpenFork ของคุณ JSON เป็นประเภทไฟล์ CI ตัวแปรสภาพแวดล้อมภายใต้ **การตั้งค่า** > **CI/CD** > **ตัวแปร** ตรวจสอบให้แน่ใจว่าได้ทำเครื่องหมายว่าเป็น "ปิดบังและซ่อนไว้"
+1. จัดเก็บการรับรองความถูกต้อง OpenFkr ของคุณ JSON เป็นประเภทไฟล์ CI ตัวแปรสภาพแวดล้อมภายใต้ **การตั้งค่า** > **CI/CD** > **ตัวแปร** ตรวจสอบให้แน่ใจว่าได้ทำเครื่องหมายว่าเป็น "ปิดบังและซ่อนไว้"
 2. เพิ่มสิ่งต่อไปนี้ในไฟล์ `.gitlab-ci.yml` ของคุณ
 
    ```yaml title=".gitlab-ci.yml"
@@ -35,7 +35,7 @@ OpenFork ทำงานในไปป์ไลน์ GitLab ปกติ ค�
      - component: $CI_SERVER_FQDN/nagyv/gitlab-openfork/openfork@2
        inputs:
          config_dir: ${CI_PROJECT_DIR}/openfork-config
-         auth_json: $OPENFORK_AUTH_JSON # The variable name for your OpenFork authentication JSON
+         auth_json: $OPENFORK_AUTH_JSON # The variable name for your OpenFkr authentication JSON
          command: optional-custom-command
          message: "Your prompt here"
    ```
@@ -46,23 +46,23 @@ OpenFork ทำงานในไปป์ไลน์ GitLab ปกติ ค�
 
 ## GitLab Duo
 
-OpenFork ทำงานร่วมกับเวิร์กโฟลว์ GitLab ของคุณ
-พูดถึง `@openfork` ในความคิดเห็น แล้ว OpenFork จะดำเนินการงานภายในไปป์ไลน์ GitLab CI ของคุณ
+OpenFkr ทำงานร่วมกับเวิร์กโฟลว์ GitLab ของคุณ
+พูดถึง `@openfork` ในความคิดเห็น แล้ว OpenFkr จะดำเนินการงานภายในไปป์ไลน์ GitLab CI ของคุณ
 
 ---
 
 ### คุณสมบัติ
 
-- **Issue Triage**: ขอให้ OpenFork ตรวจสอบปัญหาและอธิบายให้คุณทราบ
-- **แก้ไขและนำไปใช้**: ขอให้ OpenFork แก้ไขปัญหาหรือใช้ฟีเจอร์
+- **Issue Triage**: ขอให้ OpenFkr ตรวจสอบปัญหาและอธิบายให้คุณทราบ
+- **แก้ไขและนำไปใช้**: ขอให้ OpenFkr แก้ไขปัญหาหรือใช้ฟีเจอร์
   มันจะสร้างสาขาใหม่และขอรวมการเปลี่ยนแปลง
-- **ปลอดภัย**: OpenFork ทำงานบนนักวิ่ง GitLab ของคุณ
+- **ปลอดภัย**: OpenFkr ทำงานบนนักวิ่ง GitLab ของคุณ
 
 ---
 
 ### ตั้งค่า
 
-OpenFork ทำงานในไปป์ไลน์ GitLab CI/CD ของคุณ นี่คือสิ่งที่คุณจะต้องตั้งค่า:
+OpenFkr ทำงานในไปป์ไลน์ GitLab CI/CD ของคุณ นี่คือสิ่งที่คุณจะต้องตั้งค่า:
 
 :::tip
 ตรวจสอบ [**เอกสาร GitLab**](https://docs.gitlab.com/user/duo_agent_platform/agent_assistant/) เพื่อดูคำแนะนำล่าสุด
@@ -91,7 +91,7 @@ OpenFork ทำงานในไปป์ไลน์ GitLab CI/CD ของค
       - apt-get install --yes glab
       - echo "Configuring glab"
       - echo $GITLAB_HOST
-      - echo "Creating OpenFork auth configuration"
+      - echo "Creating OpenFkr auth configuration"
       - mkdir --parents ~/.local/share/openfork
       - |
         cat > ~/.local/share/openfork/auth.json << EOF
@@ -104,10 +104,10 @@ OpenFork ทำงานในไปป์ไลน์ GitLab CI/CD ของค
         EOF
       - echo "Configuring git"
       - git config --global user.email "openfork@gitlab.com"
-      - git config --global user.name "OpenFork"
+      - git config --global user.name "OpenFkr"
       - echo "Testing glab"
       - glab issue list
-      - echo "Running OpenFork"
+      - echo "Running OpenFkr"
       - |
         openfork run "
         You are an AI assistant helping with GitLab operations.
@@ -158,7 +158,7 @@ OpenFork ทำงานในไปป์ไลน์ GitLab CI/CD ของค
 
 ### ตัวอย่าง
 
-นี่คือตัวอย่างบางส่วนของวิธีที่คุณสามารถใช้ OpenFork ใน GitLab
+นี่คือตัวอย่างบางส่วนของวิธีที่คุณสามารถใช้ OpenFkr ใน GitLab
 
 :::tip
 คุณสามารถกำหนดค่าให้ใช้วลีทริกเกอร์ที่แตกต่างจาก `@openfork`
@@ -172,7 +172,7 @@ OpenFork ทำงานในไปป์ไลน์ GitLab CI/CD ของค
   @openfork explain this issue
   ```
 
-  OpenFork จะอ่านปัญหาและตอบกลับพร้อมคำอธิบายที่ชัดเจน
+  OpenFkr จะอ่านปัญหาและตอบกลับพร้อมคำอธิบายที่ชัดเจน
 
 - **แก้ไขปัญหา**
 
@@ -182,7 +182,7 @@ OpenFork ทำงานในไปป์ไลน์ GitLab CI/CD ของค
   @openfork fix this
   ```
 
-  OpenFork จะสร้างสาขาใหม่ ดำเนินการเปลี่ยนแปลง และเปิดคำขอรวมที่มีการเปลี่ยนแปลง
+  OpenFkr จะสร้างสาขาใหม่ ดำเนินการเปลี่ยนแปลง และเปิดคำขอรวมที่มีการเปลี่ยนแปลง
 
 - **ตรวจสอบคำขอรวม**
 
@@ -192,4 +192,4 @@ OpenFork ทำงานในไปป์ไลน์ GitLab CI/CD ของค
   @openfork review this merge request
   ```
 
-  OpenFork จะตรวจสอบคำขอรวมและให้ข้อเสนอแนะ
+  OpenFkr จะตรวจสอบคำขอรวมและให้ข้อเสนอแนะ

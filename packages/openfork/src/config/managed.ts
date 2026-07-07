@@ -7,7 +7,7 @@ import { Process } from "@/util/process"
 
 const MANAGED_PLIST_DOMAIN = "ai.openfork.managed"
 
-// Keys injected by macOS/MDM into the managed plist that are not OpenFork config
+// Keys injected by macOS/MDM into the managed plist that are not OpenFkr config
 const PLIST_META = new Set([
   "PayloadDisplayName",
   "PayloadIdentifier",

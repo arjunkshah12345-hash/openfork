@@ -1,17 +1,17 @@
 ---
 title: CLI
-description: أوامر وخيارات CLI في OpenFork.
+description: أوامر وخيارات CLI في OpenFkr.
 ---
 
 import { Tabs, TabItem } from "@astrojs/starlight/components"
 
-يبدأ CLI الخاص بـ OpenFork افتراضيا واجهة [TUI](/docs/tui) عند تشغيله بدون أي معاملات.
+يبدأ CLI الخاص بـ OpenFkr افتراضيا واجهة [TUI](/docs/tui) عند تشغيله بدون أي معاملات.
 
 ```bash
 openfork
 ```
 
-كما يدعم أيضا أوامر موثقة في هذه الصفحة، ما يتيح لك التفاعل مع OpenFork برمجيا.
+كما يدعم أيضا أوامر موثقة في هذه الصفحة، ما يتيح لك التفاعل مع OpenFkr برمجيا.
 
 ```bash
 openfork run "Explain how closures work in JavaScript"
@@ -21,7 +21,7 @@ openfork run "Explain how closures work in JavaScript"
 
 ### tui
 
-بدء واجهة المستخدم terminal (TUI) الخاصة بـ OpenFork.
+بدء واجهة المستخدم terminal (TUI) الخاصة بـ OpenFkr.
 
 ```bash
 openfork [project]
@@ -44,13 +44,13 @@ openfork [project]
 
 ## الأوامر
 
-يتضمن CLI الخاص بـ OpenFork أيضا الأوامر التالية.
+يتضمن CLI الخاص بـ OpenFkr أيضا الأوامر التالية.
 
 ---
 
 ### agent
 
-إدارة وكلاء OpenFork.
+إدارة وكلاء OpenFkr.
 
 ```bash
 openfork agent [command]
@@ -60,13 +60,13 @@ openfork agent [command]
 
 ### attach
 
-إرفاق terminal بخادم الواجهة الخلفية لـ OpenFork قيد التشغيل بالفعل، والذي تم تشغيله عبر الأمرين `serve` أو `web`.
+إرفاق terminal بخادم الواجهة الخلفية لـ OpenFkr قيد التشغيل بالفعل، والذي تم تشغيله عبر الأمرين `serve` أو `web`.
 
 ```bash
 openfork attach [url]
 ```
 
-يتيح ذلك استخدام واجهة TUI مع واجهة خلفية لـ OpenFork تعمل عن بعد. على سبيل المثال:
+يتيح ذلك استخدام واجهة TUI مع واجهة خلفية لـ OpenFkr تعمل عن بعد. على سبيل المثال:
 
 ```bash
 # ابدأ خادم الواجهة الخلفية للوصول عبر الويب/الجوال
@@ -123,13 +123,13 @@ openfork auth [command]
 
 #### login
 
-يعتمد OpenFork على قائمة المزودين في [Models.dev](https://models.dev)، لذا يمكنك استخدام `openfork auth login` لتهيئة مفاتيح API لأي مزود ترغب باستخدامه. يتم حفظ ذلك في `~/.local/share/openfork/auth.json`.
+يعتمد OpenFkr على قائمة المزودين في [Models.dev](https://models.dev)، لذا يمكنك استخدام `openfork auth login` لتهيئة مفاتيح API لأي مزود ترغب باستخدامه. يتم حفظ ذلك في `~/.local/share/openfork/auth.json`.
 
 ```bash
 openfork auth login
 ```
 
-عند تشغيل OpenFork يقوم بتحميل المزودين من ملف بيانات الاعتماد، وكذلك أي مفاتيح معرّفة في متغيرات البيئة لديك أو في ملف `.env` ضمن مشروعك.
+عند تشغيل OpenFkr يقوم بتحميل المزودين من ملف بيانات الاعتماد، وكذلك أي مفاتيح معرّفة في متغيرات البيئة لديك أو في ملف `.env` ضمن مشروعك.
 
 ---
 
@@ -305,7 +305,7 @@ openfork models anthropic
 | <nobr><code>{"--refresh"}</code></nobr> | تحديث ذاكرة التخزين المؤقت للنماذج من models.dev              |
 | <nobr><code>{"--verbose"}</code></nobr> | استخدام مخرجات أكثر تفصيلا للنماذج (تشمل بيانات مثل التكاليف) |
 
-استخدم الراية `--refresh` لتحديث قائمة النماذج المخزنة مؤقتا. يفيد ذلك عند إضافة نماذج جديدة إلى مزود وتريد رؤيتها في OpenFork.
+استخدم الراية `--refresh` لتحديث قائمة النماذج المخزنة مؤقتا. يفيد ذلك عند إضافة نماذج جديدة إلى مزود وتريد رؤيتها في OpenFkr.
 
 ```bash
 openfork models --refresh
@@ -363,7 +363,7 @@ openfork run --attach http://localhost:4096 "Explain async/await in JavaScript"
 
 ### serve
 
-بدء خادم OpenFork بدون واجهة للوصول عبر API. راجع [توثيق الخادم](/docs/server) لواجهة HTTP الكاملة.
+بدء خادم OpenFkr بدون واجهة للوصول عبر API. راجع [توثيق الخادم](/docs/server) لواجهة HTTP الكاملة.
 
 ```bash
 openfork serve
@@ -384,7 +384,7 @@ openfork serve
 
 ### session
 
-إدارة جلسات OpenFork.
+إدارة جلسات OpenFkr.
 
 ```bash
 openfork session [command]
@@ -394,7 +394,7 @@ openfork session [command]
 
 #### list
 
-عرض جميع جلسات OpenFork.
+عرض جميع جلسات OpenFkr.
 
 ```bash
 openfork session list
@@ -411,7 +411,7 @@ openfork session list
 
 ### stats
 
-عرض إحصاءات استخدام الرموز والتكلفة لجلسات OpenFork لديك.
+عرض إحصاءات استخدام الرموز والتكلفة لجلسات OpenFkr لديك.
 
 ```bash
 openfork stats
@@ -442,13 +442,13 @@ openfork export [sessionID]
 
 ### import
 
-استيراد بيانات الجلسة من ملف JSON أو رابط مشاركة OpenFork.
+استيراد بيانات الجلسة من ملف JSON أو رابط مشاركة OpenFkr.
 
 ```bash
 openfork import <file>
 ```
 
-يمكنك الاستيراد من ملف محلي أو من رابط مشاركة OpenFork.
+يمكنك الاستيراد من ملف محلي أو من رابط مشاركة OpenFkr.
 
 ```bash
 openfork import session.json
@@ -459,13 +459,13 @@ openfork import https://opncd.ai/s/abc123
 
 ### web
 
-بدء خادم OpenFork بدون واجهة مع واجهة ويب.
+بدء خادم OpenFkr بدون واجهة مع واجهة ويب.
 
 ```bash
 openfork web
 ```
 
-يشغّل هذا خادم HTTP ويفتح متصفح ويب للوصول إلى OpenFork عبر واجهة ويب. اضبط `OPENFORK_SERVER_PASSWORD` لتفعيل مصادقة HTTP الأساسية (اسم المستخدم الافتراضي `openfork`).
+يشغّل هذا خادم HTTP ويفتح متصفح ويب للوصول إلى OpenFkr عبر واجهة ويب. اضبط `OPENFORK_SERVER_PASSWORD` لتفعيل مصادقة HTTP الأساسية (اسم المستخدم الافتراضي `openfork`).
 
 #### الرايات
 
@@ -500,7 +500,7 @@ openfork acp
 
 ### uninstall
 
-إلغاء تثبيت OpenFork وإزالة جميع الملفات ذات الصلة.
+إلغاء تثبيت OpenFkr وإزالة جميع الملفات ذات الصلة.
 
 ```bash
 openfork uninstall
@@ -560,7 +560,7 @@ openfork upgrade v0.1.48
 
 ## متغيرات البيئة
 
-يمكن تهيئة OpenFork باستخدام متغيرات البيئة.
+يمكن تهيئة OpenFkr باستخدام متغيرات البيئة.
 
 | المتغير                               | النوع   | الوصف                                                     |
 | ------------------------------------- | ------- | --------------------------------------------------------- |

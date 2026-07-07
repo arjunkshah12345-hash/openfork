@@ -164,7 +164,7 @@ const table = sqliteTable("session", {
 
 ### System Prompts
 
-OpenFork uses specialized system prompts for different AI providers and tools:
+OpenFkr uses specialized system prompts for different AI providers and tools:
 
 - **Providers**: Check `packages/openfork/src/session/system.ts` and `packages/openfork/src/session/prompt/` for provider-specific prompts
 - **Composio**: Unified tool integration and coordination
@@ -175,7 +175,7 @@ OpenFork uses specialized system prompts for different AI providers and tools:
 
 ### CLI Commands
 
-Core commands for managing OpenFork:
+Core commands for managing OpenFkr:
 
 - `openfork`: Launch interactive terminal UI
 - `openfork serve`: Start headless API server
@@ -185,7 +185,7 @@ Core commands for managing OpenFork:
 
 ### Model Providers
 
-Supported providers with valid OpenFork model IDs:
+Supported providers with valid OpenFkr model IDs:
 
 - **Anthropic** (claude)
 - **OpenAI** (gpt, o1, o3)
@@ -199,7 +199,7 @@ Supported providers with valid OpenFork model IDs:
 
 ### CLI Integration Commands
 
-OpenFork provides these CLI commands for managing integrations:
+OpenFkr provides these CLI commands for managing integrations:
 
 - `openfork integrations`: Manage tool integrations (Composio, Supermemory, Mem0, OpenSearch, Remote Tools)
 - `openfork integrations composio`: Connect to Composio platform
@@ -210,7 +210,7 @@ OpenFork provides these CLI commands for managing integrations:
 
 ### Development Workflows
 
-1. **Running OpenFork**: Use `bun run --cwd packages/openfork --conditions=browser src/index.ts` or `bun dev`
+1. **Running OpenFkr**: Use `bun run --cwd packages/openfork --conditions=browser src/index.ts` or `bun dev`
 2. **Testing**: Run tests from package directories (e.g., `cd packages/openfork && bun test`)
 3. **Type Checking**: Use `bun turbo typecheck` from package directories
 4. **Configuration**: Edit `~/.config/openfork/openfork.jsonc`

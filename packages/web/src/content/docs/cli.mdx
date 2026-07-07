@@ -1,17 +1,17 @@
 ---
 title: CLI
-description: OpenFork CLI options and commands.
+description: OpenFkr CLI options and commands.
 ---
 
 import { Tabs, TabItem } from "@astrojs/starlight/components"
 
-The OpenFork CLI by default starts the [TUI](/docs/tui) when run without any arguments.
+The OpenFkr CLI by default starts the [TUI](/docs/tui) when run without any arguments.
 
 ```bash
 openfork
 ```
 
-But it also accepts commands as documented on this page. This allows you to interact with OpenFork programmatically.
+But it also accepts commands as documented on this page. This allows you to interact with OpenFkr programmatically.
 
 ```bash
 openfork run "Explain how closures work in JavaScript"
@@ -21,7 +21,7 @@ openfork run "Explain how closures work in JavaScript"
 
 ### tui
 
-Start the OpenFork terminal user interface.
+Start the OpenFkr terminal user interface.
 
 ```bash
 openfork [project]
@@ -48,13 +48,13 @@ openfork [project]
 
 ## Commands
 
-The OpenFork CLI also has the following commands.
+The OpenFkr CLI also has the following commands.
 
 ---
 
 ### agent
 
-Manage agents for OpenFork.
+Manage agents for OpenFkr.
 
 ```bash
 openfork agent [command]
@@ -98,13 +98,13 @@ openfork agent list
 
 ### attach
 
-Attach a terminal to an already running OpenFork backend server started via `serve` or `web` commands.
+Attach a terminal to an already running OpenFkr backend server started via `serve` or `web` commands.
 
 ```bash
 openfork attach [url]
 ```
 
-This allows using the TUI with a remote OpenFork backend. For example:
+This allows using the TUI with a remote OpenFkr backend. For example:
 
 ```bash
 # Start the backend server for web/mobile access
@@ -139,13 +139,13 @@ openfork auth [command]
 
 #### login
 
-OpenFork is powered by the provider list at [Models.dev](https://models.dev), so you can use `openfork auth login` to configure API keys for any provider you'd like to use. This is stored in `~/.local/share/openfork/auth.json`.
+OpenFkr is powered by the provider list at [Models.dev](https://models.dev), so you can use `openfork auth login` to configure API keys for any provider you'd like to use. This is stored in `~/.local/share/openfork/auth.json`.
 
 ```bash
 openfork auth login
 ```
 
-When OpenFork starts up it loads the providers from the credentials file. And if there are any keys defined in your environments or a `.env` file in your project.
+When OpenFkr starts up it loads the providers from the credentials file. And if there are any keys defined in your environments or a `.env` file in your project.
 
 ##### Flags
 
@@ -328,7 +328,7 @@ openfork models anthropic
 | <nobr><code>{"--refresh"}</code></nobr> | Refresh the models cache from models.dev                     |
 | <nobr><code>{"--verbose"}</code></nobr> | Use more verbose model output (includes metadata like costs) |
 
-Use the `--refresh` flag to update the cached model list. This is useful when new models have been added to a provider and you want to see them in OpenFork.
+Use the `--refresh` flag to update the cached model list. This is useful when new models have been added to a provider and you want to see them in OpenFkr.
 
 ```bash
 openfork models --refresh
@@ -387,7 +387,7 @@ openfork run --attach http://localhost:4096 "Explain async/await in JavaScript"
 
 ### serve
 
-Start a headless OpenFork server for API access. Check out the [server docs](/docs/server) for the full HTTP interface.
+Start a headless OpenFkr server for API access. Check out the [server docs](/docs/server) for the full HTTP interface.
 
 ```bash
 openfork serve
@@ -409,7 +409,7 @@ This starts an HTTP server that provides API access to openfork functionality wi
 
 ### session
 
-Manage OpenFork sessions.
+Manage OpenFkr sessions.
 
 ```bash
 openfork session [command]
@@ -419,7 +419,7 @@ openfork session [command]
 
 #### list
 
-List all OpenFork sessions.
+List all OpenFkr sessions.
 
 ```bash
 openfork session list
@@ -436,7 +436,7 @@ openfork session list
 
 #### delete
 
-Delete an OpenFork session.
+Delete an OpenFkr session.
 
 ```bash
 openfork session delete <sessionID>
@@ -446,7 +446,7 @@ openfork session delete <sessionID>
 
 ### stats
 
-Show token usage and cost statistics for your OpenFork sessions.
+Show token usage and cost statistics for your OpenFkr sessions.
 
 ```bash
 openfork stats
@@ -483,13 +483,13 @@ If you don't provide a session ID, you'll be prompted to select from available s
 
 ### import
 
-Import session data from a JSON file or OpenFork share URL.
+Import session data from a JSON file or OpenFkr share URL.
 
 ```bash
 openfork import <file>
 ```
 
-You can import from a local file or an OpenFork share URL.
+You can import from a local file or an OpenFkr share URL.
 
 ```bash
 openfork import session.json
@@ -500,13 +500,13 @@ openfork import https://opncd.ai/s/abc123
 
 ### web
 
-Start a headless OpenFork server with a web interface.
+Start a headless OpenFkr server with a web interface.
 
 ```bash
 openfork web
 ```
 
-This starts an HTTP server and opens a web browser to access OpenFork through a web interface. Set `OPENFORK_SERVER_PASSWORD` to enable HTTP basic auth (username defaults to `openfork`).
+This starts an HTTP server and opens a web browser to access OpenFkr through a web interface. Set `OPENFORK_SERVER_PASSWORD` to enable HTTP basic auth (username defaults to `openfork`).
 
 #### Flags
 
@@ -568,7 +568,7 @@ openfork plug <module>
 
 ### pr
 
-Fetch and checkout a GitHub PR branch, then run OpenFork.
+Fetch and checkout a GitHub PR branch, then run OpenFkr.
 
 ```bash
 openfork pr <number>
@@ -614,7 +614,7 @@ openfork debug [command]
 
 ### uninstall
 
-Uninstall OpenFork and remove all related files.
+Uninstall OpenFkr and remove all related files.
 
 ```bash
 openfork uninstall
@@ -675,7 +675,7 @@ The openfork CLI takes the following global flags.
 
 ## Environment variables
 
-OpenFork can be configured using environment variables.
+OpenFkr can be configured using environment variables.
 
 | Variable                              | Type    | Description                                       |
 | ------------------------------------- | ------- | ------------------------------------------------- |

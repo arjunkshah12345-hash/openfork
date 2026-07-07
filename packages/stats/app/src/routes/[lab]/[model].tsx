@@ -155,7 +155,7 @@ export default function StatsModel() {
       <Meta name="description" content={modelDescription()} />
       <LocaleLinks path={modelPath()} />
       <Meta property="og:type" content="website" />
-      <Meta property="og:site_name" content="OpenFork" />
+      <Meta property="og:site_name" content="OpenFkr" />
       <Meta property="og:title" content={modelTitle()} />
       <Meta property="og:description" content={modelDescription()} />
       <Meta property="og:url" content={modelUrl()} />
@@ -370,7 +370,7 @@ function ModelHero(props: {
               <ModelHeroSparkline data={data()} />
             </span>
             <span>across last week's</span>
-            <span data-slot="model-hero-pill">OpenFork Go</span>
+            <span data-slot="model-hero-pill">OpenFkr Go</span>
             <span>usage with</span>
             <span data-slot="model-hero-pill">{formatPercent(data().tokenShare)}</span>
             <span>of observed</span>

@@ -51,6 +51,6 @@ export const makeEventGroup = <const Definitions extends ReadonlyArray<Definitio
 
 const event = make(EventManifest.ServerDefinitions)
 export const EventGroup = event.group
-export const OpenForkEvent = event.schema
-export type OpenForkEvent = typeof OpenForkEvent.Type
-export type OpenForkEventEncoded = typeof OpenForkEvent.Encoded
+export const OpenFkrEvent = event.schema
+export type OpenFkrEvent = typeof OpenFkrEvent.Type
+export type OpenFkrEventEncoded = typeof OpenFkrEvent.Encoded

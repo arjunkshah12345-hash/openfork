@@ -1,2 +1,2 @@
 export * from "./generated/index"
-export type { EventsSubscribeOutput as OpenForkEvent } from "./generated/types"
+export type { EventsSubscribeOutput as OpenFkrEvent } from "./generated/types"

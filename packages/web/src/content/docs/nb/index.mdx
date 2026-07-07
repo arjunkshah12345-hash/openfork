@@ -1,15 +1,15 @@
 ---
 title: Introduksjon
-description: Kom i gang med OpenFork.
+description: Kom i gang med OpenFkr.
 ---
 
 import { Tabs, TabItem } from "@astrojs/starlight/components"
 import config from "../../../../config.mjs"
 export const console = config.console
 
-[**OpenFork**](/) er en åpen kildekode AI kodeagent. Den er tilgjengelig som et terminalbasert grensesnitt, skrivebordsapp eller IDE-utvidelse.
+[**OpenFkr**](/) er en åpen kildekode AI kodeagent. Den er tilgjengelig som et terminalbasert grensesnitt, skrivebordsapp eller IDE-utvidelse.
 
-![OpenFork TUI med openfork-temaet](../../../assets/lander/screenshot.png)
+![OpenFkr TUI med openfork-temaet](../../../assets/lander/screenshot.png)
 
 La oss komme i gang.
 
@@ -17,7 +17,7 @@ La oss komme i gang.
 
 #### Forutsetninger
 
-For å bruke OpenFork i terminalen din trenger du:
+For å bruke OpenFkr i terminalen din trenger du:
 
 1. En moderne terminalemulator som:
    - [WezTerm](https://wezterm.org), på tvers av plattformer
@@ -31,7 +31,7 @@ For å bruke OpenFork i terminalen din trenger du:
 
 ## Installasjon
 
-Den enkleste måten å installere OpenFork på er gjennom installasjonsskriptet.
+Den enkleste måten å installere OpenFkr på er gjennom installasjonsskriptet.
 
 ```bash
 curl -fsSL https://open-fork.vercel.app/install | bash
@@ -79,7 +79,7 @@ Du kan også installere den med følgende kommandoer:
   brew install anomalyco/tap/openfork
   ```
 
-  > Vi anbefaler å bruke OpenFork-tappen for de mest oppdaterte utgivelsene. Den offisielle `brew install openfork`-formelen vedlikeholdes av Homebrew-teamet og oppdateres sjeldnere.
+  > Vi anbefaler å bruke OpenFkr-tappen for de mest oppdaterte utgivelsene. Den offisielle `brew install openfork`-formelen vedlikeholdes av Homebrew-teamet og oppdateres sjeldnere.
 
 - **Bruke Paru på Arch Linux**
 
@@ -91,7 +91,7 @@ Du kan også installere den med følgende kommandoer:
 #### Windows
 
 :::tip[Anbefalt: Bruk WSL]
-For den beste opplevelsen på Windows anbefaler vi å bruke [Windows Subsystem for Linux (WSL)](/docs/windows-wsl). Det gir bedre ytelse og full kompatibilitet med funksjonene i OpenFork.
+For den beste opplevelsen på Windows anbefaler vi å bruke [Windows Subsystem for Linux (WSL)](/docs/windows-wsl). Det gir bedre ytelse og full kompatibilitet med funksjonene i OpenFkr.
 :::
 
 - **Bruke Chocolatey**
@@ -124,7 +124,7 @@ For den beste opplevelsen på Windows anbefaler vi å bruke [Windows Subsystem f
   docker run -it --rm registry.gitlab.com/arjunkshah/openfork-fork/openfork
   ```
 
-Støtte for installasjon av OpenFork på Windows med Bun er under arbeid.
+Støtte for installasjon av OpenFkr på Windows med Bun er under arbeid.
 
 Du kan også hente binæren fra [Releases](https://gitlab.com/arjunkshah/openfork-fork/-/releases).
 
@@ -132,12 +132,12 @@ Du kan også hente binæren fra [Releases](https://gitlab.com/arjunkshah/openfor
 
 ## Konfigurasjon
 
-Med OpenFork kan du bruke hvilken som helst LLM-leverandør ved å konfigurere deres API-nøkler.
+Med OpenFkr kan du bruke hvilken som helst LLM-leverandør ved å konfigurere deres API-nøkler.
 
-Hvis du er ukjent med LLM-leverandører, anbefaler vi å bruke [OpenFork Zen](/docs/zen).
-Det er en kuratert liste over modeller som har blitt testet og verifisert av OpenFork-teamet.
+Hvis du er ukjent med LLM-leverandører, anbefaler vi å bruke [OpenFkr Zen](/docs/zen).
+Det er en kuratert liste over modeller som har blitt testet og verifisert av OpenFkr-teamet.
 
-1. Kjør kommandoen `/connect` i TUI, velg OpenFork og gå til [open-fork.vercel.app/auth](https://open-fork.vercel.app/auth).
+1. Kjør kommandoen `/connect` i TUI, velg OpenFkr og gå til [open-fork.vercel.app/auth](https://open-fork.vercel.app/auth).
 
    ```txt
    /connect
@@ -167,33 +167,33 @@ du vil jobbe med.
 cd /path/to/project
 ```
 
-Og kjør OpenFork.
+Og kjør OpenFkr.
 
 ```bash
 openfork
 ```
 
-Deretter initialiserer du OpenFork for prosjektet ved å kjøre følgende kommando.
+Deretter initialiserer du OpenFkr for prosjektet ved å kjøre følgende kommando.
 
 ```bash frame="none"
 /init
 ```
 
-Dette vil få OpenFork til å analysere prosjektet ditt og opprette en `AGENTS.md`-fil i
+Dette vil få OpenFkr til å analysere prosjektet ditt og opprette en `AGENTS.md`-fil i
 prosjektroten.
 
 :::tip
 Du bør overgi prosjektets `AGENTS.md`-fil til Git.
 :::
 
-Dette hjelper OpenFork med å forstå prosjektstrukturen og kodingsmønstrene
+Dette hjelper OpenFkr med å forstå prosjektstrukturen og kodingsmønstrene
 brukt.
 
 ---
 
 ## Bruk
 
-Du er nå klar til å bruke OpenFork for å jobbe med prosjektet ditt. Spør det gjerne
+Du er nå klar til å bruke OpenFkr for å jobbe med prosjektet ditt. Spør det gjerne
 noe!
 
 Hvis du er ukjent med AI-kodeagenter, her er noen eksempler som kan
@@ -203,7 +203,7 @@ hjelpe.
 
 ### Still spørsmål
 
-Du kan be OpenFork forklare kodebasen for deg.
+Du kan be OpenFkr forklare kodebasen for deg.
 
 :::tip
 Bruk `@`-tasten for uklart søk etter filer i prosjektet.
@@ -219,11 +219,11 @@ Dette er nyttig hvis det er en del av kodebasen du ikke har jobbet med.
 
 ### Legg til funksjonalitet
 
-Du kan be OpenFork legge til nye funksjoner i prosjektet ditt. Selv om vi først anbefaler å be den om å lage en plan.
+Du kan be OpenFkr legge til nye funksjoner i prosjektet ditt. Selv om vi først anbefaler å be den om å lage en plan.
 
 1. **Lag en plan**
 
-   OpenFork har en _Plan-modus_ som deaktiverer muligheten til å gjøre endringer og
+   OpenFkr har en _Plan-modus_ som deaktiverer muligheten til å gjøre endringer og
    foreslår i stedet _hvordan_ den vil implementere funksjonen.
 
    Bytt til den ved å bruke **Tab**-tasten. Du vil se en indikator for dette i nedre høyre hjørne.
@@ -240,11 +240,11 @@ Du kan be OpenFork legge til nye funksjoner i prosjektet ditt. Selv om vi først
    From this screen, the user can undelete a note or permanently delete it.
    ```
 
-   Du bør gi OpenFork nok detaljer til å forstå hva du ønsker. Det hjelper
+   Du bør gi OpenFkr nok detaljer til å forstå hva du ønsker. Det hjelper
    å snakke med det som om du snakker med en juniorutvikler på laget ditt.
 
    :::tip
-   Gi OpenFork mye kontekst og eksempler for å hjelpe den å forstå hva du
+   Gi OpenFkr mye kontekst og eksempler for å hjelpe den å forstå hva du
    ønsker.
    :::
 
@@ -261,7 +261,7 @@ Du kan be OpenFork legge til nye funksjoner i prosjektet ditt. Selv om vi først
    Dra og slipp bilder i terminalen for å legge dem til ledeteksten.
    :::
 
-   OpenFork kan skanne alle bilder du gir den og legge dem til i ledeteksten. Du kan
+   OpenFkr kan skanne alle bilder du gir den og legge dem til i ledeteksten. Du kan
    gjør dette ved å dra og slippe et bilde inn i terminalen.
 
 3. **Bygg funksjonen**
@@ -283,7 +283,7 @@ Du kan be OpenFork legge til nye funksjoner i prosjektet ditt. Selv om vi først
 
 ### Gjør endringer
 
-For mer enkle endringer kan du be OpenFork om å bygge det direkte
+For mer enkle endringer kan du be OpenFkr om å bygge det direkte
 uten å måtte gjennomgå planen først.
 
 ```txt frame="none" "@packages/functions/src/settings.ts" "@packages/functions/src/notes.ts"
@@ -292,14 +292,14 @@ handled in the /notes route in @packages/functions/src/notes.ts and implement
 the same logic in @packages/functions/src/settings.ts
 ```
 
-Sørg for å gi nok detaljer, slik at OpenFork gjør de rette
+Sørg for å gi nok detaljer, slik at OpenFkr gjør de rette
 endringene.
 
 ---
 
 ### Angre endringer
 
-La oss si at du ber OpenFork om å gjøre noen endringer.
+La oss si at du ber OpenFkr om å gjøre noen endringer.
 
 ```txt frame="none" "@packages/functions/src/api/index.ts"
 Can you refactor the function in @packages/functions/src/api/index.ts?
@@ -312,14 +312,14 @@ ved å bruke kommandoen `/undo`.
 /undo
 ```
 
-OpenFork vil nå tilbakestille endringene du har gjort og vise den opprinnelige meldingen
+OpenFkr vil nå tilbakestille endringene du har gjort og vise den opprinnelige meldingen
 igjen.
 
 ```txt frame="none" "@packages/functions/src/api/index.ts"
 Can you refactor the function in @packages/functions/src/api/index.ts?
 ```
 
-Herfra kan du justere ledeteksten og be OpenFork om å prøve igjen.
+Herfra kan du justere ledeteksten og be OpenFkr om å prøve igjen.
 
 :::tip
 Du kan kjøre `/undo` flere ganger for å angre flere endringer.
@@ -335,7 +335,7 @@ Eller du **kan gjøre om** endringene ved å bruke `/redo`-kommandoen.
 
 ## Deling
 
-Samtalene du har med OpenFork kan [deles med din
+Samtalene du har med OpenFkr kan [deles med din
 team](/docs/share).
 
 ```bash frame="none"
@@ -348,12 +348,12 @@ Dette vil opprette en kobling til den gjeldende samtalen og kopiere den til utkl
 Samtaler deles ikke som standard.
 :::
 
-Her er en [eksempelsamtale](https://open-fork.vercel.app/s/4XP1fce5) med OpenFork.
+Her er en [eksempelsamtale](https://open-fork.vercel.app/s/4XP1fce5) med OpenFkr.
 
 ---
 
 ## Tilpasning
 
-Og det er det! Du er nå en proff på å bruke OpenFork.
+Og det er det! Du er nå en proff på å bruke OpenFkr.
 
-For å tilpasse det anbefaler vi å [velge et tema](/docs/themes), [tilpasse tastebindingene](/docs/keybinds), [konfigurere kodeformattere](/docs/formatters), [opprette egendefinerte kommandoer](/docs/commands) eller leke med [OpenFork-konfigurasjonen](/docs/config).
+For å tilpasse det anbefaler vi å [velge et tema](/docs/themes), [tilpasse tastebindingene](/docs/keybinds), [konfigurere kodeformattere](/docs/formatters), [opprette egendefinerte kommandoer](/docs/commands) eller leke med [OpenFkr-konfigurasjonen](/docs/config).

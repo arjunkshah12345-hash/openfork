@@ -1,4 +1,4 @@
-export * as OpenFork from "./openfork"
+export * as OpenFkr from "./openfork"
 export * as Tool from "./tool"
 
 export { ClientError } from "@openfork-ai/client/effect"
@@ -14,4 +14,4 @@ export {
   SessionInput,
   SessionMessage,
 } from "@openfork-ai/client/effect"
-export type { OpenForkEvent } from "@openfork-ai/client/effect"
+export type { OpenFkrEvent } from "@openfork-ai/client/effect"

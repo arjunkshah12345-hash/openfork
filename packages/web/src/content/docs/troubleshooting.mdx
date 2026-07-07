@@ -3,7 +3,7 @@ title: Troubleshooting
 description: Common issues and how to resolve them.
 ---
 
-To debug issues with OpenFork, start by checking the logs and local data it stores on disk.
+To debug issues with OpenFkr, start by checking the logs and local data it stores on disk.
 
 ---
 
@@ -39,7 +39,7 @@ This directory contains:
 
 ## Uninstall
 
-To uninstall the OpenFork CLI and remove its related files, run:
+To uninstall the OpenFkr CLI and remove its related files, run:
 
 ```bash
 openfork uninstall
@@ -47,19 +47,19 @@ openfork uninstall
 
 The command shows what will be removed and asks for confirmation. See the [CLI reference](/docs/cli#uninstall) for options to keep your configuration or application data.
 
-To remove OpenFork Desktop, uninstall the application through your operating system's app management tools.
+To remove OpenFkr Desktop, uninstall the application through your operating system's app management tools.
 
 ---
 
 ## Desktop app
 
-OpenFork Desktop runs a local OpenFork server (the `openfork-cli` sidecar) in the background. Most issues are caused by a misbehaving plugin, a corrupted cache, or a bad server setting.
+OpenFkr Desktop runs a local OpenFkr server (the `openfork-cli` sidecar) in the background. Most issues are caused by a misbehaving plugin, a corrupted cache, or a bad server setting.
 
 ### Quick checks
 
 - Fully quit and relaunch the app.
 - If the app shows an error screen, click **Restart** and copy the error details.
-- macOS only: `OpenFork` menu -> **Reload Webview** (helps if the UI is blank/frozen).
+- macOS only: `OpenFkr` menu -> **Reload Webview** (helps if the UI is blank/frozen).
 
 ---
 
@@ -86,7 +86,7 @@ If you have plugins configured, temporarily disable them by removing the key or 
 
 #### Check plugin directories
 
-OpenFork can also load local plugins from disk. Temporarily move these out of the way (or rename the folder) and restart the desktop app:
+OpenFkr can also load local plugins from disk. Temporarily move these out of the way (or rename the folder) and restart the desktop app:
 
 - **Global plugins**
   - **macOS/Linux**: `~/.config/openfork/plugins/`
@@ -100,22 +100,22 @@ If the app starts working again, re-enable plugins one at a time to find which o
 
 ### Clear the cache
 
-If disabling plugins doesn't help (or a plugin install is stuck), clear the cache so OpenFork can rebuild it.
+If disabling plugins doesn't help (or a plugin install is stuck), clear the cache so OpenFkr can rebuild it.
 
-1. Quit OpenFork Desktop completely.
+1. Quit OpenFkr Desktop completely.
 2. Delete the cache directory:
 
 - **macOS**: Finder -> `Cmd+Shift+G` -> paste `~/.cache/openfork`
 - **Linux**: delete `~/.cache/openfork` (or run `rm -rf ~/.cache/openfork`)
 - **Windows**: Press `WIN+R` and paste `%USERPROFILE%\.cache\openfork`
 
-3. Restart OpenFork Desktop.
+3. Restart OpenFkr Desktop.
 
 ---
 
 ### Fix server connection issues
 
-OpenFork Desktop can either start its own local server (default) or connect to a server URL you configured.
+OpenFkr Desktop can either start its own local server (default) or connect to a server URL you configured.
 
 If you see a **"Connection Failed"** dialog (or the app never gets past the splash screen), check for a custom server URL.
 
@@ -146,21 +146,21 @@ On Linux, some Wayland setups can cause blank windows or compositor errors.
 
 ### Windows: WebView2 runtime
 
-On Windows, OpenFork Desktop requires the Microsoft Edge **WebView2 Runtime**. If the app opens to a blank window or won't start, install/update WebView2 and try again.
+On Windows, OpenFkr Desktop requires the Microsoft Edge **WebView2 Runtime**. If the app opens to a blank window or won't start, install/update WebView2 and try again.
 
 ---
 
 ### Windows: General performance issues
 
-If you're experiencing slow performance, file access issues, or terminal problems on Windows, try using [WSL (Windows Subsystem for Linux)](/docs/windows-wsl). WSL provides a Linux environment that works more seamlessly with OpenFork's features.
+If you're experiencing slow performance, file access issues, or terminal problems on Windows, try using [WSL (Windows Subsystem for Linux)](/docs/windows-wsl). WSL provides a Linux environment that works more seamlessly with OpenFkr's features.
 
 ---
 
 ### Notifications not showing
 
-OpenFork Desktop only shows system notifications when:
+OpenFkr Desktop only shows system notifications when:
 
-- notifications are enabled for OpenFork in your OS settings, and
+- notifications are enabled for OpenFkr in your OS settings, and
 - the app window is not focused.
 
 ---
@@ -169,8 +169,8 @@ OpenFork Desktop only shows system notifications when:
 
 If the app won't start and you can't clear settings from inside the UI, reset the desktop app's saved state.
 
-1. Quit OpenFork Desktop.
-2. Find and delete these files (they live in the OpenFork Desktop app data directory):
+1. Quit OpenFkr Desktop.
+2. Find and delete these files (they live in the OpenFkr Desktop app data directory):
 
 - `openfork.settings.dat` (desktop default server URL)
 - `openfork.global.dat` and `openfork.workspace.*.dat` (UI state like recent servers/projects)
@@ -185,7 +185,7 @@ To find the directory quickly:
 
 ## Getting help
 
-If you're experiencing issues with OpenFork:
+If you're experiencing issues with OpenFkr:
 
 1. **Report issues on GitHub**
 
@@ -209,7 +209,7 @@ Here are some common issues and how to resolve them.
 
 ---
 
-### OpenFork won't start
+### OpenFkr won't start
 
 1. Check the logs for error messages
 2. Try running with `--print-logs` to see output in the terminal

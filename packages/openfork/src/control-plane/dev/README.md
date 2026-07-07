@@ -4,13 +4,13 @@ This is a plugin to simulate a remote environment locally. Add this to `.openfor
   "plugin": ["../packages/openfork/src/control-plane/dev/debug-workspace-plugin.ts"],
 ```
 
-In a separate terminal, run a separate OpenFork server. This will act like a remote server and the local instance will proxy all requests to it:
+In a separate terminal, run a separate OpenFkr server. This will act like a remote server and the local instance will proxy all requests to it:
 
 ```
 ./packages/openfork/script/run-workspace-server
 ```
 
-With the plugin install, you can now run OpenFork and create a `debug` workspace type. This will create a "remote" workspace which talks to the second workspace server started above.
+With the plugin install, you can now run OpenFkr and create a `debug` workspace type. This will create a "remote" workspace which talks to the second workspace server started above.
 
 How this works:
 

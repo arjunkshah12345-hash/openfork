@@ -1,14 +1,14 @@
 ---
 title: Windows (WSL)
-description: ใช้ OpenFork บน Windows ผ่าน WSL ให้ลื่นที่สุด
+description: ใช้ OpenFkr บน Windows ผ่าน WSL ให้ลื่นที่สุด
 ---
 
 import { Steps } from "@astrojs/starlight/components"
 
-แม้ว่า OpenFork จะรันบน Windows ได้โดยตรง แต่เราแนะนำให้ใช้ [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/en-us/windows/wsl/install) เพื่อประสบการณ์ที่ดีที่สุด WSL ให้สภาพแวดล้อม Linux ที่ทำงานร่วมกับฟีเจอร์ของ OpenFork ได้อย่างราบรื่น
+แม้ว่า OpenFkr จะรันบน Windows ได้โดยตรง แต่เราแนะนำให้ใช้ [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/en-us/windows/wsl/install) เพื่อประสบการณ์ที่ดีที่สุด WSL ให้สภาพแวดล้อม Linux ที่ทำงานร่วมกับฟีเจอร์ของ OpenFkr ได้อย่างราบรื่น
 
 :::tip[ทำไมต้องใช้ WSL?]
-WSL ให้ประสิทธิภาพระบบไฟล์ที่ดีกว่า รองรับ terminal ได้เต็มรูปแบบ และเข้ากันได้กับเครื่องมือพัฒนาที่ OpenFork ใช้งาน
+WSL ให้ประสิทธิภาพระบบไฟล์ที่ดีกว่า รองรับ terminal ได้เต็มรูปแบบ และเข้ากันได้กับเครื่องมือพัฒนาที่ OpenFkr ใช้งาน
 :::
 
 ---
@@ -21,17 +21,17 @@ WSL ให้ประสิทธิภาพระบบไฟล์ที่�
 
    ถ้ายังไม่ได้ติดตั้ง ให้ทำตามคู่มือทางการของ Microsoft เพื่อ [ติดตั้ง WSL](https://learn.microsoft.com/en-us/windows/wsl/install)
 
-2. **ติดตั้ง OpenFork ใน WSL**
+2. **ติดตั้ง OpenFkr ใน WSL**
 
-   เมื่อตั้งค่า WSL เสร็จแล้ว ให้เปิด terminal WSL และติดตั้ง OpenFork ด้วย [วิธีติดตั้ง](/docs/) แบบใดแบบหนึ่ง
+   เมื่อตั้งค่า WSL เสร็จแล้ว ให้เปิด terminal WSL และติดตั้ง OpenFkr ด้วย [วิธีติดตั้ง](/docs/) แบบใดแบบหนึ่ง
 
    ```bash
    curl -fsSL https://open-fork.vercel.app/install | bash
    ```
 
-3. **ใช้งาน OpenFork จาก WSL**
+3. **ใช้งาน OpenFkr จาก WSL**
 
-   ไปที่ไดเรกทอรีโปรเจกต์ของคุณ (เข้าถึงไฟล์ Windows ผ่าน `/mnt/c/`, `/mnt/d/` เป็นต้น) แล้วรัน OpenFork
+   ไปที่ไดเรกทอรีโปรเจกต์ของคุณ (เข้าถึงไฟล์ Windows ผ่าน `/mnt/c/`, `/mnt/d/` เป็นต้น) แล้วรัน OpenFkr
 
    ```bash
    cd /mnt/c/Users/YourName/project
@@ -44,7 +44,7 @@ WSL ให้ประสิทธิภาพระบบไฟล์ที่�
 
 ## เดสก์ท็อปแอป + เซิร์ฟเวอร์บน WSL
 
-ถ้าคุณต้องการใช้ OpenFork Desktop แต่ให้เซิร์ฟเวอร์ทำงานบน WSL:
+ถ้าคุณต้องการใช้ OpenFkr Desktop แต่ให้เซิร์ฟเวอร์ทำงานบน WSL:
 
 1. **เริ่มเซิร์ฟเวอร์ใน WSL** โดยใช้ `--hostname 0.0.0.0` เพื่อให้เชื่อมต่อจากภายนอกได้:
 
@@ -79,7 +79,7 @@ OPENFORK_SERVER_PASSWORD=your-password openfork serve --hostname 0.0.0.0
    openfork web --hostname 0.0.0.0
    ```
 
-2. **เข้าจากเบราว์เซอร์บน Windows** ที่ `http://localhost:<port>` (OpenFork จะแสดง URL ให้)
+2. **เข้าจากเบราว์เซอร์บน Windows** ที่ `http://localhost:<port>` (OpenFkr จะแสดง URL ให้)
 
 การรัน `openfork web` จาก WSL ช่วยให้เข้าถึงระบบไฟล์และใช้งาน terminal ได้ถูกต้อง พร้อมเปิดใช้งานผ่านเบราว์เซอร์ Windows ได้เหมือนเดิม
 
@@ -101,13 +101,13 @@ openfork
 ```
 
 :::tip
-เพื่อให้ใช้งานได้ลื่นที่สุด แนะนำให้โคลนหรือคัดลอกรีโปไปไว้ในไฟล์ซิสเต็มของ WSL (เช่น `~/code/`) แล้วรัน OpenFork จากที่นั่น
+เพื่อให้ใช้งานได้ลื่นที่สุด แนะนำให้โคลนหรือคัดลอกรีโปไปไว้ในไฟล์ซิสเต็มของ WSL (เช่น `~/code/`) แล้วรัน OpenFkr จากที่นั่น
 :::
 
 ---
 
 ## เคล็ดลับ
 
-- แม้โปรเจกต์จะอยู่บนไดรฟ์ Windows ก็ควรรัน OpenFork ใน WSL เพื่อการเข้าถึงไฟล์ที่ลื่นกว่า
-- ใช้ OpenFork ควบคู่กับ [WSL extension ของ VS Code](https://code.visualstudio.com/docs/remote/wsl) เพื่อเวิร์กโฟลว์ที่ต่อเนื่อง
-- การตั้งค่าและเซสชันของ OpenFork จะถูกเก็บในสภาพแวดล้อม WSL ที่ `~/.local/share/openfork/`
+- แม้โปรเจกต์จะอยู่บนไดรฟ์ Windows ก็ควรรัน OpenFkr ใน WSL เพื่อการเข้าถึงไฟล์ที่ลื่นกว่า
+- ใช้ OpenFkr ควบคู่กับ [WSL extension ของ VS Code](https://code.visualstudio.com/docs/remote/wsl) เพื่อเวิร์กโฟลว์ที่ต่อเนื่อง
+- การตั้งค่าและเซสชันของ OpenFkr จะถูกเก็บในสภาพแวดล้อม WSL ที่ `~/.local/share/openfork/`

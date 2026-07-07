@@ -1,17 +1,17 @@
 ---
 title: CLI
-description: OpenFork CLI-alternativer og kommandoer.
+description: OpenFkr CLI-alternativer og kommandoer.
 ---
 
 import { Tabs, TabItem } from "@astrojs/starlight/components"
 
-OpenFork CLI starter som standard [TUI](/docs/tui) når den kjøres uten noen argumenter.
+OpenFkr CLI starter som standard [TUI](/docs/tui) når den kjøres uten noen argumenter.
 
 ```bash
 openfork
 ```
 
-Men den godtar også kommandoer som dokumentert på denne siden. Dette lar deg samhandle med OpenFork programmatisk.
+Men den godtar også kommandoer som dokumentert på denne siden. Dette lar deg samhandle med OpenFkr programmatisk.
 
 ```bash
 openfork run "Explain how closures work in JavaScript"
@@ -21,7 +21,7 @@ openfork run "Explain how closures work in JavaScript"
 
 ### tui
 
-Start OpenFork-terminalbrukergrensesnittet.
+Start OpenFkr-terminalbrukergrensesnittet.
 
 ```bash
 openfork [project]
@@ -44,13 +44,13 @@ openfork [project]
 
 ## Kommandoer
 
-OpenFork CLI har også følgende kommandoer.
+OpenFkr CLI har også følgende kommandoer.
 
 ---
 
 ### agent
 
-Administrer agenter for OpenFork.
+Administrer agenter for OpenFkr.
 
 ```bash
 openfork agent [command]
@@ -60,13 +60,13 @@ openfork agent [command]
 
 ### attach
 
-Koble en terminal til en allerede kjørende OpenFork-backend-server startet via `serve` eller `web` kommandoer.
+Koble en terminal til en allerede kjørende OpenFkr-backend-server startet via `serve` eller `web` kommandoer.
 
 ```bash
 openfork attach [url]
 ```
 
-Dette gjør det mulig å bruke TUI med en ekstern OpenFork-backend. For eksempel:
+Dette gjør det mulig å bruke TUI med en ekstern OpenFkr-backend. For eksempel:
 
 ```bash
 # Start the backend server for web/mobile access
@@ -123,13 +123,13 @@ openfork auth [command]
 
 #### login
 
-OpenFork drives av leverandørlisten på [Models.dev](https://models.dev), så du kan bruke `openfork auth login` til å konfigurere API-nøkler for enhver leverandør du vil bruke. Dette er lagret i `~/.local/share/openfork/auth.json`.
+OpenFkr drives av leverandørlisten på [Models.dev](https://models.dev), så du kan bruke `openfork auth login` til å konfigurere API-nøkler for enhver leverandør du vil bruke. Dette er lagret i `~/.local/share/openfork/auth.json`.
 
 ```bash
 openfork auth login
 ```
 
-Når OpenFork starter opp, laster den leverandørene fra filen med påloggingsinformasjon. Og hvis det er noen nøkler definert i miljøene dine eller en `.env`-fil i prosjektet ditt.
+Når OpenFkr starter opp, laster den leverandørene fra filen med påloggingsinformasjon. Og hvis det er noen nøkler definert i miljøene dine eller en `.env`-fil i prosjektet ditt.
 
 ---
 
@@ -305,7 +305,7 @@ openfork models anthropic
 | <nobr><code>{"--refresh"}</code></nobr> | Oppdater modellbufferen fra models.dev                              |
 | <nobr><code>{"--verbose"}</code></nobr> | Bruk mer detaljert modellutdata (inkluderer metadata som kostnader) |
 
-Bruk `--refresh`-flagget for å oppdatere den bufrede modelllisten. Dette er nyttig når nye modeller er lagt til en leverandør og du vil se dem i OpenFork.
+Bruk `--refresh`-flagget for å oppdatere den bufrede modelllisten. Dette er nyttig når nye modeller er lagt til en leverandør og du vil se dem i OpenFkr.
 
 ```bash
 openfork models --refresh
@@ -315,7 +315,7 @@ openfork models --refresh
 
 ### run
 
-Kjør OpenFork i ikke-interaktiv modus ved å sende en melding direkte.
+Kjør OpenFkr i ikke-interaktiv modus ved å sende en melding direkte.
 
 ```bash
 openfork run [message..]
@@ -351,7 +351,7 @@ openfork run --attach http://localhost:4096 "Explain async/await in JavaScript"
 | <nobr><code>{"--file"}</code></nobr>     | `-f` | Fil(er) som skal legges ved meldingen                                                              |
 | <nobr><code>{"--format"}</code></nobr>   |      | Format: standard (formatert) eller json (rå JSON hendelser)                                        |
 | <nobr><code>{"--title"}</code></nobr>    |      | Tittel for økten (bruker avkortet ledetekst hvis ingen verdi er oppgitt)                           |
-| <nobr><code>{"--attach"}</code></nobr>   |      | Koble til en kjørende OpenFork-server (f.eks. http://localhost:4096)                               |
+| <nobr><code>{"--attach"}</code></nobr>   |      | Koble til en kjørende OpenFkr-server (f.eks. http://localhost:4096)                               |
 | <nobr><code>{"--password"}</code></nobr> | `-p` | Passord for grunnleggende autentisering (standard: `OPENFORK_SERVER_PASSWORD`)                     |
 | <nobr><code>{"--username"}</code></nobr> | `-u` | Brukernavn for grunnleggende autentisering (standard: `OPENFORK_SERVER_USERNAME` eller `openfork`) |
 | <nobr><code>{"--dir"}</code></nobr>      |      | Katalog å kjøre i, eller sti på fjernserveren ved tilkobling                                       |
@@ -363,13 +363,13 @@ openfork run --attach http://localhost:4096 "Explain async/await in JavaScript"
 
 ### serve
 
-Start en headless OpenFork-server for API-tilgang. Sjekk ut [server-dokumentene](/docs/server) for hele HTTP-grensesnittet.
+Start en headless OpenFkr-server for API-tilgang. Sjekk ut [server-dokumentene](/docs/server) for hele HTTP-grensesnittet.
 
 ```bash
 openfork serve
 ```
 
-Dette starter en HTTP-server som gir API tilgang til OpenFork-funksjonalitet uten TUI-grensesnittet. Sett `OPENFORK_SERVER_PASSWORD` for å aktivere HTTP grunnleggende autentisering (brukernavn er standard til `openfork`).
+Dette starter en HTTP-server som gir API tilgang til OpenFkr-funksjonalitet uten TUI-grensesnittet. Sett `OPENFORK_SERVER_PASSWORD` for å aktivere HTTP grunnleggende autentisering (brukernavn er standard til `openfork`).
 
 #### Flagg
 
@@ -384,7 +384,7 @@ Dette starter en HTTP-server som gir API tilgang til OpenFork-funksjonalitet ute
 
 ### session
 
-Administrer OpenFork-økter.
+Administrer OpenFkr-økter.
 
 ```bash
 openfork session [command]
@@ -394,7 +394,7 @@ openfork session [command]
 
 #### list
 
-List opp alle OpenFork-økter.
+List opp alle OpenFkr-økter.
 
 ```bash
 openfork session list
@@ -411,7 +411,7 @@ openfork session list
 
 ### stats
 
-Vis tokenbruk og kostnadsstatistikk for OpenFork-øktene dine.
+Vis tokenbruk og kostnadsstatistikk for OpenFkr-øktene dine.
 
 ```bash
 openfork stats
@@ -442,13 +442,13 @@ Hvis du ikke gir en økt ID, blir du bedt om å velge fra tilgjengelige økter.
 
 ### import
 
-Importer øktdata fra en JSON-fil eller en OpenFork share-URL.
+Importer øktdata fra en JSON-fil eller en OpenFkr share-URL.
 
 ```bash
 openfork import <file>
 ```
 
-Du kan importere fra en lokal fil eller en OpenFork share-URL.
+Du kan importere fra en lokal fil eller en OpenFkr share-URL.
 
 ```bash
 openfork import session.json
@@ -459,13 +459,13 @@ openfork import https://opncd.ai/s/abc123
 
 ### web
 
-Start en headless OpenFork-server med et webgrensesnitt.
+Start en headless OpenFkr-server med et webgrensesnitt.
 
 ```bash
 openfork web
 ```
 
-Dette starter en HTTP-server og åpner en nettleser for å få tilgang til OpenFork via et nettgrensesnitt. Sett `OPENFORK_SERVER_PASSWORD` for å aktivere HTTP grunnleggende autentisering (brukernavn er standard til `openfork`).
+Dette starter en HTTP-server og åpner en nettleser for å få tilgang til OpenFkr via et nettgrensesnitt. Sett `OPENFORK_SERVER_PASSWORD` for å aktivere HTTP grunnleggende autentisering (brukernavn er standard til `openfork`).
 
 #### Flagg
 
@@ -500,7 +500,7 @@ Denne kommandoen starter en ACP-server som kommuniserer via stdin/stdout ved å 
 
 ### uninstall
 
-Avinstaller OpenFork og fjern alle relaterte filer.
+Avinstaller OpenFkr og fjern alle relaterte filer.
 
 ```bash
 openfork uninstall
@@ -519,7 +519,7 @@ openfork uninstall
 
 ### upgrade
 
-Oppdaterer OpenFork til siste versjon eller en spesifikk versjon.
+Oppdaterer OpenFkr til siste versjon eller en spesifikk versjon.
 
 ```bash
 openfork upgrade [target]
@@ -547,7 +547,7 @@ openfork upgrade v0.1.48
 
 ## Globale flagg
 
-OpenFork CLI bruker følgende globale flagg.
+OpenFkr CLI bruker følgende globale flagg.
 
 | Flagg                                      | Kort | Beskrivelse                         |
 | ------------------------------------------ | ---- | ----------------------------------- |
@@ -560,7 +560,7 @@ OpenFork CLI bruker følgende globale flagg.
 
 ## Miljøvariabler
 
-OpenFork kan konfigureres ved hjelp av miljøvariabler.
+OpenFkr kan konfigureres ved hjelp av miljøvariabler.
 
 | Variabel                              | Type   | Beskrivelse                                                           |
 | ------------------------------------- | ------ | --------------------------------------------------------------------- |

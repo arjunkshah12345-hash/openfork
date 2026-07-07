@@ -175,7 +175,7 @@ function main() {
   }
 
   throw new Error(
-    `It seems your package manager failed to install the right OpenFork CLI package. Try manually installing ${packageNames()
+    `It seems your package manager failed to install the right OpenFkr CLI package. Try manually installing ${packageNames()
       .map((name) => JSON.stringify(name))
       .join(" or ")}.`,
   )

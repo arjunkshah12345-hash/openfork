@@ -1,13 +1,13 @@
 # @openfork-ai/sdk-next
 
-Effect-native scoped OpenCode host for in-process applications. This transitional package will replace the existing generated `@openfork-ai/sdk` after its consumers migrate.
+Effect-native scoped OpenFkr host for in-process applications. This transitional package will replace the existing generated `@openfork-ai/sdk` after its consumers migrate.
 
 The SDK executes Server's assembled HTTP router in memory. It opens no listener and performs no network I/O, while preserving the same routing, middleware, handlers, codecs, and errors as the network client.
 
 ```ts
-import { OpenCode } from "@openfork-ai/sdk-next"
+import { OpenFkr } from "@openfork-ai/sdk-next"
 
-const openfork = yield * OpenCode.create()
+const openfork = yield * OpenFkr.create()
 const session = yield * openfork.sessions.get({ sessionID })
 ```
 
@@ -19,11 +19,11 @@ The same constructor is available as a service Layer:
 
 ```ts
 const program = Effect.gen(function* () {
-  const openfork = yield* OpenCode.Service
+  const openfork = yield* OpenFkr.Service
   return yield* openfork.sessions.get({ sessionID })
 })
 
-yield * program.pipe(Effect.provide(OpenCode.layer))
+yield * program.pipe(Effect.provide(OpenFkr.layer))
 ```
 
-`OpenCode.layer` adapts `OpenCode.create()` for dependency injection; it does not define another host implementation.
+`OpenFkr.layer` adapts `OpenFkr.create()` for dependency injection; it does not define another host implementation.

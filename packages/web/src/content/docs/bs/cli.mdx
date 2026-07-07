@@ -1,17 +1,17 @@
 ---
 title: CLI
-description: OpenFork CLI opcije i naredbe.
+description: OpenFkr CLI opcije i naredbe.
 ---
 
 import { Tabs, TabItem } from "@astrojs/starlight/components"
 
-OpenFork CLI po defaultu pokreće [TUI](/docs/tui) kada se pokrene bez ikakvih argumenata.
+OpenFkr CLI po defaultu pokreće [TUI](/docs/tui) kada se pokrene bez ikakvih argumenata.
 
 ```bash
 openfork
 ```
 
-Ali takođe prihvata naredbe kao što je dokumentovano na ovoj stranici. Ovo vam omogućava programsku interakciju sa OpenFork.
+Ali takođe prihvata naredbe kao što je dokumentovano na ovoj stranici. Ovo vam omogućava programsku interakciju sa OpenFkr.
 
 ```bash
 openfork run "Explain how closures work in JavaScript"
@@ -21,7 +21,7 @@ openfork run "Explain how closures work in JavaScript"
 
 ### tui
 
-Pokrenite OpenFork terminalski korisnički interfejs.
+Pokrenite OpenFkr terminalski korisnički interfejs.
 
 ```bash
 openfork [project]
@@ -44,13 +44,13 @@ openfork [project]
 
 ## Naredbe
 
-OpenFork CLI takođe ima sljedeće naredbe.
+OpenFkr CLI takođe ima sljedeće naredbe.
 
 ---
 
 ### agent
 
-Upravljajte OpenFork agentima.
+Upravljajte OpenFkr agentima.
 
 ```bash
 openfork agent [command]
@@ -60,13 +60,13 @@ openfork agent [command]
 
 ### attach
 
-Priključite terminal na već pokrenut OpenFork backend server pokrenut putem `serve` ili `web` naredbi.
+Priključite terminal na već pokrenut OpenFkr backend server pokrenut putem `serve` ili `web` naredbi.
 
 ```bash
 openfork attach [url]
 ```
 
-Ovo omogućava korištenje TUI-ja sa udaljenim OpenFork backend-om. Na primjer:
+Ovo omogućava korištenje TUI-ja sa udaljenim OpenFkr backend-om. Na primjer:
 
 ```bash
 # Start the backend server for web/mobile access
@@ -123,13 +123,13 @@ openfork auth [command]
 
 #### login
 
-OpenFork pokreće lista provajdera na [Models.dev](https://models.dev), tako da možete koristiti `openfork auth login` da konfigurirate API ključeve za bilo kojeg provajdera kojeg želite koristiti. Ovo je pohranjeno u `~/.local/share/openfork/auth.json`.
+OpenFkr pokreće lista provajdera na [Models.dev](https://models.dev), tako da možete koristiti `openfork auth login` da konfigurirate API ključeve za bilo kojeg provajdera kojeg želite koristiti. Ovo je pohranjeno u `~/.local/share/openfork/auth.json`.
 
 ```bash
 openfork auth login
 ```
 
-Kada se OpenFork pokrene, učitava dobavljače iz datoteke vjerodajnica. I ako postoje neki ključevi definirani u vašim okruženjima ili `.env` fajl u vašem projektu.
+Kada se OpenFkr pokrene, učitava dobavljače iz datoteke vjerodajnica. I ako postoje neki ključevi definirani u vašim okruženjima ili `.env` fajl u vašem projektu.
 
 ---
 
@@ -302,7 +302,7 @@ openfork models anthropic
 | <nobr><code>{"--refresh"}</code></nobr> | Osvježite keš modela sa models.dev                                       |
 | <nobr><code>{"--verbose"}</code></nobr> | Koristite detaljniji izlaz modela (uključuje metapodatke poput troškova) |
 
-Koristite `--refresh` zastavicu da ažurirate keširanu listu modela. Ovo je korisno kada su novi modeli dodani provajderu i želite da ih vidite u OpenFork.
+Koristite `--refresh` zastavicu da ažurirate keširanu listu modela. Ovo je korisno kada su novi modeli dodani provajderu i želite da ih vidite u OpenFkr.
 
 ```bash
 openfork models --refresh
@@ -312,7 +312,7 @@ openfork models --refresh
 
 ### run
 
-Pokrenite OpenFork u neinteraktivnom modu tako što ćete direktno proslijediti prompt.
+Pokrenite OpenFkr u neinteraktivnom modu tako što ćete direktno proslijediti prompt.
 
 ```bash
 openfork run [message..]
@@ -348,7 +348,7 @@ openfork run --attach http://localhost:4096 "Explain async/await in JavaScript"
 | <nobr><code>{"--file"}</code></nobr>     | `-f`   | Fajlovi koje treba priložiti poruci                                                           |
 | <nobr><code>{"--format"}</code></nobr>   |        | Format: default (formatiran) ili json (sirovi JSON događaji)                                  |
 | <nobr><code>{"--title"}</code></nobr>    |        | Naslov sesije (koristi skraćeni prompt ako nije navedena vrijednost)                          |
-| <nobr><code>{"--attach"}</code></nobr>   |        | Priključite na pokrenuti OpenFork server (npr. http://localhost:4096)                         |
+| <nobr><code>{"--attach"}</code></nobr>   |        | Priključite na pokrenuti OpenFkr server (npr. http://localhost:4096)                         |
 | <nobr><code>{"--password"}</code></nobr> | `-p`   | Lozinka za osnovnu autentifikaciju (zadano: `OPENFORK_SERVER_PASSWORD`)                       |
 | <nobr><code>{"--username"}</code></nobr> | `-u`   | Korisničko ime za osnovnu autentifikaciju (zadano: `OPENFORK_SERVER_USERNAME` ili `openfork`) |
 | <nobr><code>{"--dir"}</code></nobr>      |        | Direktorij za pokretanje, ili putanja na udaljenom serveru pri spajanju                       |
@@ -360,13 +360,13 @@ openfork run --attach http://localhost:4096 "Explain async/await in JavaScript"
 
 ### serve
 
-Pokrenite OpenFork headless server za API pristup. Pogledajte [server docs](/docs/server) za kompletan HTTP interfejs.
+Pokrenite OpenFkr headless server za API pristup. Pogledajte [server docs](/docs/server) za kompletan HTTP interfejs.
 
 ```bash
 openfork serve
 ```
 
-Ovo pokreće HTTP server koji pruža API pristup funkcionalnosti OpenFork-a bez TUI interfejsa. Postavite `OPENFORK_SERVER_PASSWORD` da omogućite HTTP osnovnu auth (korisničko ime je zadano na `openfork`).
+Ovo pokreće HTTP server koji pruža API pristup funkcionalnosti OpenFkr-a bez TUI interfejsa. Postavite `OPENFORK_SERVER_PASSWORD` da omogućite HTTP osnovnu auth (korisničko ime je zadano na `openfork`).
 
 #### Opcije
 
@@ -381,7 +381,7 @@ Ovo pokreće HTTP server koji pruža API pristup funkcionalnosti OpenFork-a bez 
 
 ### session
 
-Upravljajte OpenFork sesijama.
+Upravljajte OpenFkr sesijama.
 
 ```bash
 openfork session [command]
@@ -391,7 +391,7 @@ openfork session [command]
 
 #### list
 
-Navedite sve OpenFork sesije.
+Navedite sve OpenFkr sesije.
 
 ```bash
 openfork session list
@@ -408,7 +408,7 @@ openfork session list
 
 ### stats
 
-Prikaži statistiku upotrebe tokena i troškova za vaše OpenFork sesije.
+Prikaži statistiku upotrebe tokena i troškova za vaše OpenFkr sesije.
 
 ```bash
 openfork stats
@@ -439,13 +439,13 @@ Ako ne unesete ID sesije, od vas će biti zatraženo da odaberete neku od dostup
 
 ### import
 
-Uvezite podatke sesije iz JSON datoteke ili OpenFork dijeljenog URL-a.
+Uvezite podatke sesije iz JSON datoteke ili OpenFkr dijeljenog URL-a.
 
 ```bash
 openfork import <file>
 ```
 
-Možete uvesti iz lokalne datoteke ili OpenFork dijeljenog URL-a.
+Možete uvesti iz lokalne datoteke ili OpenFkr dijeljenog URL-a.
 
 ```bash
 openfork import session.json
@@ -456,13 +456,13 @@ openfork import https://opncd.ai/s/abc123
 
 ### web
 
-Pokrenite OpenFork headless server sa web interfejsom.
+Pokrenite OpenFkr headless server sa web interfejsom.
 
 ```bash
 openfork web
 ```
 
-Ovo pokreće HTTP server i otvara web pretraživač za pristup OpenFork-u preko web interfejsa. Postavite `OPENFORK_SERVER_PASSWORD` da omogućite HTTP osnovnu auth (korisničko ime je zadano na `openfork`).
+Ovo pokreće HTTP server i otvara web pretraživač za pristup OpenFkr-u preko web interfejsa. Postavite `OPENFORK_SERVER_PASSWORD` da omogućite HTTP osnovnu auth (korisničko ime je zadano na `openfork`).
 
 #### Opcije
 
@@ -497,7 +497,7 @@ Ova naredba pokreće ACP server koji komunicira preko stdin/stdout koristeći nd
 
 ### uninstall
 
-Deinstalirajte OpenFork i uklonite sve povezane datoteke.
+Deinstalirajte OpenFkr i uklonite sve povezane datoteke.
 
 ```bash
 openfork uninstall
@@ -516,7 +516,7 @@ openfork uninstall
 
 ### upgrade
 
-Ažurira OpenFork na najnoviju verziju ili određenu verziju.
+Ažurira OpenFkr na najnoviju verziju ili određenu verziju.
 
 ```bash
 openfork upgrade [target]
@@ -544,7 +544,7 @@ openfork upgrade v0.1.48
 
 ## Globalne opcije
 
-OpenFork CLI prihvata sljedeće globalne zastavice.
+OpenFkr CLI prihvata sljedeće globalne zastavice.
 
 | Opcija                                     | Kratko | Opis                                      |
 | ------------------------------------------ | ------ | ----------------------------------------- |
@@ -557,7 +557,7 @@ OpenFork CLI prihvata sljedeće globalne zastavice.
 
 ## Varijable okruženja
 
-OpenFork se može konfigurirati pomoću varijabli okruženja.
+OpenFkr se može konfigurirati pomoću varijabli okruženja.
 
 | Varijabla                             | Tip     | Opis                                                               |
 | ------------------------------------- | ------- | ------------------------------------------------------------------ |

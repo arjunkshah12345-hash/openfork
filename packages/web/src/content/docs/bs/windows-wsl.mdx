@@ -1,14 +1,14 @@
 ---
 title: Windows (WSL)
-description: Pokrenite OpenFork na Windowsu preko WSL-a.
+description: Pokrenite OpenFkr na Windowsu preko WSL-a.
 ---
 
 import { Steps } from "@astrojs/starlight/components"
 
-Iako OpenFork moze raditi direktno na Windowsu, preporucujemo [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/en-us/windows/wsl/install) za najbolje iskustvo. WSL daje Linux okruzenje koje glatko radi sa OpenFork funkcijama.
+Iako OpenFkr moze raditi direktno na Windowsu, preporucujemo [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/en-us/windows/wsl/install) za najbolje iskustvo. WSL daje Linux okruzenje koje glatko radi sa OpenFkr funkcijama.
 
 :::tip[Zašto WSL?]
-WSL nudi bolje performanse fajl sistema, punu terminalsku podrsku i kompatibilnost s razvojnim alatima na koje se OpenFork oslanja.
+WSL nudi bolje performanse fajl sistema, punu terminalsku podrsku i kompatibilnost s razvojnim alatima na koje se OpenFkr oslanja.
 :::
 
 ---
@@ -21,17 +21,17 @@ WSL nudi bolje performanse fajl sistema, punu terminalsku podrsku i kompatibilno
 
    Ako vec niste, [instalirajte WSL](https://learn.microsoft.com/en-us/windows/wsl/install) prema zvanicnom Microsoft vodicu.
 
-2. **Instalirajte OpenFork u WSL-u**
+2. **Instalirajte OpenFkr u WSL-u**
 
-   Kad je WSL spreman, otvorite WSL terminal i instalirajte OpenFork jednom od [metoda instalacije](/docs/).
+   Kad je WSL spreman, otvorite WSL terminal i instalirajte OpenFkr jednom od [metoda instalacije](/docs/).
 
    ```bash
    curl -fsSL https://open-fork.vercel.app/install | bash
    ```
 
-3. **Koristite OpenFork iz WSL-a**
+3. **Koristite OpenFkr iz WSL-a**
 
-   Idite u direktorij projekta (Windows fajlovima pristupate preko `/mnt/c/`, `/mnt/d/` itd.) i pokrenite OpenFork.
+   Idite u direktorij projekta (Windows fajlovima pristupate preko `/mnt/c/`, `/mnt/d/` itd.) i pokrenite OpenFkr.
 
    ```bash
    cd /mnt/c/Users/YourName/project
@@ -44,7 +44,7 @@ WSL nudi bolje performanse fajl sistema, punu terminalsku podrsku i kompatibilno
 
 ## Desktop aplikacija + WSL Server
 
-Ako preferirate OpenFork Desktop aplikaciju, ali zelite da server radi u WSL-u:
+Ako preferirate OpenFkr Desktop aplikaciju, ali zelite da server radi u WSL-u:
 
 1. **Pokrenite server u WSL-u** sa `--hostname 0.0.0.0` da dozvolite vanjske konekcije:
 
@@ -79,7 +79,7 @@ Za najbolje web iskustvo na Windowsu:
    openfork web --hostname 0.0.0.0
    ```
 
-2. **Otvorite iz Windows browsera** na `http://localhost:<port>` (OpenFork ispisuje URL)
+2. **Otvorite iz Windows browsera** na `http://localhost:<port>` (OpenFkr ispisuje URL)
 
 Pokretanje `openfork web` iz WSL-a osigurava ispravan pristup fajl sistemu i terminalsku integraciju, a i dalje je dostupno iz Windows browsera.
 
@@ -101,13 +101,13 @@ openfork
 ```
 
 :::tip
-Za najgladje iskustvo, razmislite da klonirate/kopirate repo u WSL fajl sistem (npr. pod `~/code/`) i tu pokrenete OpenFork.
+Za najgladje iskustvo, razmislite da klonirate/kopirate repo u WSL fajl sistem (npr. pod `~/code/`) i tu pokrenete OpenFkr.
 :::
 
 ---
 
 ## Savjeti
 
-- Drzite OpenFork u WSL-u za projekte na Windows diskovima - pristup fajlovima je jednostavan
-- Koristite VS Code [WSL ekstenziju](https://code.visualstudio.com/docs/remote/wsl) uz OpenFork za integrisan tok rada
-- Vase OpenFork konfiguracije i sesije cuvaju se u WSL okruzenju na `~/.local/share/openfork/`
+- Drzite OpenFkr u WSL-u za projekte na Windows diskovima - pristup fajlovima je jednostavan
+- Koristite VS Code [WSL ekstenziju](https://code.visualstudio.com/docs/remote/wsl) uz OpenFkr za integrisan tok rada
+- Vase OpenFkr konfiguracije i sesije cuvaju se u WSL okruzenju na `~/.local/share/openfork/`

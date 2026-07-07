@@ -1,14 +1,14 @@
 ---
 title: Windows (WSL)
-description: Ejecuta OpenFork en Windows con WSL para una mejor experiencia.
+description: Ejecuta OpenFkr en Windows con WSL para una mejor experiencia.
 ---
 
 import { Steps } from "@astrojs/starlight/components"
 
-Aunque OpenFork puede ejecutarse directamente en Windows, recomendamos usar [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/en-us/windows/wsl/install) para obtener la mejor experiencia. WSL ofrece un entorno Linux que funciona perfectamente con las funciones de OpenFork.
+Aunque OpenFkr puede ejecutarse directamente en Windows, recomendamos usar [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/en-us/windows/wsl/install) para obtener la mejor experiencia. WSL ofrece un entorno Linux que funciona perfectamente con las funciones de OpenFkr.
 
 :::tip[¿Por qué WSL?]
-WSL ofrece mejor rendimiento del sistema de archivos, soporte completo de terminal y compatibilidad con las herramientas de desarrollo de las que depende OpenFork.
+WSL ofrece mejor rendimiento del sistema de archivos, soporte completo de terminal y compatibilidad con las herramientas de desarrollo de las que depende OpenFkr.
 :::
 
 ---
@@ -21,17 +21,17 @@ WSL ofrece mejor rendimiento del sistema de archivos, soporte completo de termin
 
    Si aún no lo hiciste, [instala WSL](https://learn.microsoft.com/en-us/windows/wsl/install) usando la guía oficial de Microsoft.
 
-2. **Instala OpenFork en WSL**
+2. **Instala OpenFkr en WSL**
 
-   Cuando WSL esté listo, abre tu terminal de WSL e instala OpenFork con uno de los [métodos de instalación](/docs/).
+   Cuando WSL esté listo, abre tu terminal de WSL e instala OpenFkr con uno de los [métodos de instalación](/docs/).
 
    ```bash
    curl -fsSL https://open-fork.vercel.app/install | bash
    ```
 
-3. **Usa OpenFork desde WSL**
+3. **Usa OpenFkr desde WSL**
 
-   Ve al directorio de tu proyecto (accede a los archivos de Windows desde `/mnt/c/`, `/mnt/d/`, etc.) y ejecuta OpenFork.
+   Ve al directorio de tu proyecto (accede a los archivos de Windows desde `/mnt/c/`, `/mnt/d/`, etc.) y ejecuta OpenFkr.
 
    ```bash
    cd /mnt/c/Users/YourName/project
@@ -44,7 +44,7 @@ WSL ofrece mejor rendimiento del sistema de archivos, soporte completo de termin
 
 ## Aplicación de escritorio + servidor WSL
 
-Si prefieres usar la app de escritorio de OpenFork pero quieres ejecutar el servidor en WSL:
+Si prefieres usar la app de escritorio de OpenFkr pero quieres ejecutar el servidor en WSL:
 
 1. **Inicia el servidor en WSL** con `--hostname 0.0.0.0` para permitir conexiones externas:
 
@@ -79,7 +79,7 @@ Para obtener la mejor experiencia web en Windows:
    openfork web --hostname 0.0.0.0
    ```
 
-2. **Accede desde tu navegador de Windows** en `http://localhost:<port>` (OpenFork muestra la URL)
+2. **Accede desde tu navegador de Windows** en `http://localhost:<port>` (OpenFkr muestra la URL)
 
 Ejecutar `openfork web` desde WSL garantiza acceso correcto al sistema de archivos e integración con la terminal, manteniéndolo accesible desde tu navegador de Windows.
 
@@ -101,13 +101,13 @@ openfork
 ```
 
 :::tip
-Para una experiencia más fluida, considera clonar o copiar tu repo al sistema de archivos de WSL (por ejemplo en `~/code/`) y ejecutar OpenFork ahí.
+Para una experiencia más fluida, considera clonar o copiar tu repo al sistema de archivos de WSL (por ejemplo en `~/code/`) y ejecutar OpenFkr ahí.
 :::
 
 ---
 
 ## Consejos
 
-- Ejecuta OpenFork en WSL para proyectos guardados en unidades de Windows: el acceso a archivos es transparente
-- Usa la [extensión WSL de VS Code](https://code.visualstudio.com/docs/remote/wsl) junto con OpenFork para un flujo de desarrollo integrado
-- Tu configuración y tus sesiones de OpenFork se guardan dentro del entorno WSL en `~/.local/share/openfork/`
+- Ejecuta OpenFkr en WSL para proyectos guardados en unidades de Windows: el acceso a archivos es transparente
+- Usa la [extensión WSL de VS Code](https://code.visualstudio.com/docs/remote/wsl) junto con OpenFkr para un flujo de desarrollo integrado
+- Tu configuración y tus sesiones de OpenFkr se guardan dentro del entorno WSL en `~/.local/share/openfork/`

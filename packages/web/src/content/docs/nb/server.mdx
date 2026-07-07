@@ -1,12 +1,12 @@
 ---
 title: Tjener
-description: Samhandle med OpenFork-tjener over HTTP.
+description: Samhandle med OpenFkr-tjener over HTTP.
 ---
 
 import config from "../../../../config.mjs"
 export const typesUrl = `${config.github}/blob/dev/packages/sdk/js/src/gen/types.gen.ts`
 
-Kommandoen `openfork serve` kjører en hodeløs HTTP-server som eksponerer et OpenAPI-endepunkt som en OpenFork-klient kan bruke.
+Kommandoen `openfork serve` kjører en hodeløs HTTP-server som eksponerer et OpenAPI-endepunkt som en OpenFkr-klient kan bruke.
 
 ---
 
@@ -51,13 +51,13 @@ klient som snakker med serveren. Serveren viser en OpenAPI 3.1-spesifikasjon
 endepunkt. Dette endepunktet brukes også til å generere en [SDK](/docs/sdk).
 
 :::tip
-Bruk OpenFork-serveren til å samhandle med OpenFork programmatisk.
+Bruk OpenFkr-serveren til å samhandle med OpenFkr programmatisk.
 :::
 
-Denne arkitekturen lar OpenFork støtte flere klienter og lar deg samhandle med OpenFork programmatisk.
+Denne arkitekturen lar OpenFkr støtte flere klienter og lar deg samhandle med OpenFkr programmatisk.
 
 Du kan kjøre `openfork serve` for å starte en frittstående server. Hvis du har
-OpenFork TUI kjører, vil `openfork serve` starte en ny server.
+OpenFkr TUI kjører, vil `openfork serve` starte en ny server.
 
 ---
 
@@ -65,7 +65,7 @@ OpenFork TUI kjører, vil `openfork serve` starte en ny server.
 
 Når du starter TUI, tildeler den tilfeldig en port og vertsnavn. Du kan i stedet sende inn `--hostname` og `--port` [flagg](/docs/cli). Bruk deretter denne til å koble til serveren.
 
-[`/tui`](#tui) endepunktet kan brukes til å kjøre TUI gjennom serveren. Du kan for eksempel forhåndsutfylle eller kjøre en forespørsel. Dette oppsettet brukes av OpenFork [IDE](/docs/ide) plugins.
+[`/tui`](#tui) endepunktet kan brukes til å kjøre TUI gjennom serveren. Du kan for eksempel forhåndsutfylle eller kjøre en forespørsel. Dette oppsettet brukes av OpenFkr [IDE](/docs/ide) plugins.
 
 ---
 

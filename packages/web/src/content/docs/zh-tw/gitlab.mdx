@@ -1,33 +1,33 @@
 ---
 title: GitLab
-description: 在 GitLab Issue 和合併請求中使用 OpenFork。
+description: 在 GitLab Issue 和合併請求中使用 OpenFkr。
 ---
 
-OpenFork 透過 GitLab CI/CD 管線或 GitLab Duo 與您的 GitLab 工作流程整合。
+OpenFkr 透過 GitLab CI/CD 管線或 GitLab Duo 與您的 GitLab 工作流程整合。
 
-在這兩種情況下，OpenFork 都將在您的 GitLab Runner 上執行。
+在這兩種情況下，OpenFkr 都將在您的 GitLab Runner 上執行。
 
 ---
 
 ## GitLab CI
 
-OpenFork 可以在常規的 GitLab 管線中執行。您可以將其作為 [CI 元件](https://docs.gitlab.com/ee/ci/components/) 整合到管線中。
+OpenFkr 可以在常規的 GitLab 管線中執行。您可以將其作為 [CI 元件](https://docs.gitlab.com/ee/ci/components/) 整合到管線中。
 
-這裡我們使用的是社群建立的 OpenFork CI/CD 元件 — [nagyv/gitlab-openfork](https://gitlab.com/nagyv/gitlab-openfork)。
+這裡我們使用的是社群建立的 OpenFkr CI/CD 元件 — [nagyv/gitlab-openfork](https://gitlab.com/nagyv/gitlab-openfork)。
 
 ---
 
 ### 功能特性
 
-- **按任務自訂設定**：使用自訂設定目錄來設定 OpenFork，例如 `./config/#custom-directory`，以便為每次 OpenFork 呼叫啟用或停用特定功能。
-- **最小化設定**：CI 元件會在背景完成 OpenFork 的設定，您只需建立 OpenFork 設定和初始提示詞即可。
+- **按任務自訂設定**：使用自訂設定目錄來設定 OpenFkr，例如 `./config/#custom-directory`，以便為每次 OpenFkr 呼叫啟用或停用特定功能。
+- **最小化設定**：CI 元件會在背景完成 OpenFkr 的設定，您只需建立 OpenFkr 設定和初始提示詞即可。
 - **靈活可自訂**：CI 元件支援多種輸入參數來自訂其行為。
 
 ---
 
 ### 設定
 
-1. 將您的 OpenFork 身分驗證 JSON 作為檔案類型的 CI 環境變數儲存在 **Settings** > **CI/CD** > **Variables** 下。請確保將其標記為「Masked and hidden」。
+1. 將您的 OpenFkr 身分驗證 JSON 作為檔案類型的 CI 環境變數儲存在 **Settings** > **CI/CD** > **Variables** 下。請確保將其標記為「Masked and hidden」。
 2. 將以下內容新增到您的 `.gitlab-ci.yml` 檔案中。
 
    ```yaml title=".gitlab-ci.yml"
@@ -35,7 +35,7 @@ OpenFork 可以在常規的 GitLab 管線中執行。您可以將其作為 [CI �
      - component: $CI_SERVER_FQDN/nagyv/gitlab-openfork/openfork@2
        inputs:
          config_dir: ${CI_PROJECT_DIR}/openfork-config
-         auth_json: $OPENFORK_AUTH_JSON # The variable name for your OpenFork authentication JSON
+         auth_json: $OPENFORK_AUTH_JSON # The variable name for your OpenFkr authentication JSON
          command: optional-custom-command
          message: "Your prompt here"
    ```
@@ -46,22 +46,22 @@ OpenFork 可以在常規的 GitLab 管線中執行。您可以將其作為 [CI �
 
 ## GitLab Duo
 
-OpenFork 與您的 GitLab 工作流程整合。
-在評論中提及 `@openfork`，OpenFork 將在您的 GitLab CI 管線中執行任務。
+OpenFkr 與您的 GitLab 工作流程整合。
+在評論中提及 `@openfork`，OpenFkr 將在您的 GitLab CI 管線中執行任務。
 
 ---
 
 ### 功能特性
 
-- **Issue 分類**：讓 OpenFork 調查某個 Issue 並為您解釋。
-- **修復與實作**：讓 OpenFork 修復 Issue 或實作某個功能。它會建立一個新分支，並提交包含變更的合併請求。
-- **安全可靠**：OpenFork 在您的 GitLab Runner 上執行。
+- **Issue 分類**：讓 OpenFkr 調查某個 Issue 並為您解釋。
+- **修復與實作**：讓 OpenFkr 修復 Issue 或實作某個功能。它會建立一個新分支，並提交包含變更的合併請求。
+- **安全可靠**：OpenFkr 在您的 GitLab Runner 上執行。
 
 ---
 
 ### 設定
 
-OpenFork 在您的 GitLab CI/CD 管線中執行，以下是設定所需的步驟：
+OpenFkr 在您的 GitLab CI/CD 管線中執行，以下是設定所需的步驟：
 
 :::tip
 請查看 [**GitLab 文件**](https://docs.gitlab.com/user/duo_agent_platform/agent_assistant/) 取得最新說明。
@@ -90,7 +90,7 @@ OpenFork 在您的 GitLab CI/CD 管線中執行，以下是設定所需的步驟
       - apt-get install --yes glab
       - echo "Configuring glab"
       - echo $GITLAB_HOST
-      - echo "Creating OpenFork auth configuration"
+      - echo "Creating OpenFkr auth configuration"
       - mkdir --parents ~/.local/share/openfork
       - |
         cat > ~/.local/share/openfork/auth.json << EOF
@@ -103,10 +103,10 @@ OpenFork 在您的 GitLab CI/CD 管線中執行，以下是設定所需的步驟
         EOF
       - echo "Configuring git"
       - git config --global user.email "openfork@gitlab.com"
-      - git config --global user.name "OpenFork"
+      - git config --global user.name "OpenFkr"
       - echo "Testing glab"
       - glab issue list
-      - echo "Running OpenFork"
+      - echo "Running OpenFkr"
       - |
         openfork run "
         You are an AI assistant helping with GitLab operations.
@@ -157,7 +157,7 @@ OpenFork 在您的 GitLab CI/CD 管線中執行，以下是設定所需的步驟
 
 ### 範例
 
-以下是在 GitLab 中使用 OpenFork 的一些範例。
+以下是在 GitLab 中使用 OpenFkr 的一些範例。
 
 :::tip
 您可以設定使用不同於 `@openfork` 的觸發詞。
@@ -171,7 +171,7 @@ OpenFork 在您的 GitLab CI/CD 管線中執行，以下是設定所需的步驟
   @openfork explain this issue
   ```
 
-  OpenFork 會閱讀該 Issue 並回覆清晰的解釋。
+  OpenFkr 會閱讀該 Issue 並回覆清晰的解釋。
 
 - **修復 Issue**
 
@@ -181,7 +181,7 @@ OpenFork 在您的 GitLab CI/CD 管線中執行，以下是設定所需的步驟
   @openfork fix this
   ```
 
-  OpenFork 會建立一個新分支，實作變更，並提交包含變更的合併請求。
+  OpenFkr 會建立一個新分支，實作變更，並提交包含變更的合併請求。
 
 - **審查合併請求**
 
@@ -191,4 +191,4 @@ OpenFork 在您的 GitLab CI/CD 管線中執行，以下是設定所需的步驟
   @openfork review this merge request
   ```
 
-  OpenFork 會審查合併請求並提供回饋。
+  OpenFkr 會審查合併請求並提供回饋。

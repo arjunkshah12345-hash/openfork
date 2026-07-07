@@ -1925,7 +1925,7 @@ test("parseManagedPlist strips MDM metadata keys", async () => {
     ConfigParse.jsonc(
       await ConfigManaged.parseManagedPlist(
         JSON.stringify({
-          PayloadDisplayName: "OpenCode Managed",
+          PayloadDisplayName: "OpenFkr Managed",
           PayloadIdentifier: "ai.openfork.managed.test",
           PayloadType: "ai.openfork.managed",
           PayloadUUID: "AAAA-BBBB-CCCC",

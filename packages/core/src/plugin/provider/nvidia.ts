@@ -13,7 +13,7 @@ export const NvidiaPlugin = define({
           evt.provider.update(item.provider.id, (provider) => {
             provider.request.headers["HTTP-Referer"] = "https://open-fork.vercel.app/"
             provider.request.headers["X-Title"] = "openfork"
-            provider.request.headers["X-BILLING-INVOKE-ORIGIN"] ??= "OpenFork"
+            provider.request.headers["X-BILLING-INVOKE-ORIGIN"] ??= "OpenFkr"
           })
         }
       }),

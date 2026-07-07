@@ -9,7 +9,17 @@ export function createSimpleContext<T, Props extends Record<string, any>>(input:
   return {
     context: ctx,
     provider: (props: ParentProps<Props>) => {
-      const init = input.init(props)
+      let init: T
+      try {
+        init = input.init(props)
+      } catch (error) {
+        throw new Error(
+          `Context "${input.name}" init() failed: ${error instanceof Error ? error.message : String(error)}`,
+        )
+      }
+      if (init == null) {
+        throw new Error(`Context "${input.name}" init() returned null or undefined`)
+      }
       return (
         // @ts-expect-error
         <Show when={init.ready === undefined || init.ready === true}>

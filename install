@@ -9,7 +9,7 @@ NC='\033[0m' # No Color
 
 usage() {
     cat <<EOF
-OpenFork Installer
+OpenFkr Installer
 
 Usage: install.sh [options]
 
@@ -90,18 +90,18 @@ install_with_package_manager() {
     fi
 
     if command -v openfork >/dev/null 2>&1; then
-        echo "OpenFork installed. Run: openfork"
+        echo "OpenFkr installed. Run: openfork"
         exit 0
     fi
 
     bun_global="${HOME}/.bun/bin/openfork"
     if [ -x "$bun_global" ]; then
-        echo "OpenFork installed at ${bun_global}."
+        echo "OpenFkr installed at ${bun_global}."
         echo "Add ${HOME}/.bun/bin to PATH, then run: openfork"
         exit 0
     fi
 
-    echo -e "${RED}OpenFork installed, but 'openfork' was not found on PATH.${NC}"
+    echo -e "${RED}OpenFkr installed, but 'openfork' was not found on PATH.${NC}"
     exit 1
 }
 
@@ -494,7 +494,7 @@ echo -e "${MUTED}█░░█ █░░█ █▀▀▀ █░░█ ${NC}█░
 echo -e "${MUTED}▀▀▀▀ █▀▀▀ ▀▀▀▀ ▀  ▀ ${NC}▀▀▀▀ ▀▀▀▀ ▀▀▀▀ ▀▀▀▀"
 echo -e ""
 echo -e ""
-echo -e "${MUTED}OpenFork includes free models, to start:${NC}"
+echo -e "${MUTED}OpenFkr includes free models, to start:${NC}"
 echo -e ""
 echo -e "cd <project>  ${MUTED}# Open directory${NC}"
 echo -e "openfork      ${MUTED}# Run command${NC}"

@@ -1,33 +1,33 @@
 ---
 title: GitLab
-description: Verwenden Sie OpenFork in GitLab-Issues und Merge Requests.
+description: Verwenden Sie OpenFkr in GitLab-Issues und Merge Requests.
 ---
 
-OpenFork lässt sich über Ihre GitLab CI/CD-Pipeline oder mit GitLab Duo in Ihren GitLab-Workflow integrieren.
+OpenFkr lässt sich über Ihre GitLab CI/CD-Pipeline oder mit GitLab Duo in Ihren GitLab-Workflow integrieren.
 
-In beiden Fällen läuft OpenFork auf Ihren GitLab Runners.
+In beiden Fällen läuft OpenFkr auf Ihren GitLab Runners.
 
 ---
 
 ## GitLab CI
 
-OpenFork funktioniert in einer regulären GitLab-Pipeline. Sie können es als [CI component](https://docs.gitlab.com/ee/ci/components/) in eine Pipeline einbauen.
+OpenFkr funktioniert in einer regulären GitLab-Pipeline. Sie können es als [CI component](https://docs.gitlab.com/ee/ci/components/) in eine Pipeline einbauen.
 
-Hier verwenden wir eine von der Community erstellte CI/CD-Komponente für OpenFork – [nagyv/gitlab-openfork](https://gitlab.com/nagyv/gitlab-openfork).
+Hier verwenden wir eine von der Community erstellte CI/CD-Komponente für OpenFkr – [nagyv/gitlab-openfork](https://gitlab.com/nagyv/gitlab-openfork).
 
 ---
 
 ### Funktionen
 
-- **Benutzerdefinierte Konfiguration pro Job verwenden**: Konfigurieren Sie OpenFork mit einem benutzerdefinierten Konfigurationsverzeichnis, zum Beispiel `./config/#custom-directory`, um die Funktionalität pro OpenFork-Aufruf zu aktivieren oder zu deaktivieren.
-- **Minimale Einrichtung**: Die CI-Komponente richtet OpenFork im Hintergrund ein. Sie müssen lediglich die OpenFork-Konfiguration und die erste Eingabeaufforderung erstellen.
+- **Benutzerdefinierte Konfiguration pro Job verwenden**: Konfigurieren Sie OpenFkr mit einem benutzerdefinierten Konfigurationsverzeichnis, zum Beispiel `./config/#custom-directory`, um die Funktionalität pro OpenFkr-Aufruf zu aktivieren oder zu deaktivieren.
+- **Minimale Einrichtung**: Die CI-Komponente richtet OpenFkr im Hintergrund ein. Sie müssen lediglich die OpenFkr-Konfiguration und die erste Eingabeaufforderung erstellen.
 - **Flexibel**: Die CI-Komponente unterstützt mehrere Eingaben zum Anpassen ihres Verhaltens
 
 ---
 
 ### Einrichtung
 
-1. Speichern Sie Ihre OpenFork-Authentifizierung JSON als Umgebungsvariablen vom Dateityp CI unter **Einstellungen** > **CI/CD** > **Variablen**. Stellen Sie sicher, dass Sie sie als „Maskiert und ausgeblendet“ markieren.
+1. Speichern Sie Ihre OpenFkr-Authentifizierung JSON als Umgebungsvariablen vom Dateityp CI unter **Einstellungen** > **CI/CD** > **Variablen**. Stellen Sie sicher, dass Sie sie als „Maskiert und ausgeblendet“ markieren.
 2. Fügen Sie Folgendes zu Ihrer `.gitlab-ci.yml`-Datei hinzu.
 
    ```yaml title=".gitlab-ci.yml"
@@ -35,7 +35,7 @@ Hier verwenden wir eine von der Community erstellte CI/CD-Komponente für OpenFo
      - component: $CI_SERVER_FQDN/nagyv/gitlab-openfork/openfork@2
        inputs:
          config_dir: ${CI_PROJECT_DIR}/openfork-config
-         auth_json: $OPENFORK_AUTH_JSON # Die variable name für ihre OpenFork authentifizierung JSON
+         auth_json: $OPENFORK_AUTH_JSON # Die variable name für ihre OpenFkr authentifizierung JSON
          command: optional-custom-command
          message: "Your prompt here"
    ```
@@ -46,23 +46,23 @@ Weitere Eingaben und Anwendungsfälle finden Sie unter [check out the docs](http
 
 ## GitLab Duo
 
-OpenFork lässt sich in Ihren GitLab-Workflow integrieren.
-Erwähnen Sie `@openfork` in einem Kommentar und OpenFork führt Aufgaben innerhalb Ihrer GitLab CI-Pipeline aus.
+OpenFkr lässt sich in Ihren GitLab-Workflow integrieren.
+Erwähnen Sie `@openfork` in einem Kommentar und OpenFkr führt Aufgaben innerhalb Ihrer GitLab CI-Pipeline aus.
 
 ---
 
 ### Funktionen
 
-- **Issue Triage**: Bitten Sie OpenFork, ein Problem zu untersuchen und es Ihnen zu erklären.
-- **Reparieren und implementieren**: Bitten Sie OpenFork, ein Problem zu beheben oder eine Funktion zu implementieren.
+- **Issue Triage**: Bitten Sie OpenFkr, ein Problem zu untersuchen und es Ihnen zu erklären.
+- **Reparieren und implementieren**: Bitten Sie OpenFkr, ein Problem zu beheben oder eine Funktion zu implementieren.
   Es wird ein neuer Branch erstellt und eine Merge Request mit den Änderungen ausgelöst.
-- **Sicher**: OpenFork läuft auf Ihren GitLab Runners.
+- **Sicher**: OpenFkr läuft auf Ihren GitLab Runners.
 
 ---
 
 ### Einrichtung
 
-OpenFork wird in Ihrer GitLab CI/CD-Pipeline ausgeführt. Folgendes müssen Sie zum Einrichten benötigen:
+OpenFkr wird in Ihrer GitLab CI/CD-Pipeline ausgeführt. Folgendes müssen Sie zum Einrichten benötigen:
 
 :::tip
 Aktuelle Anweisungen finden Sie im [**GitLab docs**](https://docs.gitlab.com/user/duo_agent_platform/agent_assistant/).
@@ -91,7 +91,7 @@ Aktuelle Anweisungen finden Sie im [**GitLab docs**](https://docs.gitlab.com/use
       - apt-get install --yes glab
       - echo "Configuring glab"
       - echo $GITLAB_HOST
-      - echo "Creating OpenFork auth configuration"
+      - echo "Creating OpenFkr auth configuration"
       - mkdir --parents ~/.local/share/openfork
       - |
         cat > ~/.local/share/openfork/auth.json << EOF
@@ -104,10 +104,10 @@ Aktuelle Anweisungen finden Sie im [**GitLab docs**](https://docs.gitlab.com/use
         EOF
       - echo "Configuring git"
       - git config --global user.email "openfork@gitlab.com"
-      - git config --global user.name "OpenFork"
+      - git config --global user.name "OpenFkr"
       - echo "Testing glab"
       - glab issue list
-      - echo "Running OpenFork"
+      - echo "Running OpenFkr"
       - |
         openfork run "
         You are an AI assistant helping with GitLab operations.
@@ -158,7 +158,7 @@ Ausführliche Anweisungen finden Sie unter [GitLab CLI agents docs](https://docs
 
 ### Beispiele
 
-Hier sind einige Beispiele, wie Sie OpenFork in GitLab verwenden können.
+Hier sind einige Beispiele, wie Sie OpenFkr in GitLab verwenden können.
 
 :::tip
 Sie können die Verwendung einer anderen Triggerphrase als `@openfork` konfigurieren.
@@ -172,7 +172,7 @@ Sie können die Verwendung einer anderen Triggerphrase als `@openfork` konfiguri
   @openfork explain this issue
   ```
 
-  OpenFork liest das Problem und antwortet mit einer klaren Erklärung.
+  OpenFkr liest das Problem und antwortet mit einer klaren Erklärung.
 
 - **Ein Problem beheben**
 
@@ -182,7 +182,7 @@ Sie können die Verwendung einer anderen Triggerphrase als `@openfork` konfiguri
   @openfork fix this
   ```
 
-  OpenFork erstellt einen neuen Branch, implementiert die Änderungen und öffnet eine Merge Request mit den Änderungen.
+  OpenFkr erstellt einen neuen Branch, implementiert die Änderungen und öffnet eine Merge Request mit den Änderungen.
 
 - **Merge Requests prüfen**
 
@@ -192,4 +192,4 @@ Sie können die Verwendung einer anderen Triggerphrase als `@openfork` konfiguri
   @openfork review this merge request
   ```
 
-  OpenFork prüft die Merge Request und gibt Feedback.
+  OpenFkr prüft die Merge Request und gibt Feedback.

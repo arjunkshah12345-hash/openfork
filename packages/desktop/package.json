@@ -1,12 +1,12 @@
 {
   "name": "@openfork-ai/desktop",
   "private": true,
-  "version": "1.17.35",
+  "version": "1.17.36",
   "type": "module",
   "license": "MIT",
   "homepage": "https://openfork.ai",
   "author": {
-    "name": "OpenFork",
+    "name": "OpenFkr",
     "email": "hello@openfork.ai"
   },
   "scripts": {
