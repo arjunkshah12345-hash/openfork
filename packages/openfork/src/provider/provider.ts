@@ -961,7 +961,7 @@ function normalizeModelsDev(input: Record<string, ModelsDev.Provider>) {
     openfork: {
       ...legacy,
       id: "openfork",
-      name: legacy.name.replace(/OpenFkr/g, "OpenFkr"),
+      name: legacy.name.replace(/OpenCode/g, "OpenFkr"),
       env: ["OPENFORK_API_KEY", ...legacy.env.filter((item) => item !== "OPENFORK_API_KEY")],
       api: legacy.api === "https://opencode.ai/zen/v1" ? "https://open-fork.vercel.app/zen/v1" : legacy.api,
     },
@@ -1596,10 +1596,12 @@ const layer = Layer.effect(
         // Auto-discover local CLI coding agents
         yield* Effect.promise(async () => {
           const localAgents: Record<string, string> = {}
-          const knownAgents: Record<string, { name: string; id: string }> = {
-            openfork: { name: "OpenFkr CLI", id: "openfork" },
-            opencode: { name: "OpenFkr CLI", id: "opencode" },
-            claude: { name: "Claude Code CLI", id: "claude-code" },
+          const knownAgents: Record<string, { name: string; id: string; models: Array<{ id: string; name: string }> }> = {
+            codex: { name: "Codex CLI", id: "codex", models: [{ id: "codex", name: "Codex" }, { id: "codex-gpt-4o", name: "Codex (GPT-4o)" }, { id: "codex-gpt-4o-mini", name: "Codex (GPT-4o mini)" }, { id: "codex-o3", name: "Codex (o3)" }, { id: "codex-o4-mini", name: "Codex (o4-mini)" }] },
+            claude: { name: "Claude Code CLI", id: "claude-code", models: [{ id: "claude-code", name: "Claude Code" }, { id: "claude-code-sonnet-4", name: "Claude Code (Sonnet 4)" }] },
+            openfork: { name: "OpenFkr CLI", id: "openfork", models: [{ id: "openfork", name: "OpenFkr" }] },
+            opencode: { name: "OpenCode CLI", id: "opencode", models: [{ id: "opencode", name: "OpenCode" }, { id: "opencode-zen", name: "OpenCode Zen" }] },
+            gemini: { name: "Gemini CLI", id: "gemini-code", models: [{ id: "gemini-code", name: "Gemini Code" }, { id: "gemini-2.5-pro", name: "Gemini 2.5 Pro" }, { id: "gemini-2.5-flash", name: "Gemini 2.5 Flash" }] },
           }
           for (const [bin, info] of Object.entries(knownAgents)) {
             try {
@@ -1610,16 +1612,20 @@ const layer = Layer.effect(
           if (Object.keys(localAgents).length > 0) {
             const agentProviderID = ProviderV2.ID.make("local-agent")
             const existing = providers[agentProviderID]
+            const models = existing ? { ...existing.models } : {}
             const userCommands = (existing?.options?.["commands"] as Record<string, string> | undefined) ?? {}
             for (const [id, bin] of Object.entries(localAgents)) {
               if (!userCommands[id]) userCommands[id] = bin
-              if (existing?.models?.[id]) continue
-              const agentInfo = knownAgents[bin] ?? knownAgents[id] ?? { name: id, id }
-                const defaultModel: Model = {
-                  id: ModelV2.ID.make(id),
+              const agentInfo = knownAgents[bin] ?? knownAgents[id]
+              if (!agentInfo) continue
+              for (const modelDef of agentInfo.models) {
+                const modelID = ModelV2.ID.make(modelDef.id)
+                if (models[modelID]) continue
+                models[modelID] = {
+                  id: modelID,
                   providerID: agentProviderID,
-                  api: { id, url: "", npm: "@openfork-ai/local-agent" },
-                  name: agentInfo.name,
+                  api: { id: modelDef.id, url: "", npm: "@openfork-ai/local-agent" },
+                  name: modelDef.name,
                   family: "local",
                   capabilities: {
                     temperature: false,
@@ -1637,20 +1643,16 @@ const layer = Layer.effect(
                   headers: {},
                   release_date: "",
                 }
-                if (existing) {
-                  providers[agentProviderID].models[id] = defaultModel
-                  providers[agentProviderID].options!["commands"] = userCommands
-                } else {
-                  providers[agentProviderID] = {
-                    id: agentProviderID,
-                    name: "Local CLI Agents",
-                    source: "custom",
-                    env: [],
-                    key: undefined,
-                    options: { commands: userCommands },
-                    models: { [id]: defaultModel },
-                  }
               }
+            }
+            providers[agentProviderID] = {
+              id: agentProviderID,
+              name: "Local CLI Agents",
+              source: existing?.source ?? "custom",
+              env: existing?.env ?? [],
+              key: existing?.key ?? undefined,
+              options: { commands: userCommands },
+              models,
             }
           }
         })

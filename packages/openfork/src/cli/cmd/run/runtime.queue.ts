@@ -279,11 +279,11 @@ export async function runPromptQueue(input: QueueInput): Promise<void> {
     if (prompt.mode !== "shell" && input.onCommand) {
       const text = prompt.text.trim()
       if (isIntegrationsCommand(text)) {
-        input.onCommand("integrations", text).catch(() => {})
+        Promise.resolve(input.onCommand("integrations", text)).catch(() => {})
         return
       }
       if (isRemoteCommand(text)) {
-        input.onCommand("remote", text).catch(() => {})
+        Promise.resolve(input.onCommand("remote", text)).catch(() => {})
         return
       }
     }

@@ -5,6 +5,7 @@ import { CliError, effectCmd, fail } from "../effect-cmd"
 import { UI } from "../ui"
 import * as Prompt from "../effect/prompt"
 import { ModelsDev } from "@openfork-ai/core/models-dev"
+import { detectLocalAgentsBins } from "./run/runtime.local"
 
 import { map, pipe, sortBy, values } from "remeda"
 import path from "path"
@@ -295,25 +296,21 @@ export const ProvidersListCommand = effectCmd({
     }
 
     // Auto-discovered local CLI coding agents
-    const knownAgents: Record<string, string> = {
-      openfork: "OpenFkr CLI",
-      opencode: "OpenFkr CLI",
-      claude: "Claude Code CLI",
-    }
-    const found: Array<{ bin: string; name: string }> = []
-    for (const [bin, name] of Object.entries(knownAgents)) {
-      try {
-        const result = Bun.spawnSync(["which", bin])
-        if (result.exitCode === 0) found.push({ bin, name })
-      } catch {}
-    }
-    if (found.length > 0) {
+    const agentBins = detectLocalAgentsBins()
+    if (agentBins.length > 0) {
+      const displayNames: Record<string, string> = {
+        codex: "Codex CLI",
+        claude: "Claude Code CLI",
+        openfork: "OpenFkr CLI",
+        opencode: "OpenCode CLI",
+        gemini: "Gemini CLI",
+      }
       UI.empty()
       yield* Prompt.intro("Local CLI Agents")
-      for (const { bin, name } of found) {
-        yield* Prompt.log.info(`${name} ${UI.Style.TEXT_DIM}${bin}`)
+      for (const bin of agentBins) {
+        yield* Prompt.log.info(`${displayNames[bin] ?? bin} ${UI.Style.TEXT_DIM}${bin}`)
       }
-      yield* Prompt.outro(`${found.length} agent` + (found.length === 1 ? "" : "s"))
+      yield* Prompt.outro(`${agentBins.length} agent` + (agentBins.length === 1 ? "" : "s"))
     }
   }),
 })

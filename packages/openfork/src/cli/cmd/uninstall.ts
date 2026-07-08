@@ -266,7 +266,7 @@ async function getShellConfigFile(): Promise<string | null> {
     if (!exists) continue
 
     const content = await Filesystem.readText(file).catch(() => "")
-    if (content.includes("# openfork") || content.includes(".opencode/bin")) {
+    if (content.includes("# openfork") || content.includes(".opencode/bin") || content.includes(".openfork/bin")) {
       return file
     }
   }
@@ -291,13 +291,13 @@ async function cleanShellConfig(file: string) {
 
     if (skip) {
       skip = false
-      if (trimmed.includes(".opencode/bin") || trimmed.includes("fish_add_path")) {
+      if (trimmed.includes(".opencode/bin") || trimmed.includes(".openfork/bin") || trimmed.includes("fish_add_path")) {
         continue
       }
     }
 
     if (
-      (trimmed.startsWith("export PATH=") && trimmed.includes(".opencode/bin")) ||
+      (trimmed.startsWith("export PATH=") && (trimmed.includes(".opencode/bin") || trimmed.includes(".openfork/bin"))) ||
       (trimmed.startsWith("fish_add_path") && trimmed.includes(".openfork"))
     ) {
       continue

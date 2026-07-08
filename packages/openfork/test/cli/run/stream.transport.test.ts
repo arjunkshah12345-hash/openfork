@@ -398,6 +398,9 @@ function footer(fn?: (commit: StreamCommit) => void) {
     close() {
       closed = true
     },
+    runExternal(fn) {
+      return Promise.resolve(fn())
+    },
     destroy() {
       closed = true
     },

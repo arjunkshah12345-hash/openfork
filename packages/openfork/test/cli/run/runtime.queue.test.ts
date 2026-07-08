@@ -56,6 +56,9 @@ function footer() {
         fn()
       }
     },
+    runExternal(fn) {
+      return Promise.resolve(fn())
+    },
     destroy() {
       api.close()
       prompts.clear()

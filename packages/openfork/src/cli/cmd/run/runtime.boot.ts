@@ -12,12 +12,14 @@ import { makeRuntime } from "@/effect/run-service"
 import { reusePendingTask } from "./runtime.shared"
 import { resolveSession, sessionHistory } from "./session.shared"
 import type { RunDiffStyle, RunInput, RunPrompt, RunProvider, RunTuiConfig } from "./types"
+import { detectLocalAgentsBins, pickDefaultModel } from "./runtime.local"
 import { pickVariant } from "./variant.shared"
 
 export type ModelInfo = {
   providers: RunProvider[]
   variants: string[]
   limits: Record<string, number>
+  suggestedDefault?: { providerID: string; modelID: string }
 }
 
 export type SessionInfo = {
@@ -55,6 +57,7 @@ function emptyModelInfo(): ModelInfo {
     providers: [],
     variants: [],
     limits: {},
+    suggestedDefault: undefined,
   }
 }
 
@@ -122,11 +125,16 @@ const layer = Layer.effect(
         ),
       )
 
+      detectLocalAgentsBins()
+      const allProviders = providers
+      const suggestedDefault = pickDefaultModel(allProviders)
+
       if (!model) {
         return {
-          providers,
+          providers: allProviders,
           variants: [],
           limits,
+          suggestedDefault,
         }
       }
 
@@ -135,6 +143,7 @@ const layer = Layer.effect(
         providers,
         variants: Object.keys(info?.variants ?? {}),
         limits,
+        suggestedDefault,
       }
     })
 

@@ -431,9 +431,13 @@ async function runInteractiveRuntime(input: RunRuntimeInput, deps: RunRuntimeDep
 
   void modelTask.then((info) => {
     state.providers = info.providers
-    state.variants = variantsFor(state.providers, state.model)
     state.limits = info.limits
 
+    if (!state.model && info.suggestedDefault) {
+      state.model = info.suggestedDefault
+    }
+
+    state.variants = variantsFor(state.providers, state.model)
     const next = resolveVariant(ctx.variant, session.variant, savedVariant, state.variants)
     if (next !== state.activeVariant) {
       state.activeVariant = next
@@ -564,7 +568,7 @@ async function runInteractiveRuntime(input: RunRuntimeInput, deps: RunRuntimeDep
       onCommand: async (name, _text) => {
         if (name === "integrations") {
           await footer.runExternal(async () => {
-            const { default: prompts } = await import("@clack/prompts")
+              const prompts = await import("@clack/prompts")
             const dirs = {
               composio: path.join(Global.Path.config, "composio.json"),
               supermemory: path.join(Global.Path.config, "supermemory.json"),
@@ -601,7 +605,7 @@ async function runInteractiveRuntime(input: RunRuntimeInput, deps: RunRuntimeDep
               prompts.outro("Cancelled")
               return
             }
-            const key = answer as string
+            const key = answer as keyof typeof dirs
             const isConfigured = configured.includes(key)
             if (isConfigured) {
               const action = await prompts.select({
@@ -646,11 +650,11 @@ async function runInteractiveRuntime(input: RunRuntimeInput, deps: RunRuntimeDep
             })
           } else {
             await footer.runExternal(async () => {
-              const { default: prompts } = await import("@clack/prompts")
+            const prompts = await import("@clack/prompts")
               prompts.intro("Remote")
               const host = await prompts.text({
                 message: "Enter remote host (e.g., user@host.domain.com):",
-                validate: (v) => (v ? undefined : "Required"),
+                validate: (v: string | undefined) => (v ? undefined : "Required"),
               })
               if (prompts.isCancel(host)) { prompts.outro("Cancelled"); return }
               const sshKey = await prompts.text({
@@ -748,6 +752,19 @@ async function runInteractiveRuntime(input: RunRuntimeInput, deps: RunRuntimeDep
           }
         : undefined,
       run: async (prompt, signal) => {
+        if (!state.model) {
+          const commit = {
+            kind: "error" as const,
+            text: "No provider configured. Run `openfork providers` or edit config/openfork.json to add one.",
+            phase: "start" as const,
+            source: "system" as const,
+            messageID: prompt.messageID,
+          }
+          rememberLocal(commit)
+          footer.append(commit)
+          return
+        }
+
         if (state.demo && (await state.demo.prompt(prompt, signal))) {
           return
         }

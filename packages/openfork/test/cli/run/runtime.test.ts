@@ -119,6 +119,9 @@ function footer(): FooterApi {
       closed = true
       notify()
     },
+    runExternal(fn) {
+      return Promise.resolve(fn())
+    },
     destroy() {
       if (closed) {
         return

@@ -19,6 +19,7 @@ function footer() {
     },
     idle: () => Promise.resolve(),
     close: () => {},
+    runExternal: (fn) => Promise.resolve(fn()),
     destroy: () => {},
   }
 

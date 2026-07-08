@@ -280,4 +280,122 @@ describe("run runtime boot", () => {
       },
     })
   })
+
+  test("includes local-agent provider when returned by SDK", async () => {
+    const sdk = new OpencodeClient()
+    const localModel = model("codex", "local-agent", 0)
+    const data: {
+      all: Provider[]
+      default: Record<string, string>
+      connected: string[]
+    } = {
+      all: [
+        {
+          id: "local-agent",
+          name: "Local CLI Agents",
+          source: "custom",
+          env: [],
+          options: { commands: { codex: "/usr/local/bin/codex" } },
+          models: { codex: localModel },
+        },
+      ],
+      default: {},
+      connected: [],
+    }
+    spyOn(sdk.config, "providers").mockRejectedValue(new Error("boom"))
+    spyOn(sdk.provider, "list").mockImplementation(() =>
+      Promise.resolve({
+        data,
+        error: undefined,
+        request: new Request("https://openfork.test"),
+        response: new Response(),
+      }),
+    )
+
+    const result = await resolveModelInfo(sdk, "/workspace", undefined)
+    expect(result.providers).toHaveLength(1)
+    expect(result.providers[0].id).toBe("local-agent")
+    expect(result.providers[0].name).toBe("Local CLI Agents")
+    expect(result.providers[0].models.codex).toBeDefined()
+    expect(result.suggestedDefault).toEqual({ providerID: "local-agent", modelID: "codex" })
+  })
+
+  test("local-agent provider does not contribute limits", async () => {
+    const sdk = new OpencodeClient()
+    const localModel = model("codex", "local-agent", 0)
+    const openaiModel = model("gpt-5", "openai", 128000)
+    const data: {
+      all: Provider[]
+      default: Record<string, string>
+      connected: string[]
+    } = {
+      all: [
+        {
+          id: "local-agent",
+          name: "Local CLI Agents",
+          source: "custom",
+          env: [],
+          options: { commands: { codex: "/usr/local/bin/codex" } },
+          models: { codex: localModel },
+        },
+        {
+          id: "openai",
+          name: "OpenAI",
+          source: "api",
+          env: [],
+          options: {},
+          models: { "gpt-5": openaiModel },
+        },
+      ],
+      default: {},
+      connected: [],
+    }
+    spyOn(sdk.config, "providers").mockRejectedValue(new Error("boom"))
+    spyOn(sdk.provider, "list").mockImplementation(() =>
+      Promise.resolve({
+        data,
+        error: undefined,
+        request: new Request("https://openfork.test"),
+        response: new Response(),
+      }),
+    )
+
+    const result = await resolveModelInfo(sdk, "/workspace", { providerID: "openai", modelID: "gpt-5" })
+    expect(Object.keys(result.limits)).toEqual(["openai/gpt-5"])
+    expect(result.limits["local-agent/codex"]).toBeUndefined()
+  })
+
+  test("suggestedDefault is undefined when no local-agent in providers", async () => {
+    const sdk = new OpencodeClient()
+    const data: {
+      all: Provider[]
+      default: Record<string, string>
+      connected: string[]
+    } = {
+      all: [
+        {
+          id: "openai",
+          name: "OpenAI",
+          source: "api",
+          env: [],
+          options: {},
+          models: { "gpt-5": model("gpt-5", "openai", 128000) },
+        },
+      ],
+      default: {},
+      connected: [],
+    }
+    spyOn(sdk.config, "providers").mockRejectedValue(new Error("boom"))
+    spyOn(sdk.provider, "list").mockImplementation(() =>
+      Promise.resolve({
+        data,
+        error: undefined,
+        request: new Request("https://openfork.test"),
+        response: new Response(),
+      }),
+    )
+
+    const result = await resolveModelInfo(sdk, "/workspace", undefined)
+    expect(result.suggestedDefault).toBeUndefined()
+  })
 })
