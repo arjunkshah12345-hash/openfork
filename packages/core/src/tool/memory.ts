@@ -36,24 +36,21 @@ let idCounter = 0
 
 const createId = () => `mem_${Date.now()}_${++idCounter}`
 
-const memoryFile = () => `${Path.state}/memory.json`
+const MEMORY_PATH = `${Path.state}/memory.json`
 
-const loadEntries = (): Entry[] => {
-  try {
-    const file = Bun.file(memoryFile())
-    if (file.size > 0) return JSON.parse(Bun.readFileSync(memoryFile()).toString()) as Entry[]
-  } catch {}
-  return []
+const loadEntries = (): Promise<Entry[]> => {
+  return Bun.file(MEMORY_PATH).text().then((text) => {
+    if (text.length > 0) return JSON.parse(text) as Entry[]
+    return []
+  }).catch(() => [] as Entry[])
 }
 
 const persistEntries = (entries: Entry[]): void => {
-  try {
-    Bun.writeSync(memoryFile(), JSON.stringify(entries, null, 2))
-  } catch {}
+  Bun.write(MEMORY_PATH, JSON.stringify(entries, null, 2)).catch(() => {})
 }
 
 const make = Effect.fn("Memory.make")(function* () {
-  const initial = yield* Effect.sync(() => loadEntries())
+  const initial = yield* Effect.promise(() => loadEntries())
   const store = yield* Ref.make<Entry[]>(initial)
 
   const list: Interface["list"] = Effect.fn("Memory.list")(function* () {
@@ -69,15 +66,16 @@ const make = Effect.fn("Memory.make")(function* () {
       .toSorted((a, b) => b.timestamp - a.timestamp)
   })
 
-  const persist = Effect.fn("Memory.persist")(function* () {
-    const entries = yield* Ref.get(store)
-    yield* Effect.sync(() => persistEntries(entries))
-  })
+  const persist = (): Effect.Effect<void> =>
+    Effect.gen(function* () {
+      const entries = yield* Ref.get(store)
+      yield* Effect.sync(() => persistEntries(entries))
+    })
 
   const save: Interface["save"] = Effect.fn("Memory.save")(function* (entry) {
     const newEntry: Entry = { ...entry, id: createId(), timestamp: Date.now() }
     yield* Ref.update(store, (e) => [newEntry, ...e].slice(0, MAX_ENTRIES))
-    yield* persist
+    yield* persist()
     return newEntry
   })
 
@@ -93,7 +91,7 @@ const make = Effect.fn("Memory.make")(function* () {
       if (filtered.length < entries.length) found = true
       return filtered
     })
-    if (found) yield* persist
+    if (found) yield* persist()
     return found
   })
 

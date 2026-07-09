@@ -61,7 +61,6 @@ function sdkKey(npm: string): string | undefined {
   return undefined
 }
 
-// TODO: fix this stupid inefficient dogshit function
 function normalizeMessages(
   msgs: ModelMessage[],
   model: Provider.Model,
@@ -129,10 +128,9 @@ function normalizeMessages(
     }
   })
 
-  // Anthropic rejects messages with empty content - filter out empty string messages
-  // and remove empty text/reasoning parts from array content
+  // Anthropic rejects messages with empty content
   if (model.api.npm === "@ai-sdk/anthropic") {
-    msgs = msgs
+    return msgs
       .map((msg) => {
         if (typeof msg.content === "string") {
           if (msg.content === "") return undefined
@@ -140,9 +138,7 @@ function normalizeMessages(
         }
         if (!Array.isArray(msg.content)) return msg
         const filtered = msg.content.filter((part) => {
-          if (part.type === "text") {
-            return part.text !== ""
-          }
+          if (part.type === "text") return part.text !== ""
           if (part.type === "reasoning") {
             return (
               part.text.trim().length > 0 ||
@@ -158,7 +154,6 @@ function normalizeMessages(
       .filter((msg): msg is ModelMessage => msg !== undefined && msg.content !== "")
   }
 
-  // Bedrock specific transforms
   if (model.api.npm === "@ai-sdk/amazon-bedrock") {
     msgs = msgs
       .map((msg) => {
@@ -168,9 +163,7 @@ function normalizeMessages(
         }
         if (!Array.isArray(msg.content)) return msg
         const filtered = msg.content.filter((part) => {
-          if (part.type === "text") {
-            return part.text !== ""
-          }
+          if (part.type === "text") return part.text !== ""
           if (part.type === "reasoning") {
             return (
               part.text.trim().length > 0 ||

@@ -53,6 +53,12 @@ export const Parameters = Schema.Struct({
   replaceAll: Schema.optional(Schema.Boolean).annotate({
     description: "Replace all occurrences of oldString (default false)",
   }),
+  startLine: Schema.optional(Schema.Number).annotate({
+    description: "Only match oldString starting from this line number (1-indexed). Helps disambiguate when oldString appears multiple times.",
+  }),
+  endLine: Schema.optional(Schema.Number).annotate({
+    description: "Only match oldString up to this line number (1-indexed, inclusive). Helps disambiguate when oldString appears multiple times.",
+  }),
 })
 
 export const EditTool = Tool.define(
@@ -130,7 +136,7 @@ export const EditTool = Tool.define(
               const old = convertToLineEnding(normalizeLineEndings(params.oldString), ending)
               const replacement = convertToLineEnding(normalizeLineEndings(params.newString), ending)
 
-              const next = Bom.split(replace(contentOld, old, replacement, params.replaceAll))
+              const next = Bom.split(replace(contentOld, old, replacement, params.replaceAll, params.startLine, params.endLine))
               const desiredBom = source.bom || next.bom
               contentNew = next.text
 
@@ -679,7 +685,31 @@ export function trimDiff(diff: string): string {
   return trimmedLines.join("\n")
 }
 
-export function replace(content: string, oldString: string, newString: string, replaceAll = false): string {
+function restrictToLines(
+  content: string,
+  startLine?: number,
+  endLine?: number,
+): { prefix: string; region: string; suffix: string; content: string } {
+  if (startLine === undefined && endLine === undefined) {
+    return { prefix: "", region: content, suffix: "", content }
+  }
+  const lines = content.split("\n")
+  const startIdx = startLine !== undefined ? Math.max(0, startLine - 1) : 0
+  const endIdx = endLine !== undefined ? Math.min(lines.length, endLine) : lines.length
+  const prefix = startIdx > 0 ? lines.slice(0, startIdx).join("\n") + "\n" : ""
+  const region = lines.slice(startIdx, endIdx).join("\n")
+  const suffix = endIdx < lines.length ? "\n" + lines.slice(endIdx).join("\n") : ""
+  return { prefix, region, suffix, content }
+}
+
+export function replace(
+  content: string,
+  oldString: string,
+  newString: string,
+  replaceAll = false,
+  startLine?: number,
+  endLine?: number,
+): string {
   if (oldString === newString) {
     throw new Error("No changes to apply: oldString and newString are identical.")
   }
@@ -687,6 +717,12 @@ export function replace(content: string, oldString: string, newString: string, r
     throw new Error(
       "oldString cannot be empty when editing an existing file. Provide the exact text to replace, or use write for an intentional full-file replacement.",
     )
+  }
+
+  const range = restrictToLines(content, startLine, endLine)
+  if (startLine !== undefined || endLine !== undefined) {
+    const result = replace(range.region, oldString, newString, replaceAll)
+    return range.prefix + result + range.suffix
   }
 
   let notFound = true
