@@ -25,6 +25,7 @@ import { ListTool } from "./list"
 import { MemoryTool } from "./memory"
 import { NotebookTool } from "./notebook"
 import { PatchTool } from "./patch"
+import { ProjectContextTool } from "./project-context"
 import { QuestionTool } from "./question"
 import { ReadTool } from "./read"
 import { RedoTool } from "./redo"
@@ -75,6 +76,7 @@ export const node = makeLocationNode({
     MemoryTool.node,
     NotebookTool.node,
     PatchTool.node,
+    ProjectContextTool.node,
     QuestionTool.node,
     ReadTool.node,
     RedoTool.node,

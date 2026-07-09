@@ -7,6 +7,7 @@ import { PermissionV2 } from "../permission"
 import { ToolRegistry } from "./registry"
 import { Tool } from "./tool"
 import { Tools } from "./tools"
+import { Path } from "../global"
 
 export const name = "memory"
 
@@ -35,8 +36,25 @@ let idCounter = 0
 
 const createId = () => `mem_${Date.now()}_${++idCounter}`
 
+const memoryFile = () => `${Path.state}/memory.json`
+
+const loadEntries = (): Entry[] => {
+  try {
+    const file = Bun.file(memoryFile())
+    if (file.size > 0) return JSON.parse(Bun.readFileSync(memoryFile()).toString()) as Entry[]
+  } catch {}
+  return []
+}
+
+const persistEntries = (entries: Entry[]): void => {
+  try {
+    Bun.writeSync(memoryFile(), JSON.stringify(entries, null, 2))
+  } catch {}
+}
+
 const make = Effect.fn("Memory.make")(function* () {
-  const store = yield* Ref.make<Entry[]>([])
+  const initial = yield* Effect.sync(() => loadEntries())
+  const store = yield* Ref.make<Entry[]>(initial)
 
   const list: Interface["list"] = Effect.fn("Memory.list")(function* () {
     const entries = yield* Ref.get(store)
@@ -51,9 +69,15 @@ const make = Effect.fn("Memory.make")(function* () {
       .toSorted((a, b) => b.timestamp - a.timestamp)
   })
 
+  const persist = Effect.fn("Memory.persist")(function* () {
+    const entries = yield* Ref.get(store)
+    yield* Effect.sync(() => persistEntries(entries))
+  })
+
   const save: Interface["save"] = Effect.fn("Memory.save")(function* (entry) {
     const newEntry: Entry = { ...entry, id: createId(), timestamp: Date.now() }
     yield* Ref.update(store, (e) => [newEntry, ...e].slice(0, MAX_ENTRIES))
+    yield* persist
     return newEntry
   })
 
@@ -69,6 +93,7 @@ const make = Effect.fn("Memory.make")(function* () {
       if (filtered.length < entries.length) found = true
       return filtered
     })
+    if (found) yield* persist
     return found
   })
 
