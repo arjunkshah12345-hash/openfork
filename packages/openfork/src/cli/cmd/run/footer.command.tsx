@@ -950,7 +950,23 @@ export function RunModelSelectBody(props: {
 }) {
   let field: InputRenderable | undefined
   const [query, setQuery] = createSignal("")
-  const entries = createMemo<ModelEntry[]>(() =>
+  const agentNameFromModelID: Record<string, string> = {
+  codex: "Codex CLI",
+  "codex-gpt-4o": "Codex CLI",
+  "codex-gpt-4o-mini": "Codex CLI",
+  "codex-o3": "Codex CLI",
+  "codex-o4-mini": "Codex CLI",
+  opencode: "OpenCode CLI",
+  "opencode-zen": "OpenCode CLI",
+  "gemini-code": "Gemini CLI",
+  "gemini-2.5-pro": "Gemini CLI",
+  "gemini-2.5-flash": "Gemini CLI",
+  "claude-code": "Claude Code CLI",
+  "claude-code-sonnet-4": "Claude Code CLI",
+  openfork: "OpenFkr CLI",
+}
+
+const entries = createMemo<ModelEntry[]>(() =>
     (props.providers() ?? [])
       .flatMap((provider) =>
         Object.entries(provider.models)
@@ -969,7 +985,7 @@ export function RunModelSelectBody(props: {
               providerID: provider.id,
               modelID,
               providerName: provider.name,
-              category: provider.name,
+              category: provider.id === "local-agent" ? (agentNameFromModelID[modelID] ?? provider.name) : provider.name,
               display: title,
               footer,
               keywords: `${provider.id} ${provider.name} ${modelID} ${title} ${footer ?? ""}`,

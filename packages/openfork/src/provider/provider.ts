@@ -1614,10 +1614,18 @@ const layer = Layer.effect(
             const existing = providers[agentProviderID]
             const models = existing ? { ...existing.models } : {}
             const userCommands = (existing?.options?.["commands"] as Record<string, string> | undefined) ?? {}
+            const agentDefaults: Record<string, { args: string[]; stdin: boolean }> = {
+              codex: { args: ["--prompt"], stdin: false },
+              "claude-code": { args: ["-p"], stdin: false },
+              opencode: { args: ["--prompt"], stdin: false },
+              "gemini-code": { args: ["--prompt"], stdin: false },
+              openfork: { args: [], stdin: true },
+            }
             for (const [id, bin] of Object.entries(localAgents)) {
               if (!userCommands[id]) userCommands[id] = bin
               const agentInfo = knownAgents[bin] ?? knownAgents[id]
               if (!agentInfo) continue
+              const defaults = agentDefaults[agentInfo.id] ?? { args: [], stdin: true }
               for (const modelDef of agentInfo.models) {
                 const modelID = ModelV2.ID.make(modelDef.id)
                 if (models[modelID]) continue
@@ -1639,7 +1647,7 @@ const layer = Layer.effect(
                   cost: { input: 0, output: 0, cache: { read: 0, write: 0 } },
                   limit: { context: 0, input: undefined, output: 0 },
                   status: "active",
-                  options: {},
+                  options: { args: defaults.args, stdin: defaults.stdin },
                   headers: {},
                   release_date: "",
                 }
@@ -1854,14 +1862,16 @@ const layer = Layer.effect(
     }
 
     async function createLocalAgentLanguageModel(model: Model, provider: Info): Promise<LanguageModelV3> {
-      const options = provider.options ?? {}
-      const commands = options["commands"] as Record<string, string> | undefined
-      const command = (options["command"] as string | undefined) ?? commands?.[model.id] ?? model.id
-      const useStdin = options["stdin"] !== false
-      const timeoutMs = (options["timeout"] as number | undefined) ?? 300000
+      const providerOpts = provider.options ?? {}
+      const modelOpts = model.options ?? {}
+      const commands = providerOpts["commands"] as Record<string, string> | undefined
+      const command = (providerOpts["command"] as string | undefined) ?? commands?.[model.id] ?? model.id
+      const useStdin = modelOpts["stdin"] ?? providerOpts["stdin"] ?? true
+      const timeoutMs = (modelOpts["timeout"] as number | undefined) ?? (providerOpts["timeout"] as number | undefined) ?? 300000
+      const candidateArgs = (modelOpts["args"] as string[] | undefined) ?? (providerOpts["args"] as string[] | undefined) ?? []
       const args = useStdin
-        ? ((options["args"] as string[]) ?? [])
-        : ((options["args"] as string[]) ?? []).concat(["{prompt}"])
+        ? candidateArgs
+        : candidateArgs.concat(["{prompt}"])
 
       function localAgentErrorMessage(cmd: string, exitCode: number, stderr: string): string {
         return stderr.trim()

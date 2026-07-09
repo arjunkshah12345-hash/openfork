@@ -205,15 +205,30 @@ describe("local-agent provider auto-detection", () => {
     }),
   )
 
-  it.instance("sets no headers or special options on models", () =>
+  it.instance("sets model options with per-agent args and stdin flags", () =>
     Effect.gen(function* () {
       const providers = yield* list
       const localAgent = providers[ProviderV2.ID.make("local-agent")]
       if (!localAgent) return
 
-      for (const modelInfo of Object.values(localAgent.models)) {
-        expect(modelInfo.headers).toEqual({})
-        expect(modelInfo.options).toEqual({})
+      const modelIds = Object.keys(localAgent.models)
+      expect(modelIds.length).toBeGreaterThan(0)
+
+      const openforkModels = modelIds.filter((k) => k.startsWith("openfork"))
+      const claudeModels = modelIds.filter((k) => k.startsWith("claude-code"))
+      const interactiveModels = modelIds.filter((k) => k.startsWith("codex") || k.startsWith("opencode") || k.startsWith("gemini"))
+
+      for (const k of openforkModels) {
+        expect(localAgent.models[k].options.stdin).toBe(true)
+        expect(localAgent.models[k].options.args).toEqual([])
+      }
+      for (const k of claudeModels) {
+        expect(localAgent.models[k].options.stdin).toBe(false, `expected stdin=false for ${k}, got ${JSON.stringify(localAgent.models[k].options)}`)
+        expect(localAgent.models[k].options.args).toEqual(["-p"])
+      }
+      for (const k of interactiveModels) {
+        expect(localAgent.models[k].options.stdin).toBe(false, `expected stdin=false for ${k}, got ${JSON.stringify(localAgent.models[k].options)}`)
+        expect(localAgent.models[k].options.args).toEqual(["--prompt"])
       }
     }),
   )
