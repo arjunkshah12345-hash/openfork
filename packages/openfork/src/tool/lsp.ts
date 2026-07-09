@@ -18,6 +18,7 @@ const operations = [
   "prepareCallHierarchy",
   "incomingCalls",
   "outgoingCalls",
+  "completion",
 ] as const
 
 export const Parameters = Schema.Struct({
@@ -31,6 +32,9 @@ export const Parameters = Schema.Struct({
   }),
   query: Schema.optional(Schema.String).annotate({
     description: "Search query for workspaceSymbol. Empty string requests all symbols.",
+  }),
+  context: Schema.optional(Schema.String).annotate({
+    description: "JSON-encoded completion context (e.g. { triggerKind: 1, triggerCharacter: '.' }). Only used for 'completion' operation.",
   }),
 })
 
@@ -61,7 +65,8 @@ export const LspTool = Tool.define(
           })
 
           const uri = pathToFileURL(file).href
-          const position = { file, line: args.line - 1, character: args.character - 1 }
+            const completionContext = args.context ? (JSON.parse(args.context) as { triggerKind: number; triggerCharacter?: string }) : { triggerKind: 1 }
+            const position = { file, line: args.line - 1, character: args.character - 1 }
           const relPath = path.relative(instance.worktree, file)
           const detail =
             args.operation === "workspaceSymbol"
@@ -99,6 +104,11 @@ export const LspTool = Tool.define(
                 return lsp.incomingCalls(position)
               case "outgoingCalls":
                 return lsp.outgoingCalls(position)
+              case "completion":
+                return lsp.completion({ ...position, context: completionContext }).pipe(
+                  Effect.map((r) => (r?.items as unknown[]) ?? []),
+                  Effect.catch(() => Effect.succeed([] as unknown[])),
+                )
             }
           })()
 

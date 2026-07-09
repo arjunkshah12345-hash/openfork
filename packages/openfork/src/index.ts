@@ -33,6 +33,10 @@ import { IntegrationsCommand } from "./cli/cmd/integrations"
 
 const args = hideBin(process.argv)
 
+// Graceful shutdown: allow cleanup handlers to run on SIGTERM/SIGHUP
+process.on("SIGTERM", () => { process.exitCode = 1 })
+process.on("SIGHUP", () => { process.exitCode = 1 })
+
 function show(out: string) {
   const text = out.trimStart()
   if (!text.startsWith("openfork ")) {
@@ -136,9 +140,7 @@ try {
   }
   process.exitCode = 1
 } finally {
-  // Some subprocesses don't react properly to SIGTERM and similar signals.
-  // Most notably, some docker-container-based MCP servers don't handle such signals unless
-  // run using `docker run --init`.
-  // Explicitly exit to avoid any hanging subprocesses.
-  process.exit()
+  // Safety: forcibly exit after 5s to avoid hanging on MCP/docker child processes
+  setTimeout(() => process.exit(process.exitCode || 0), 5000).unref()
 }
+

@@ -246,6 +246,16 @@ export async function create(input: {
           publishDiagnostics: {
             versionSupport: false,
           },
+          completion: {
+            dynamicRegistration: true,
+            completionItem: {
+              snippetSupport: true,
+              commitCharactersSupport: true,
+              deprecatedSupport: true,
+              insertReplaceSupport: true,
+              resolveSupport: { properties: ["documentation", "detail"] },
+            },
+          },
         },
       },
     }),

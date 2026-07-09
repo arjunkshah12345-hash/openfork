@@ -1,0 +1,9 @@
+Apply multiple coordinated edits across multiple files in one atomic operation. All edits are validated before any are written, and if any edit fails, all previously applied edits are rolled back.
+
+Each edit operation must specify:
+- `filePath`: The absolute path to the file to modify
+- `oldString` (or `search`): The exact text to find and replace
+- `newString` (or `replace`): The replacement text
+- `replaceAll` (optional, default false): Replace all occurrences
+
+The tool returns a JSON result with overall success and per-file status.

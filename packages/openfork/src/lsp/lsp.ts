@@ -47,6 +47,13 @@ export const DocumentSymbol = Schema.Struct({
 }).annotate({ identifier: "DocumentSymbol" })
 export type DocumentSymbol = typeof DocumentSymbol.Type
 
+export type CompletionItem = {
+  label: string
+  kind?: number | string
+  detail?: string
+  documentation?: string
+}
+
 export const Status = Schema.Struct({
   id: Schema.String,
   name: Schema.String,
@@ -131,6 +138,7 @@ export interface Interface {
   readonly prepareCallHierarchy: (input: LocInput) => Effect.Effect<any[]>
   readonly incomingCalls: (input: LocInput) => Effect.Effect<any[]>
   readonly outgoingCalls: (input: LocInput) => Effect.Effect<any[]>
+  readonly completion: (input: LocInput & { context?: { triggerKind: number; triggerCharacter?: string } }) => Effect.Effect<{ items: Array<{ label: string; kind?: number; detail?: string; documentation?: string }> } | null>
 }
 
 export class Service extends Context.Service<Service, Interface>()("@openfork/LSP") {}
@@ -477,6 +485,43 @@ const layer = Layer.effect(
       return yield* callHierarchyRequest(input, "callHierarchy/outgoingCalls")
     })
 
+    const completionKindNames = [
+      "Text", "Method", "Function", "Constructor", "Field", "Variable", "Class",
+      "Interface", "Module", "Property", "Unit", "Value", "Enum", "Keyword",
+      "Snippet", "Color", "File", "Snippet", "Folder", "EnumMember",
+      "Constant", "Struct", "Event", "Operator", "TypeParameter",
+    ]
+
+    const completion = Effect.fn("LSP.completion")(function* (input: LocInput & { context?: { triggerKind: number; triggerCharacter?: string } }) {
+      const results = yield* run(input.file, (client) =>
+        client.connection
+          .sendRequest("textDocument/completion", {
+            textDocument: { uri: pathToFileURL(input.file).href },
+            position: { line: input.line, character: input.character },
+            context: input.context,
+          })
+          .then((result: any) => {
+            if (!result) return null
+            const items = result.items ?? result
+            if (!Array.isArray(items)) return null
+            return {
+              items: items.map((item: any) => ({
+                label: item.label,
+                kind: item.kind != null ? completionKindNames[item.kind - 1] ?? String(item.kind) : undefined,
+                detail: item.detail,
+                documentation: typeof item.documentation === "object" ? item.documentation.value : item.documentation,
+                insertText: item.textEdit?.newText ?? item.insertText,
+              })),
+            }
+          })
+          .catch(() => null),
+      )
+      const merged = results
+        .filter((r: any) => r && r.items?.length > 0)
+        .flatMap((r: any) => r.items)
+      return merged.length > 0 ? { items: merged } : null
+    })
+
     return Service.of({
       init,
       status,
@@ -492,6 +537,7 @@ const layer = Layer.effect(
       prepareCallHierarchy,
       incomingCalls,
       outgoingCalls,
+      completion,
     })
   }),
 )
